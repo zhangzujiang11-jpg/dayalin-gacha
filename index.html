@@ -1,0 +1,2959 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover" />
+  <title>大鸭琳的晚安故事</title>
+  <meta name="description" content="BY 宝 · 轻拧今晚的盲盒" />
+  <meta name="theme-color" content="#FAF7F2" id="meta-theme-color" />
+  <!-- 手机桌面伪 App (iOS Safari / PWA) 配置 -->
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="大鸭琳晚安" />
+  <meta name="format-detection" content="telephone=no" />
+  <link rel="manifest" href="./manifest.json" />
+  <link rel="icon" type="image/svg+xml" href="./icon.svg" />
+  <link rel="icon" type="image/png" sizes="192x192" href="./icon-192.png" />
+  <link rel="apple-touch-icon" sizes="180x180" href="./apple-touch-icon.png" />
+  <!-- 微信/社交媒体分享卡片元信息 -->
+  <meta property="og:title" content="大鸭琳的晚安故事" />
+  <meta property="og:description" content="BY 宝 · 轻拧今晚的盲盒" />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./icon-512.png" />
+  <style>
+    /* =========================================================================
+       0. 100% 离线基础重置（彻底移除外部 CDN，国内手机直开零等待、不乱版）
+       ========================================================================= */
+    *, ::before, ::after {
+      box-sizing: border-box;
+      border-width: 0;
+      border-style: solid;
+      border-color: currentColor;
+      -webkit-tap-highlight-color: transparent;
+    }
+    h1, h2, h3, p {
+      margin: 0;
+      font-size: inherit;
+      font-weight: inherit;
+    }
+    button, input {
+      font-family: inherit;
+      font-size: 100%;
+      line-height: inherit;
+      color: inherit;
+      margin: 0;
+      padding: 0;
+    }
+    button {
+      background-color: transparent;
+      background-image: none;
+      cursor: pointer;
+    }
+    svg {
+      display: block;
+      vertical-align: middle;
+    }
+
+    /* =========================================================================
+       1. MONET WATER LILIES × APPLE GLAZED CERAMIC DESIGN TOKENS
+       ========================================================================= */
+    :root {
+      /* Day Mode: Warm Linen Light & Glazed Ceramic (Zero stark white/cold gray) */
+      --bg-top: #FAF7F2;
+      --bg-bottom: #EFEAE0;
+      --ceramic-body: #FCFAF6;
+      --ceramic-body-end: #F3EDE3;
+      --surface-glass: rgba(252, 250, 246, 0.80);
+      --surface-solid: #FCFAF6;
+      --surface-subtle: rgba(58, 50, 44, 0.045);
+      --ink-primary: #3A322C;
+      --ink-secondary: #84796E;
+      --ink-muted: #A1968B;
+      --border-hairline: rgba(148, 132, 114, 0.18);
+      --border-specular: rgba(255, 253, 249, 0.90);
+      --metal-light: #EAE3D7;
+      --metal-mid: #DDD5C7;
+      --metal-dark: #C7BEB0;
+      --shadow-hardware: 0 30px 64px -20px rgba(74, 60, 46, 0.14), 0 10px 22px -10px rgba(74, 60, 46, 0.08);
+      --shadow-card: 0 4px 16px -4px rgba(74, 60, 46, 0.06), 0 1px 2px rgba(74, 60, 46, 0.04);
+      --chute-bg: linear-gradient(180deg, #D4CABE 0%, #E3DBD0 45%, #EFE9DF 100%);
+      --paper-bg: #FBF9F4;
+      --paper-ink: #332C27;
+      --paper-muted: #7C7268;
+    }
+
+    body.night-mode {
+      /* 2700K Bedside Lamp Eye-Care Mode */
+      --bg-top: #E5DDD0;
+      --bg-bottom: #DDD4C5;
+      --ceramic-body: #EFE8DC;
+      --ceramic-body-end: #E6DEC8;
+      --surface-glass: rgba(239, 232, 220, 0.84);
+      --surface-solid: #EFE8DC;
+      --surface-subtle: rgba(71, 61, 53, 0.06);
+      --ink-primary: #473D35;
+      --ink-secondary: #7C7065;
+      --ink-muted: #96897D;
+      --border-hairline: rgba(112, 97, 81, 0.18);
+      --border-specular: rgba(250, 245, 235, 0.62);
+      --metal-light: #DFD6C7;
+      --metal-mid: #D1C7B7;
+      --metal-dark: #B9AE9D;
+      --shadow-hardware: 0 24px 52px -18px rgba(58, 46, 34, 0.15), 0 8px 18px -8px rgba(58, 46, 34, 0.08);
+      --shadow-card: 0 4px 14px -4px rgba(58, 46, 34, 0.06), 0 1px 2px rgba(58, 46, 34, 0.04);
+      --chute-bg: linear-gradient(180deg, #C7BCA9 0%, #D6CCBC 45%, #E3DACB 100%);
+      --paper-bg: #EFE9DF;
+      --paper-ink: #3E352E;
+      --paper-muted: #7A6F64;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0;
+      background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+      color: var(--ink-primary);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Display", "SF Pro Text", "PingFang SC", "Hiragino Sans GB", sans-serif;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      transition: background 0.45s ease, color 0.45s ease;
+      overflow-x: hidden;
+    }
+
+    .app-frame {
+      width: 100%;
+      max-width: 430px;
+      min-height: 100vh;
+      min-height: 100dvh;
+      padding: max(18px, env(safe-area-inset-top)) 20px max(30px, env(safe-area-inset-bottom));
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+
+    @media (min-width: 500px) {
+      body { padding: 24px 0; }
+      .app-frame {
+        min-height: calc(100vh - 48px);
+        border-radius: 44px;
+        background: linear-gradient(180deg, var(--bg-top) 0%, var(--bg-bottom) 100%);
+        box-shadow: 0 32px 80px -20px rgba(74, 60, 46, 0.16), 0 0 0 1px var(--border-hairline), inset 0 1px 0 var(--border-specular);
+      }
+    }
+
+    /* =========================================================================
+       2. HAIRLINE CIRCULAR ICONS & FROSTED PILLS
+       ========================================================================= */
+    .icon-btn {
+      width: 34px;
+      height: 34px;
+      border-radius: 9999px;
+      background: var(--surface-glass);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: 0 2px 8px rgba(74, 60, 46, 0.05), inset 0 1px 0 var(--border-specular);
+      color: var(--ink-primary);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: transform 0.18s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.3s ease, color 0.3s ease;
+    }
+    .icon-btn:active { transform: scale(0.9); }
+    .icon-btn.active {
+      background: var(--ink-primary);
+      color: var(--surface-solid);
+    }
+
+    .frosted-pill {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--border-specular);
+      color: var(--ink-secondary);
+      border-radius: 9999px;
+      transition: transform 0.18s ease, background 0.25s ease, color 0.25s ease;
+      cursor: pointer;
+    }
+    .frosted-pill:active { transform: scale(0.96); }
+
+    /* =========================================================================
+       3. GLAZED CERAMIC GACHAPON HARDWARE & CAMERA SHIFT STAGE
+       ========================================================================= */
+    .stage-wrapper {
+      width: 100%;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+      transform-origin: top center;
+      position: relative;
+      z-index: 10;
+    }
+    .stage-wrapper.receipt-mode {
+      transform: translateY(-14px) scale(0.86);
+    }
+
+    .hardware-unit {
+      width: 280px;
+      margin: 4px auto 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      user-select: none;
+    }
+
+    /* Champagne-Silver Crown Cap */
+    .dome-cap {
+      width: 88px;
+      height: 11px;
+      border-radius: 999px 999px 4px 4px;
+      background: linear-gradient(180deg, var(--metal-light) 0%, var(--metal-mid) 60%, var(--metal-dark) 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 1px 1px var(--border-specular);
+      margin-bottom: -4px;
+      z-index: 4;
+    }
+
+    /* Optical Glass Dome Container (Hosts High-DPI Physics Canvas) */
+    .optical-dome {
+      width: 244px;
+      height: 186px;
+      border-radius: 118px 118px 34px 34px;
+      position: relative;
+      overflow: hidden;
+      background: radial-gradient(circle at 34% 24%, rgba(255, 253, 248, 0.68) 0%, rgba(250, 246, 238, 0.22) 56%, rgba(196, 184, 168, 0.20) 100%);
+      border: 1.5px solid rgba(255, 253, 249, 0.85);
+      box-shadow:
+        inset 0 2px 12px rgba(255, 253, 249, 0.88),
+        inset 0 -10px 22px rgba(74, 60, 46, 0.06),
+        0 10px 28px -12px rgba(74, 60, 46, 0.09);
+      z-index: 3;
+      cursor: grab;
+      touch-action: none;
+    }
+    .optical-dome:active { cursor: grabbing; }
+
+    /* Translucent angle badge shown ONLY while dragging dome on desktop */
+    .tilt-badge {
+      position: absolute;
+      top: 10px;
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 9px;
+      border-radius: 9999px;
+      font-size: 10px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      background: rgba(58, 50, 44, 0.62);
+      color: #FAF7F2;
+      backdrop-filter: blur(8px);
+      -webkit-backdrop-filter: blur(8px);
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      z-index: 12;
+      white-space: nowrap;
+    }
+    .tilt-badge.visible { opacity: 1; }
+
+    /* Tiny unobtrusive sensor status dot on top-right sensor button */
+    .sensor-dot {
+      position: absolute;
+      top: 5px;
+      right: 5px;
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: #A1968B;
+      transition: background 0.3s ease;
+    }
+    .sensor-dot.live { background: #7B9B85; }
+    .sensor-dot.sim  { background: #D4A76A; }
+
+    #physics-canvas {
+      width: 100%;
+      height: 100%;
+      display: block;
+    }
+
+    /* Glazed Warm-Ceramic Chassis */
+    .ceramic-chassis {
+      width: 268px;
+      margin-top: -16px;
+      padding: 18px 18px 14px;
+      border-radius: 28px 28px 34px 34px;
+      background: linear-gradient(180deg, var(--ceramic-body) 0%, var(--ceramic-body-end) 100%);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-hardware), inset 0 1.5px 0 var(--border-specular);
+      position: relative;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      z-index: 5;
+      transition: background 0.45s ease;
+    }
+
+    .laser-etch {
+      font-size: 9px;
+      letter-spacing: 0.22em;
+      font-weight: 600;
+      color: var(--ink-muted);
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    /* Brushed Champagne-Silver Rotary Knob */
+    .dial-well {
+      width: 54px;
+      height: 54px;
+      border-radius: 50%;
+      background: linear-gradient(180deg, rgba(74, 60, 46, 0.08) 0%, rgba(255, 253, 249, 0.72) 100%);
+      padding: 4.5px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 14px;
+    }
+    .rotary-knob {
+      width: 100%;
+      height: 100%;
+      border-radius: 50%;
+      background: linear-gradient(145deg, var(--metal-light) 0%, var(--metal-mid) 52%, var(--metal-dark) 100%);
+      border: 1px solid var(--border-specular);
+      box-shadow: 0 4px 10px rgba(74, 60, 46, 0.12), inset 0 1px 2px var(--border-specular);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.52s cubic-bezier(0.34, 1.52, 0.64, 1);
+    }
+    .knob-bar {
+      width: 27px;
+      height: 6px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #C9BFB0 0%, #FAF7F2 100%);
+      box-shadow: inset 0 1px 2px rgba(74, 60, 46, 0.18);
+    }
+
+    /* Recessed Metallic Dispenser Tray */
+    .dispenser-tray {
+      width: 128px;
+      height: 64px;
+      border-radius: 19px;
+      background: var(--chute-bg);
+      border: 1px solid var(--border-hairline);
+      box-shadow: inset 0 4px 10px rgba(74, 60, 46, 0.13), 0 1px 0 var(--border-specular);
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: visible;
+    }
+
+    /* Dispenser Capsule Roll-Out & Damped Wobble */
+    @keyframes rollOutTray {
+      0% { transform: translateY(-28px) scale(0.72) rotate(-65deg); opacity: 0; }
+      28% { opacity: 1; }
+      56% { transform: translateY(3px) scale(1.03) rotate(18deg); }
+      74% { transform: translateY(-6px) scale(0.99) rotate(-8deg); }
+      88% { transform: translateY(1px) scale(1.01) rotate(10deg); }
+      100% { transform: translateY(0) scale(1) rotate(14deg); opacity: 1; }
+    }
+    @keyframes trayGlow {
+      0%, 100% { transform: scale(1) rotate(14deg); filter: drop-shadow(0 6px 12px rgba(74, 60, 46, 0.16)); }
+      50% { transform: scale(1.055) rotate(10deg); filter: drop-shadow(0 8px 16px rgba(198, 156, 84, 0.34)); }
+    }
+    .tray-capsule-btn {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      cursor: pointer;
+      border: none;
+      background: transparent;
+      padding: 0;
+    }
+    .tray-capsule-svg {
+      width: 48px;
+      height: 48px;
+      animation: rollOutTray 0.36s cubic-bezier(0.22, 1, 0.36, 1) forwards, trayGlow 2.4s ease-in-out 0.4s infinite;
+    }
+
+    /* Hidden 10px Titanium Screw (Backend Entry) */
+    .secret-screw {
+      position: absolute;
+      right: 14px;
+      bottom: 14px;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background: linear-gradient(135deg, var(--metal-dark) 0%, var(--metal-light) 100%);
+      box-shadow: inset 0 1px 1.5px rgba(58, 50, 44, 0.28), 0 1px 0 var(--border-specular);
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border: none;
+      padding: 0;
+      opacity: 0.78;
+      transition: transform 0.25s ease;
+    }
+    .secret-screw::after {
+      content: "";
+      width: 6.5px;
+      height: 1px;
+      background: rgba(58, 50, 44, 0.32);
+      transform: rotate(-35deg);
+    }
+    .secret-screw:active { transform: rotate(90deg) scale(0.9); }
+
+    /* 2px Dark Metallic Thermal Paper-Exit Slot at Very Bottom of Base */
+    .paper-exit-slot {
+      width: 214px;
+      height: 4px;
+      margin-top: 12px;
+      border-radius: 999px;
+      background: linear-gradient(180deg, #2B241F 0%, #4A4038 100%);
+      box-shadow: inset 0 1px 2px rgba(0, 0, 0, 0.55), 0 1px 0 var(--border-specular);
+      position: relative;
+      z-index: 6;
+    }
+
+    /* =========================================================================
+       4. SUPERMARKET THERMAL RECEIPT (9-STEP PRINT + TEAR-OFF + 6PX STUB)
+       ========================================================================= */
+    .receipt-dock {
+      width: 236px;
+      margin: -2px auto 0;
+      position: relative;
+      z-index: 4;
+      overflow: hidden;
+      transition: max-height 0.1s linear;
+    }
+
+    .paper-stub {
+      width: 210px;
+      height: 7px;
+      margin: 0 auto;
+      background: var(--paper-bg);
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 45%,
+        95% 100%, 90% 45%, 85% 100%, 80% 45%, 75% 100%, 70% 45%, 65% 100%,
+        60% 45%, 55% 100%, 50% 45%, 45% 100%, 40% 45%, 35% 100%, 30% 45%,
+        25% 100%, 20% 45%, 15% 100%, 10% 45%, 5% 100%, 0% 45%
+      );
+      filter: drop-shadow(0 2px 3px rgba(58, 50, 44, 0.12));
+    }
+
+    .thermal-receipt {
+      width: 224px;
+      margin: 0 auto;
+      background-color: var(--paper-bg);
+      background-image:
+        radial-gradient(rgba(58, 50, 44, 0.03) 0.5px, transparent 0.5px),
+        linear-gradient(180deg, rgba(58, 50, 44, 0.045) 0%, transparent 12px);
+      background-size: 4px 4px, 100% 100%;
+      color: var(--paper-ink);
+      font-family: "SF Mono", ui-monospace, Menlo, Monaco, Consolas, "PingFang SC", monospace;
+      padding: 16px 15px 18px;
+      box-shadow: 0 14px 32px -10px rgba(58, 50, 44, 0.18), 0 2px 6px rgba(58, 50, 44, 0.06);
+      position: relative;
+      transform-origin: top right;
+      will-change: transform, opacity;
+      touch-action: pan-y;
+    }
+
+    /* Serrated Bottom Edge */
+    .thermal-receipt::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: -6px;
+      height: 7px;
+      background: var(--paper-bg);
+      clip-path: polygon(
+        0% 0%, 100% 0%, 100% 30%,
+        96% 100%, 92% 30%, 88% 100%, 84% 30%, 80% 100%, 76% 30%, 72% 100%,
+        68% 30%, 64% 100%, 60% 30%, 56% 100%, 52% 30%, 48% 100%, 44% 30%,
+        40% 100%, 36% 30%, 32% 100%, 28% 30%, 24% 100%, 20% 30%, 16% 100%,
+        12% 30%, 8% 100%, 4% 30%, 0% 100%
+      );
+    }
+
+    .receipt-tearing {
+      transition: transform 0.42s cubic-bezier(0.32, 0, 0.67, 0), opacity 0.38s ease !important;
+      transform: rotate(3.5deg) translateY(96px) !important;
+      opacity: 0 !important;
+    }
+
+    /* =========================================================================
+       5. TACTILE SLOT BUTTONS & MODALS
+       ========================================================================= */
+    .slot-keycap {
+      background: var(--surface-glass);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border: 1px solid var(--border-hairline);
+      box-shadow: var(--shadow-card), inset 0 1px 0 var(--border-specular);
+      border-radius: 18px;
+      transition: transform 0.14s cubic-bezier(0.25, 1, 0.5, 1), background 0.25s ease, box-shadow 0.2s ease;
+      cursor: pointer;
+      text-align: left;
+    }
+    .slot-keycap.depressed,
+    .slot-keycap:active {
+      transform: translateY(2px) scale(0.985);
+      box-shadow: 0 1px 4px rgba(74, 60, 46, 0.05);
+    }
+    .slot-keycap.filled {
+      background: var(--surface-solid);
+    }
+
+    .sheet-backdrop {
+      background: rgba(45, 38, 32, 0.30);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+    }
+
+    @keyframes sheetSpring {
+      0% { transform: translateY(22px) scale(0.96); opacity: 0; }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+    .monet-sheet {
+      background: var(--surface-glass);
+      backdrop-filter: blur(28px);
+      -webkit-backdrop-filter: blur(28px);
+      border: 1px solid var(--border-specular);
+      box-shadow: 0 28px 64px -16px rgba(58, 50, 44, 0.24);
+      animation: sheetSpring 0.34s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+
+    /* Brushed Champagne Gold SSR Card */
+    .ssr-champagne-card {
+      background: linear-gradient(125deg, #F5EBD6 0%, #E7D2A8 48%, #F8F0DE 72%, #D9BC84 100%);
+      color: #362A18;
+      border: 1px solid rgba(255, 252, 244, 0.85);
+    }
+
+    /* Sleep Pod Serene Low-Glare Warm-Brown Theme */
+    .sleep-pod-sheet {
+      background: linear-gradient(180deg, #322A24 0%, #241E1A 100%);
+      color: #EAE1D5;
+      border-top: 1px solid rgba(234, 225, 213, 0.12);
+    }
+    @keyframes slowBreathe {
+      0%, 100% { transform: scale(0.86); opacity: 0.45; }
+      50% { transform: scale(1.12); opacity: 0.88; }
+    }
+    .sleep-halo {
+      animation: slowBreathe 7.2s ease-in-out infinite;
+    }
+    .sleep-halo.paused {
+      animation-play-state: paused;
+    }
+
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+
+    /* =========================================================================
+       6. 内联精简原子样式层（替代外部 Tailwind CDN，保证像素级一致）
+       ========================================================================= */
+    .hidden { display: none !important; }
+    .inline-block { display: inline-block; }
+    .flex { display: flex; }
+    .grid { display: grid; }
+    .flex-col { flex-direction: column; }
+    .flex-1 { flex: 1 1 0%; }
+    .shrink-0 { flex-shrink: 0; }
+    .grid-cols-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .items-start { align-items: flex-start; }
+    .items-center { align-items: center; }
+    .items-end { align-items: flex-end; }
+    .justify-between { justify-content: space-between; }
+    .justify-center { justify-content: center; }
+
+    .relative { position: relative; }
+    .absolute { position: absolute; }
+    .fixed { position: fixed; }
+    .inset-0 { top: 0; right: 0; bottom: 0; left: 0; }
+    .top-6 { top: 1.5rem; }
+    .left-1\/2 { left: 50%; }
+    .z-50 { z-index: 50; }
+    .z-\[100\] { z-index: 100; }
+    .overflow-y-auto { overflow-y: auto; }
+    .min-w-0 { min-width: 0; }
+
+    /* Padding & Margin */
+    .p-0\.5 { padding: 0.125rem; }
+    .p-2 { padding: 0.5rem; }
+    .p-3\.5 { padding: 0.875rem; }
+    .p-4 { padding: 1rem; }
+    .p-5 { padding: 1.25rem; }
+    .p-6 { padding: 1.5rem; }
+    .px-0\.5 { padding-left: 0.125rem; padding-right: 0.125rem; }
+    .px-1\.5 { padding-left: 0.375rem; padding-right: 0.375rem; }
+    .px-2\.5 { padding-left: 0.625rem; padding-right: 0.625rem; }
+    .px-3 { padding-left: 0.75rem; padding-right: 0.75rem; }
+    .px-4 { padding-left: 1rem; padding-right: 1rem; }
+    .py-0\.5 { padding-top: 0.125rem; padding-bottom: 0.125rem; }
+    .py-1 { padding-top: 0.25rem; padding-bottom: 0.25rem; }
+    .py-1\.5 { padding-top: 0.375rem; padding-bottom: 0.375rem; }
+    .py-2 { padding-top: 0.5rem; padding-bottom: 0.5rem; }
+    .py-2\.5 { padding-top: 0.625rem; padding-bottom: 0.625rem; }
+    .py-3 { padding-top: 0.75rem; padding-bottom: 0.75rem; }
+    .py-3\.5 { padding-top: 0.875rem; padding-bottom: 0.875rem; }
+    .py-10 { padding-top: 2.5rem; padding-bottom: 2.5rem; }
+    .pt-0\.5 { padding-top: 0.125rem; }
+    .pt-5 { padding-top: 1.25rem; }
+    .pb-1 { padding-bottom: 0.25rem; }
+    .pb-2\.5 { padding-bottom: 0.625rem; }
+    .pb-3 { padding-bottom: 0.75rem; }
+    .pr-0\.5 { padding-right: 0.125rem; }
+
+    .mt-0\.5 { margin-top: 0.125rem; }
+    .mt-1 { margin-top: 0.25rem; }
+    .mt-1\.5 { margin-top: 0.375rem; }
+    .mt-2 { margin-top: 0.5rem; }
+    .mt-3 { margin-top: 0.75rem; }
+    .mt-3\.5 { margin-top: 0.875rem; }
+    .mt-5 { margin-top: 1.25rem; }
+    .mt-auto { margin-top: auto; }
+    .mb-1 { margin-bottom: 0.25rem; }
+    .mb-1\.5 { margin-bottom: 0.375rem; }
+    .mb-2 { margin-bottom: 0.5rem; }
+    .mb-2\.5 { margin-bottom: 0.625rem; }
+    .mb-3 { margin-bottom: 0.75rem; }
+    .mb-3\.5 { margin-bottom: 0.875rem; }
+    .my-2\.5 { margin-top: 0.625rem; margin-bottom: 0.625rem; }
+    .my-3 { margin-top: 0.75rem; margin-bottom: 0.75rem; }
+    .my-4 { margin-top: 1rem; margin-bottom: 1rem; }
+
+    .gap-1 { gap: 0.25rem; }
+    .gap-1\.5 { gap: 0.375rem; }
+    .gap-2 { gap: 0.5rem; }
+    .gap-2\.5 { gap: 0.625rem; }
+    .gap-3 { gap: 0.75rem; }
+    .space-y-1\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.375rem; }
+    .space-y-2 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.5rem; }
+    .space-y-2\.5 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.625rem; }
+    .space-y-3 > :not([hidden]) ~ :not([hidden]) { margin-top: 0.75rem; }
+
+    /* Sizing */
+    .w-2\.5 { width: 0.625rem; }
+    .w-4 { width: 1rem; }
+    .w-5 { width: 1.25rem; }
+    .w-8 { width: 2rem; }
+    .w-11 { width: 2.75rem; }
+    .w-24 { width: 6rem; }
+    .w-36 { width: 9rem; }
+    .w-40 { width: 10rem; }
+    .w-full { width: 100%; }
+    .h-px { height: 1px; }
+    .h-2\.5 { height: 0.625rem; }
+    .h-4 { height: 1rem; }
+    .h-5 { height: 1.25rem; }
+    .h-6 { height: 1.5rem; }
+    .h-8 { height: 2rem; }
+    .h-24 { height: 6rem; }
+    .h-36 { height: 9rem; }
+    .h-40 { height: 10rem; }
+    .h-\[90vh\] { height: 90vh; }
+    .min-h-\[76px\] { min-height: 76px; }
+    .max-w-\[380px\] { max-width: 380px; }
+    .max-w-\[390px\] { max-width: 390px; }
+    .max-w-\[430px\] { max-width: 430px; }
+    .max-h-\[78vh\] { max-height: 78vh; }
+    .max-h-\[84vh\] { max-height: 84vh; }
+
+    /* Typography */
+    .text-\[9\.5px\] { font-size: 9.5px; }
+    .text-\[10px\] { font-size: 10px; }
+    .text-\[10\.5px\] { font-size: 10.5px; }
+    .text-\[11px\] { font-size: 11px; }
+    .text-\[11\.5px\] { font-size: 11.5px; }
+    .text-\[12px\] { font-size: 12px; }
+    .text-\[12\.5px\] { font-size: 12.5px; }
+    .text-\[13px\] { font-size: 13px; }
+    .text-\[13\.5px\] { font-size: 13.5px; }
+    .text-\[14px\] { font-size: 14px; }
+    .text-\[14\.5px\] { font-size: 14.5px; }
+    .text-\[16px\] { font-size: 16px; }
+    .text-\[16\.5px\] { font-size: 16.5px; }
+    .text-\[18px\] { font-size: 18px; }
+    .text-\[20px\] { font-size: 20px; }
+    .text-\[21px\] { font-size: 21px; }
+    .font-medium { font-weight: 500; }
+    .font-semibold { font-weight: 600; }
+    .font-mono { font-family: "SF Mono", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace; }
+    .leading-snug { line-height: 1.375; }
+    .leading-relaxed { line-height: 1.625; }
+    .tracking-tight { letter-spacing: -0.025em; }
+    .tracking-wide { letter-spacing: 0.025em; }
+    .tracking-wider { letter-spacing: 0.05em; }
+    .tracking-widest { letter-spacing: 0.1em; }
+    .tracking-\[0\.16em\] { letter-spacing: 0.16em; }
+    .tracking-\[0\.18em\] { letter-spacing: 0.18em; }
+    .text-center { text-align: center; }
+    .text-left { text-align: left; }
+    .text-right { text-align: right; }
+    .underline { text-decoration-line: underline; }
+    .underline-offset-4 { text-underline-offset: 4px; }
+    .truncate { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .whitespace-nowrap { white-space: nowrap; }
+    .select-none { user-select: none; -webkit-user-select: none; }
+
+    /* Borders, Radius, Shadows & Effects */
+    .border { border-width: 1px; }
+    .border-b { border-bottom-width: 1px; }
+    .border-dashed { border-style: dashed; }
+    .rounded { border-radius: 0.25rem; }
+    .rounded-lg { border-radius: 0.5rem; }
+    .rounded-2xl { border-radius: 1rem; }
+    .rounded-\[28px\] { border-radius: 28px; }
+    .rounded-t-\[34px\] { border-top-left-radius: 34px; border-top-right-radius: 34px; }
+    .rounded-full { border-radius: 9999px; }
+    .bg-white { background-color: #ffffff; }
+    .shadow { box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.1), 0 1px 2px -1px rgba(0, 0, 0, 0.1); }
+    .shadow-lg { box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -4px rgba(0, 0, 0, 0.1); }
+    .opacity-0 { opacity: 0; }
+    .opacity-45 { opacity: 0.45; }
+    .opacity-55 { opacity: 0.55; }
+    .opacity-60 { opacity: 0.6; }
+    .opacity-75 { opacity: 0.75; }
+    .opacity-90 { opacity: 0.9; }
+    .hover\:opacity-80:hover { opacity: 0.8; }
+
+    /* Transforms, Transitions & Interactions */
+    .-translate-x-1\/2 { transform: translateX(-50%); }
+    .transition {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke, opacity, box-shadow, transform, filter, backdrop-filter;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .transition-all {
+      transition-property: all;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .transition-colors {
+      transition-property: color, background-color, border-color, text-decoration-color, fill, stroke;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .transition-transform {
+      transition-property: transform;
+      transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+      transition-duration: 150ms;
+    }
+    .duration-300 { transition-duration: 300ms; }
+    .duration-500 { transition-duration: 500ms; }
+    .active\:scale-95:active { transform: scale(0.95); }
+    .active\:scale-\[0\.97\]:active { transform: scale(0.97); }
+    .active\:scale-\[0\.98\]:active { transform: scale(0.98); }
+    .cursor-pointer { cursor: pointer; }
+    .pointer-events-none { pointer-events: none; }
+    .accent-\[\#7B9B85\] { accent-color: #7B9B85; }
+
+    @media (min-width: 640px) {
+      .sm\:items-center { align-items: center; }
+    }
+  </style>
+</head>
+<body>
+  <main class="app-frame">
+    <!-- 1. 极简顶部（零天气、零加急档、零说教） -->
+    <header class="flex items-start justify-between mb-2">
+      <div>
+        <h1 class="text-[20px] font-semibold tracking-tight leading-snug">大鸭琳的晚安故事</h1>
+        <p class="text-[11.5px] mt-0.5 tracking-wide" style="color: var(--ink-secondary);">BY 宝 · 轻拧今晚的盲盒</p>
+      </div>
+      <div class="flex items-center gap-2 pt-0.5">
+        <!-- 重力感应微状态按钮（iOS 可点授权 / 桌面端提示拖拽） -->
+        <button id="btn-sensor" onclick="GravitySensor.handleBadgeTap()" class="icon-btn relative" title="重力感应状态" aria-label="重力感应">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v3m0 12v3M3 12h3m12 0h3"/>
+            <circle cx="12" cy="12" r="3.2"/>
+          </svg>
+          <span id="sensor-dot" class="sensor-dot"></span>
+        </button>
+        <!-- 2700K 暖石护眼灯 -->
+        <button id="btn-night" onclick="toggleNightMode()" class="icon-btn" title="2700K 护眼模式" aria-label="护眼模式">
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/>
+          </svg>
+        </button>
+        <!-- 静音切换 -->
+        <button id="btn-sound" onclick="toggleSound()" class="icon-btn" title="开关拟音" aria-label="开关拟音">
+          <svg id="icon-vol-on" class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5z"/>
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15.54 8.46a5 5 0 010 7.07"/>
+          </svg>
+          <svg id="icon-vol-off" class="w-4 h-4 hidden" fill="none" stroke="currentColor" stroke-width="1.65" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M11 5L6 9H2v6h4l5 4V5zM22 9l-6 6M16 9l6 6"/>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <!-- 2. 扭蛋机主舞台（集齐 4 槽后平滑上移缩放，为热敏小票让位） -->
+    <div id="stage-wrapper" class="stage-wrapper">
+      <section class="hardware-unit">
+        <div class="dome-cap"></div>
+
+        <!-- 高分屏 Canvas 2D 刚体物理玻璃穹顶 -->
+        <div id="optical-dome" class="optical-dome" title="按住左右拖拽可模拟倾斜，双击摇一摇">
+          <div id="dome-tilt-badge" class="tilt-badge">模拟倾斜 0°</div>
+          <canvas id="physics-canvas"></canvas>
+        </div>
+
+        <!-- 釉面暖瓷机身 -->
+        <div class="ceramic-chassis">
+          <div class="laser-etch">MONET EDITION · FOR 大鸭琳</div>
+
+          <!-- 香槟雾银旋钮 -->
+          <div class="dial-well">
+            <div id="rotary-knob" class="rotary-knob">
+              <div class="knob-bar"></div>
+            </div>
+          </div>
+
+          <!-- 凹陷金属出蛋托盘 -->
+          <div id="dispenser-tray" class="dispenser-tray">
+            <span class="text-[11px] tracking-wide" style="color: var(--ink-muted); opacity: 0.72;">出蛋口</span>
+          </div>
+
+          <!-- 底座最底端 2px 暗色金属热敏出纸缝 -->
+          <div class="paper-exit-slot"></div>
+
+          <!-- 右下角 10px 钛金属隐藏螺丝（宝的后厨） -->
+          <button onclick="openBackendModal()" class="secret-screw" title="宝的后厨" aria-label="宝的后厨"></button>
+        </div>
+
+        <!-- 热敏小票出纸口区域（9 步进吐纸 & 撕后保留 6px 锯齿残边） -->
+        <div id="receipt-dock" class="receipt-dock" style="max-height: 0px;">
+          <div id="paper-stub" class="paper-stub hidden"></div>
+          <div id="thermal-receipt-wrap" class="hidden pb-3 pt-0.5">
+            <div id="thermal-receipt" class="thermal-receipt">
+              <div class="text-center border-b border-dashed pb-2.5 mb-2.5" style="border-color: rgba(58,50,44,0.22);">
+                <div class="text-[10px] tracking-[0.16em] font-semibold">GOODNIGHT KITCHEN · FOR 大鸭琳</div>
+                <div class="flex items-center justify-between text-[10px] mt-1.5" style="color: var(--paper-muted);">
+                  <span id="rcpt-order-no">ORDER #001</span>
+                  <span id="rcpt-date">2026.12.25</span>
+                </div>
+                <div class="text-[9.5px] mt-0.5 tracking-widest" style="color: var(--paper-muted);">CHANGSHA ⇄ TONGHUA</div>
+              </div>
+
+              <div id="rcpt-items" class="space-y-2 text-[11px] leading-snug pb-2.5 border-b border-dashed" style="border-color: rgba(58,50,44,0.22);">
+                <!-- 4 槽内容动态填充 -->
+              </div>
+
+              <div id="rcpt-ssr-box" class="hidden my-2.5 p-2 rounded border text-[10.5px]" style="border-color: #C69C54; background: rgba(198,156,84,0.10);">
+                <div class="font-semibold" style="color: #8A682B;">✦ SSR 香槟金蛋</div>
+                <div id="rcpt-ssr-text" class="mt-0.5 leading-snug"></div>
+              </div>
+
+              <div class="text-center text-[9.5px] tracking-wider my-2.5 select-none" style="color: var(--paper-muted);">
+                - - - - ✂ 沿虚线撕下 - - - -
+              </div>
+
+              <button onclick="tearOffReceipt()"
+                class="w-full py-2 rounded-lg text-[11.5px] font-semibold tracking-wide transition active:scale-[0.97]"
+                style="background: var(--paper-ink); color: var(--paper-bg);">
+                沿虚线撕下发给宝
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 撕票后的极简“再来一轮”入口 -->
+    <div id="post-tear-actions" class="hidden text-center mt-2 mb-3">
+      <button onclick="resetRound()" class="text-[12px] underline underline-offset-4 px-3 py-1" style="color: var(--ink-secondary);">
+        再来一轮
+      </button>
+    </div>
+
+    <!-- 3. 交互控制区（打印小票时平滑收起，保证 390×844 绝不截断） -->
+    <section id="controls-section" class="mt-3 transition-all duration-500">
+      <!-- 余币状态 + SSR 微徽章 -->
+      <div class="flex items-center justify-between mb-2.5 px-0.5">
+        <span id="coin-status" class="text-[11.5px] font-medium tracking-wide" style="color: var(--ink-secondary);">今日余币 2/2</span>
+        <span id="ssr-mini-badge" class="hidden text-[10.5px] font-semibold px-2.5 py-0.5 rounded-full ssr-champagne-card">✦ SSR 已入单</span>
+      </div>
+
+      <!-- 4 槽莫奈色调键帽按钮 -->
+      <div id="slots-grid" class="grid grid-cols-2 gap-2.5">
+        <!-- JS 动态渲染 -->
+      </div>
+    </section>
+
+    <!-- 4. 底部对称低存在感莫奈磨砂胶囊（大面积呼吸留白） -->
+    <footer class="mt-auto pt-5 flex items-center justify-between gap-3">
+      <button onclick="openSleepPod()" class="frosted-pill flex-1 py-2.5 px-4 text-[12.5px] font-medium flex items-center justify-center gap-1.5">
+        <span>🌙</span>
+        <span>不想用脑</span>
+      </button>
+      <button onclick="openHistoryModal()" class="frosted-pill flex-1 py-2.5 px-4 text-[12.5px] font-medium flex items-center justify-center gap-1.5">
+        <span>🧾</span>
+        <span>往期小票</span>
+      </button>
+    </footer>
+  </main>
+
+  <!-- =========================================================================
+       弹窗 1：双层拆蛋卡（上层故事原料 + 可选 SSR + 下层蛋壳悄悄话）
+       ========================================================================= -->
+  <div id="modal-reveal" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-4 sheet-backdrop">
+    <div class="monet-sheet w-full max-w-[380px] rounded-[28px] p-5">
+      <div class="flex items-center justify-between mb-2.5">
+        <span id="reveal-slot-tag" class="text-[11px] font-semibold px-2.5 py-0.5 rounded-full"
+          style="background: var(--surface-subtle); color: var(--ink-secondary);">一号主角</span>
+        <span id="reveal-group-tag" class="text-[11px]" style="color: var(--ink-muted);"></span>
+      </div>
+
+      <h2 id="reveal-title" class="text-[21px] font-semibold tracking-tight leading-snug"></h2>
+      <p id="reveal-desc" class="text-[13px] mt-1.5 leading-relaxed" style="color: var(--ink-secondary);"></p>
+
+      <!-- SSR 香槟金特权卡 -->
+      <div id="reveal-ssr-card" class="hidden mt-3.5 p-3.5 rounded-2xl ssr-champagne-card">
+        <div class="flex items-center justify-between text-[10.5px] font-semibold opacity-75 mb-1">
+          <span>✦ SSR 香槟金蛋</span>
+          <span>额外附赠</span>
+        </div>
+        <div id="reveal-ssr-title" class="text-[14.5px] font-semibold"></div>
+        <p id="reveal-ssr-desc" class="text-[12px] mt-1 leading-relaxed opacity-90"></p>
+      </div>
+
+      <div class="my-4 h-px w-full" style="background: var(--border-hairline);"></div>
+
+      <div>
+        <div class="text-[10.5px] font-medium tracking-wider mb-1.5" style="color: var(--ink-muted);">蛋壳悄悄话</div>
+        <p id="reveal-whisper" class="text-[13.5px] leading-relaxed" style="color: var(--ink-primary);"></p>
+      </div>
+
+      <button onclick="closeRevealModal()"
+        class="w-full mt-5 py-3 rounded-full text-[13.5px] font-semibold transition active:scale-[0.98]"
+        style="background: var(--ink-primary); color: var(--surface-solid);">
+        收下这颗蛋
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       弹窗 2：🌙「不想用脑」哄睡舱（3 条专属音轨 + 15 分钟指数渐弱定时）
+       ========================================================================= -->
+  <div id="modal-sleep" class="fixed inset-0 z-50 hidden items-end justify-center sheet-backdrop">
+    <div class="sleep-pod-sheet w-full max-w-[430px] h-[90vh] rounded-t-[34px] p-6 flex flex-col justify-between">
+      <!-- 顶部 -->
+      <div class="flex items-center justify-between">
+        <div>
+          <div class="text-[11px] tracking-[0.18em] opacity-55">SLEEP POD · FOR 大鸭琳</div>
+          <h2 class="text-[18px] font-semibold mt-0.5">今晚不想用脑</h2>
+        </div>
+        <button onclick="closeSleepPod()" class="w-8 h-8 rounded-full flex items-center justify-center text-[13px]"
+          style="background: rgba(234,225,213,0.10); color: #EAE1D5;">✕</button>
+      </div>
+
+      <!-- 中央低亮度呼吸光环与倒计时 -->
+      <div class="flex flex-col items-center justify-center my-3 relative">
+        <div class="relative w-40 h-40 flex items-center justify-center">
+          <div id="sleep-halo-outer" class="sleep-halo paused absolute w-36 h-36 rounded-full"
+            style="background: radial-gradient(circle, rgba(212,167,106,0.22) 0%, rgba(212,167,106,0.02) 72%);"></div>
+          <div id="sleep-halo-inner" class="sleep-halo paused w-24 h-24 rounded-full flex flex-col items-center justify-center"
+            style="background: radial-gradient(circle at 35% 35%, rgba(234,225,213,0.16) 0%, rgba(168,142,114,0.08) 100%); border: 1px solid rgba(234,225,213,0.16);">
+            <span id="sleep-countdown" class="text-[20px] font-mono tracking-wider font-medium">15:00</span>
+            <span id="sleep-status-text" class="text-[10px] opacity-60 mt-0.5">已暂停</span>
+          </div>
+        </div>
+
+        <!-- 定时切换药丸 -->
+        <div class="flex items-center gap-2 mt-3">
+          <button onclick="setSleepMinutes(10)" id="timer-10" class="px-3 py-1 rounded-full text-[11.5px] transition" style="background: rgba(234,225,213,0.08); opacity: 0.7;">10 分钟</button>
+          <button onclick="setSleepMinutes(15)" id="timer-15" class="px-3 py-1 rounded-full text-[11.5px] font-semibold transition" style="background: rgba(212,167,106,0.28); color: #F5E6CE;">15 分钟</button>
+          <button onclick="setSleepMinutes(30)" id="timer-30" class="px-3 py-1 rounded-full text-[11.5px] transition" style="background: rgba(234,225,213,0.08); opacity: 0.7;">30 分钟</button>
+        </div>
+        <button onclick="testSleepFadeOut()" class="mt-2 text-[10.5px] underline underline-offset-4 opacity-45 hover:opacity-80">
+          测试最后 30 秒平滑渐弱
+        </button>
+      </div>
+
+      <!-- 3 条专属哄睡音轨 -->
+      <div class="space-y-2" id="sleep-tracks-list">
+        <!-- JS 渲染 -->
+      </div>
+
+      <!-- 播放/暂停主控 -->
+      <button id="btn-sleep-play" onclick="toggleSleepPlay()"
+        class="w-full py-3.5 rounded-full text-[14px] font-semibold tracking-wide transition active:scale-[0.98] mt-3"
+        style="background: #EAE1D5; color: #241E1A;">
+        开始哄睡
+      </button>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       弹窗 3：🧾「往期小票」
+       ========================================================================= -->
+  <div id="modal-history" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-4 sheet-backdrop">
+    <div class="monet-sheet w-full max-w-[390px] max-h-[78vh] rounded-[28px] p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-3.5">
+        <h2 class="text-[16.5px] font-semibold">往期小票</h2>
+        <button onclick="closeHistoryModal()" class="icon-btn text-[12px]">✕</button>
+      </div>
+      <div id="history-list" class="overflow-y-auto no-scrollbar space-y-2.5 flex-1 pb-1">
+        <!-- 动态渲染 -->
+      </div>
+    </div>
+  </div>
+
+  <!-- =========================================================================
+       弹窗 4：🔩「宝的后厨」（点击机身右下角 10px 钛金属螺丝进入）
+       ========================================================================= -->
+  <div id="modal-backend" class="fixed inset-0 z-50 hidden items-end sm:items-center justify-center p-4 sheet-backdrop">
+    <div class="monet-sheet w-full max-w-[390px] max-h-[84vh] rounded-[28px] p-5 flex flex-col">
+      <div class="flex items-center justify-between mb-3">
+        <div>
+          <h2 class="text-[16px] font-semibold">宝的后厨</h2>
+          <p class="text-[11px]" style="color: var(--ink-muted);">创作粘合剂 · 调试 · 本地真实音效试听槽</p>
+        </div>
+        <button onclick="closeBackendModal()" class="icon-btn text-[12px]">✕</button>
+      </div>
+
+      <div class="overflow-y-auto no-scrollbar space-y-3 flex-1 pr-0.5">
+        <!-- 1. 隐形开场粘合剂 -->
+        <div class="p-3.5 rounded-2xl" style="background: var(--surface-subtle);">
+          <div class="flex items-center justify-between mb-1">
+            <span class="text-[10.5px] font-semibold" style="color: var(--ink-muted);">本单隐形开场粘合剂（仅宝可见）</span>
+            <button onclick="refreshGlue()" class="text-[11px] underline" style="color: var(--ink-secondary);">换一条</button>
+          </div>
+          <p id="backend-glue" class="text-[13px] leading-relaxed"></p>
+        </div>
+
+        <!-- 2. 调试开关 -->
+        <div class="flex items-center justify-between p-3.5 rounded-2xl" style="background: var(--surface-subtle);">
+          <div>
+            <div class="text-[13px] font-medium">下一次必出 SSR 香槟金蛋</div>
+            <div class="text-[10.5px]" style="color: var(--ink-muted);">方便直接预览金蛋落槽与小票印章</div>
+          </div>
+          <button id="btn-force-ssr" onclick="toggleForceSSR()"
+            class="w-11 h-6 rounded-full p-0.5 transition-colors flex items-center"
+            style="background: rgba(132, 121, 110, 0.28);">
+            <span id="force-ssr-knob" class="w-5 h-5 rounded-full bg-white shadow transition-transform"></span>
+          </button>
+        </div>
+
+        <button onclick="backendResetAll()"
+          class="w-full py-2.5 rounded-full text-[12.5px] font-semibold transition active:scale-[0.98]"
+          style="background: var(--ink-primary); color: var(--surface-solid);">
+          重置本轮 / 补满今日硬币
+        </button>
+
+        <!-- 2.5 重力感应与模拟测试 -->
+        <div class="p-3.5 rounded-2xl space-y-2.5" style="background: var(--surface-subtle);">
+          <div class="flex items-center justify-between">
+            <span class="text-[11px] font-semibold" style="color: var(--ink-primary);">重力感应与模拟测试</span>
+            <span id="backend-sensor-status" class="text-[10px]" style="color: var(--ink-muted);">休眠静止中</span>
+          </div>
+          <div>
+            <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--ink-secondary);">
+              <span>模拟倾斜角度</span>
+              <span id="backend-tilt-val" class="font-mono font-semibold">0°</span>
+            </div>
+            <input id="backend-tilt-slider" type="range" min="-180" max="180" value="0" step="1"
+              oninput="GravitySensor.setManualSlider(this.value)"
+              class="w-full accent-[#7B9B85] cursor-pointer" />
+          </div>
+          <div class="flex items-center gap-2">
+            <button onclick="GravitySensor.resetManualTilt()"
+              class="flex-1 py-1.5 rounded-full text-[11.5px] font-medium transition active:scale-[0.97]"
+              style="background: var(--surface-solid); border: 1px solid var(--border-hairline); color: var(--ink-primary);">
+              回正 0°
+            </button>
+            <button onclick="GravitySensor.triggerDemoShake()"
+              class="flex-1 py-1.5 rounded-full text-[11.5px] font-medium transition active:scale-[0.97]"
+              style="background: var(--ink-primary); color: var(--surface-solid);">
+              模拟摇晃手机
+            </button>
+          </div>
+        </div>
+
+        <!-- 3. 本地真实音效试听槽 (FOLEY_PACK) -->
+        <div class="p-3.5 rounded-2xl" style="background: var(--surface-subtle);">
+          <div class="flex items-center justify-between mb-2">
+            <span class="text-[11px] font-semibold" style="color: var(--ink-primary);">本地真实音效试听槽 (FOLEY_PACK)</span>
+            <button onclick="resetFoleyPack()" class="text-[10.5px] underline" style="color: var(--ink-secondary);">恢复默认拟音</button>
+          </div>
+          <div id="foley-upload-list" class="space-y-1.5 text-[11.5px]">
+            <!-- JS 渲染 6 个真实拟音槽 -->
+          </div>
+        </div>
+
+        <!-- 4. 哄睡舱 3 条自定义真人语音试听槽 -->
+        <div class="p-3.5 rounded-2xl" style="background: var(--surface-subtle);">
+          <div class="text-[11px] font-semibold mb-2" style="color: var(--ink-primary);">哄睡舱真人语音替换试听</div>
+          <div id="sleep-voice-upload-list" class="space-y-1.5 text-[11.5px]">
+            <!-- JS 渲染 3 个哄睡语音槽 -->
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- 极简浮动胶囊 Toast -->
+  <div id="toast" class="fixed top-6 left-1/2 -translate-x-1/2 z-[100] px-4 py-2 rounded-full text-[12px] font-medium shadow-lg transition-all duration-300 opacity-0 pointer-events-none whitespace-nowrap"
+    style="background: var(--ink-primary); color: var(--surface-solid);">
+  </div>
+
+  <script>
+    /* =========================================================================
+       一、莫奈睡莲色板与专属词库（大鸭琳 × 宝）
+       ========================================================================= */
+    const CAPSULE_PALETTE = {
+      slot0: { top: "#C98A9A", bottom: "#F5E7EA", label: "一号主角" }, // 睡莲玫瑰粉
+      slot1: { top: "#6E94AD", bottom: "#E3EDF4", label: "二号主角" }, // 吉维尼池水蓝
+      slot2: { top: "#7B9B85", bottom: "#E5EFE8", label: "故事口味" }, // 垂柳鼠尾草绿
+      slot3: { top: "#D4A76A", bottom: "#F7EDDE", label: "麻烦开关" }, // 卢昂暖麦黄
+      lilac: { top: "#9B8EB5", bottom: "#EEEAF4" },                    // 雾丁香紫
+      cream: { top: "#E9E3D8", bottom: "#FAF7F2" },                    // 暖奶白
+      gold:  { top: "#C69C54", bottom: "#F5EBD6" }                     // 拉丝香槟金 SSR
+    };
+
+    const SLOT_KEYS = ["slot0", "slot1", "slot2", "slot3"];
+
+    const DATA = {
+      roles: [
+        // A 组：童话反骨 (8)
+        { id: "a1", group: "A", groupName: "童话反骨", title: "白雪公主", desc: "重度失眠，满城高价求购真正管用的助眠毒苹果。" },
+        { id: "a2", group: "A", groupName: "童话反骨", title: "三只小猪老三", desc: "刚付完砖房首付，狼系开发商今晚连夜跑路。" },
+        { id: "a3", group: "A", groupName: "童话反骨", title: "豌豆公主", desc: "五星级酒店匿名床垫质检员，随身带游标卡尺。" },
+        { id: "a4", group: "A", groupName: "童话反骨", title: "匹诺曹", desc: "体质变异，说真话鼻子会倒着缩水。" },
+        { id: "a5", group: "A", groupName: "童话反骨", title: "小红帽", desc: "改行跑深夜同城闪送，今晚差最后一单拿全勤。" },
+        { id: "a6", group: "A", groupName: "童话反骨", title: "卖火柴的小女孩", desc: "刚拿下全城火柴独家经销权，正发愁税务核查。" },
+        { id: "a7", group: "A", groupName: "童话反骨", title: "睡美人", desc: "起床气极重，谁在自然醒前碰她就拉黑谁。" },
+        { id: "a8", group: "A", groupName: "童话反骨", title: "大灰狼", desc: "重度社恐素食主义者，电梯遇熟人就想装死。" },
+
+        // B 组：历史名著 (8)
+        { id: "b1", group: "B", groupName: "历史名著", title: "诸葛亮", desc: "出门急忘带羽扇，焦虑到狂揪袖口。" },
+        { id: "b2", group: "B", groupName: "历史名著", title: "林黛玉", desc: "天生神力能单手拎起共享单车，却非要演弱不禁风。" },
+        { id: "b3", group: "B", groupName: "历史名著", title: "孙悟空", desc: "被迫进大厂坐班，今晚十二点前必须交三千字周报。" },
+        { id: "b4", group: "B", groupName: "历史名著", title: "武松", desc: "刚考出高级宠物美容师证，今晚遇上最难缠的布偶猫。" },
+        { id: "b5", group: "B", groupName: "历史名著", title: "李白", desc: "体检亮红灯被大夫勒令滴酒不沾，满街找平替。" },
+        { id: "b6", group: "B", groupName: "历史名著", title: "曹操", desc: "疑心病发作，坚信半夜送东北烧烤的骑手是刺客。" },
+        { id: "b7", group: "B", groupName: "历史名著", title: "包青天", desc: "半夜蹲点审理偷吃小鱼干的嫌疑猫。" },
+        { id: "b8", group: "B", groupName: "历史名著", title: "唐僧", desc: "喝了不明凉茶，说话自动变成 2.5 倍速。" },
+
+        // C 组：奇趣生灵 (8)
+        { id: "c1", group: "C", groupName: "奇趣生灵", title: "偷溜逛夜市的月亮", desc: "离天亮剩四小时，回天上的车票丢了。" },
+        { id: "c2", group: "C", groupName: "奇趣生灵", title: "路痴企鹅", desc: "在南极都能走丢，攥着一张画反的手绘地图。" },
+        { id: "c3", group: "C", groupName: "奇趣生灵", title: "保安亭橘猫", desc: "掌握整栋楼八卦，靠倒卖情报换冻干。" },
+        { id: "c4", group: "C", groupName: "奇趣生灵", title: "罢工的退休闹钟", desc: "正游说全城钟表今晚一起躺平。" },
+        { id: "c5", group: "C", groupName: "奇趣生灵", title: "七秒记忆暴躁锦鲤", desc: "刚发誓找仇人算账，转身忘了仇人长啥样。" },
+        { id: "c6", group: "C", groupName: "奇趣生灵", title: "逃跑的黑芝麻汤圆", desc: "正在厨房瓷砖上打游击战，誓死不下水。" },
+        { id: "c7", group: "C", groupName: "奇趣生灵", title: "怕黑的夜班萤火虫", desc: "尾巴电量只剩 3%，满街借充电宝。" },
+        { id: "c8", group: "C", groupName: "奇趣生灵", title: "《现在就出发》跟拍摄像机", desc: "自己成精了，专拍嘉宾最离谱的社死瞬间。" },
+
+        // D 组：现实专属 (8)
+        { id: "d1", group: "D", groupName: "现实专属", title: "东北烧烤摊神厨老板", desc: "今晚研发出一串没人敢尝的神秘烤串。" },
+        { id: "d2", group: "D", groupName: "现实专属", title: "床头的“噜噜”玩偶", desc: "趁大鸭琳洗漱时偷偷活过来替她清点烦恼。" },
+        { id: "d3", group: "D", groupName: "现实专属", title: "缩小到 5 厘米的宝", desc: "正借着一根牙签想办法爬上她的枕头。" },
+        { id: "d4", group: "D", groupName: "现实专属", title: "最高解释权的大鸭琳", desc: "随时可以叫停故事并改写一条物理定律。" },
+        { id: "d5", group: "D", groupName: "现实专属", title: "汉庭追着人笑的阿姨", desc: "今晚带着全酒店最好听的八卦笑眯眯登场。" },
+        { id: "d6", group: "D", groupName: "现实专属", title: "长沙⇄通化末班列车长", desc: "偷偷在车尾加挂了一节失眠专厢。" },
+        { id: "d7", group: "D", groupName: "现实专属", title: "明年穿越来的快递员", desc: "抱着贴满“严禁提前拆封”的纸箱。" },
+        { id: "d8", group: "D", groupName: "现实专属", title: "藠头炒牛肉倔强厨师", desc: "端出热腾腾一盘，坚称这次绝对不会有人过敏。" }
+      ],
+
+      genres: [
+        { title: "暖胃温情", desc: "前半段有点小波折，结尾落在一个具体而温柔的陪伴动作上。" },
+        { title: "一本正经胡说八道", desc: "用极严肃的谈判或侦探口吻，干极其荒唐离谱的事。" },
+        { title: "轻悬疑反转", desc: "开头埋一件不起眼的小物件，结尾推翻全场动机，绝不吓人。" },
+        { title: "嘴硬心软推拉", desc: "全程互怼嫌弃，行动上却暗中偏爱到底。" },
+        { title: "职场发疯解压", desc: "把打工人的真实憋屈套进童话壳里狠狠出气，潇洒下班。" },
+        { title: "深夜食堂勾魂", desc: "围绕半夜找一口热乎饭展开，写满滋滋冒油的烟火气。" },
+        { title: "荒诞童话商战", desc: "用现金流、对赌协议和 KPI，冷静拆解魔法危机。" },
+        { title: "鸡同鸭讲误会剧", desc: "双方各自误判身份，误会滚成雪球，倒数第三句瞬间破案。" },
+        { title: "深夜微醺公路片", desc: "两个不熟的角色被迫连夜赶路，只为帮路人办一件小事。" },
+        { title: "低速助眠白噪音", desc: "调低冲突、放慢句长，用细雨和轻柔意象把你哄进梦里。" }
+      ],
+
+      twists: [
+        { title: "全员反话诅咒", desc: "从故事中段起，所有人说出口的话都必须和真实意思相反。" },
+        { title: "冰箱顶层隔夜真话奶茶", desc: "谁抿下一口，就会立刻说出心里藏得最深的一句实话。" },
+        { title: "长沙→通化易碎快递", desc: "必须在天亮前把一件极易碎的东西从长沙完好送到通化。" },
+        { title: "全城停电只剩 5% 电量", desc: "整座城市突然断电，现场唯一光源只剩 5% 手机电量。" },
+        { title: "必须出现一顿东北烧烤", desc: "剧情中段必须顺理成章端上一顿刚烤好的东北烧烤。" },
+        { title: "五字禁言咒", desc: "其中一位主角中了诅咒，每次开口最多只能说五个字。" },
+        { title: "随身法宝错拿猜不出密码", desc: "两人拿错了彼此的手机或核心法宝，密码怎么都猜不对。" },
+        { title: "反派突然罢工蹲路边哭", desc: "本该搞破坏的反派蹲在路边哭，求主角先帮他圆一个心愿。" },
+        { title: "极度怕黑的路灯要求陪聊", desc: "整条街唯一亮着的路灯开口说话，必须陪聊才肯照明。" },
+        { title: "明天早七点的无名高铁票", desc: "地上掉出一张明早七点的无名车票，两人只有一个能上车。" },
+        { title: "动心或撒谎就掉水果硬糖", desc: "只要在场有人动心、脸红或撒谎，头顶就会啪嗒掉硬糖。" },
+        { title: "24小时便利店暴雨困局", desc: "一场暴雨把所有人困在便利店里，卷帘门暂时卡住了。" },
+        { title: "全身凑齐只剩 12 块 5", desc: "翻遍所有口袋只有十二块五，却要解决天大的麻烦。" },
+        { title: "卡死在 23:59 的时钟", desc: "时钟停在零点前一分钟，必须做一件真诚小事才能进入明天。" },
+        { title: "端来一盘藠头炒牛肉", desc: "桌上突然端来一盘诱人的藠头炒牛肉，谁吃谁触发神秘 Buff。" },
+        { title: "录《现在就出发》离谱任务", desc: "两位主角必须像录综艺一样，在不暴露的前提下完成离谱游戏。" }
+      ],
+
+      ssrs: [
+        { title: "故事加长双线券", desc: "今晚故事升级双线反转加长版，字数或语音时长翻倍。" },
+        { title: "暗号植入令", desc: "今晚随便指定一个离谱词，宝必须一本正经圆进故事里。" },
+        { title: "贴耳声线点播权", desc: "指定宝用低音气声、方言或播音腔贴耳讲今晚的故事。" },
+        { title: "东北烧烤远程投喂券", desc: "明天由宝安排一顿东北烧烤或爱吃的夜宵直达通化。" },
+        { title: "成年人限定·微醺悄悄话", desc: "解锁一段不适合白天聊的专属私密语音，仅限被窝里听。" },
+        { title: "下次见面·锁门特权卡", desc: "下次长沙或通化见面，进门先欠一次不许松手的超长抱抱和吻（不接受讨价还价）。" },
+        { title: "周末云影院全包券", desc: "周末连麦刷《现在就出发》，零食由宝提前寄到门前。" },
+        { title: "情绪免死金牌", desc: "随时亮卡，无条件启动 15 分钟纯顺毛哄睡模式。" }
+      ],
+
+      whispers: [
+        "今晚先让噜噜替我挨着你睡，等下次见面，它就得自觉挪到床尾去。",
+        "要是现在正盖着被子摇小脚丫，先替我攒着这点好心情，见面了连本带利讨回来。",
+        "讲完正经晚安故事之前不许乱撩，真把我讲得睡不着了，这笔账只能记到下次关灯以后算。",
+        "记住，藠头炒牛肉可以不信邪吃第二次，但下次见面关上门之后，可别再嘴硬说不怕痒了。",
+        "刚才又想起汉庭阿姨追着你笑的画面，没忍住自己笑出声——谁让我家大鸭琳连路人都想逗。",
+        "通化的深夜是不是又飘着东北烧烤味了？先忍一忍，等我飞过去陪你从头吃到尾。",
+        "如果刚刷完《现在就出发》笑得太精神，待会儿把噜噜往旁边挪挪，换我用声音把你哄踏实。",
+        "从长沙到通化隔着快两千公里，好在晚上关了灯，听见你声音的时候觉得你就贴在耳边。",
+        "友情提醒：故事里可以随便吃藠头炒牛肉，现实里可不许再不信邪了，真过敏我会心疼死。",
+        "真想现在把你连人带被子卷进怀里。放心，绝对不只是盖着被子纯聊天。",
+        "你开心时摇小脚丫的样子其实很犯规，下次当着我的面摇，后果自负。",
+        "替我捏一下床头的噜噜，跟它说一声：今晚先借它值班，等我敲开你房门就正式交接。",
+        "其实你不用猜今晚的故事走向，反正不管多离谱，最后都会绕回我偏爱你这件事上。",
+        "下次一起看《现在就出发》，我负责剥零食，你负责笑得东倒西歪往我怀里撞。",
+        "把手机亮度再调低一点。乖，好梦归你，想你这件事归我。",
+        "晚安大鸭琳。长沙这边一切正常，唯独缺一个在我身边抢被子的你。"
+      ],
+
+      glues: [
+        "两人此刻正被迫拼同一辆黑车赶往机场。",
+        "一号欠了二号 800 块钱，今晚 24:00 是最后还款死线。",
+        "两人刚因为同一件离谱的蠢事，被同一家公司同时辞退。",
+        "两人正在一家 24 小时便利店，同时伸手去夹最后一个关东煮萝卜。",
+        "一号把二号错认成了自己网恋三年的奔现对象。",
+        "两人被保安误锁在了深夜已经打烊的家居卖场样板间里。",
+        "二号手里攥着一号极力想销毁的一张社死照片。",
+        "两人被迫搭档参加一场冠军奖金五千块的社区比赛。",
+        "一号正在冒充行业专家吹牛，而二号恰好是那个行当的正牌祖师爷。",
+        "两人刚在二手平台约着半夜面交，拆开箱子发现货不对板。",
+        "两人合租一套老破小，今晚正因为“谁吃光了冰箱最后一口”爆发冷战。",
+        "二号其实是受神秘人（暗指宝）重金雇来暗中照看一号的，但演技稀烂。"
+      ],
+
+      sleepTracks: [
+        { id: 0, title: "01 · 开往通化的夜班慢车", sub: "低频轨道轻律动 · 假装正坐夜车去接你" },
+        { id: 1, title: "02 · 摇累了就收起小脚丫", sub: "暖壁炉柔和底噪 · 只哄闭眼不讲道理" },
+        { id: 2, title: "03 · 噜噜代班值夜模式", sub: "隔窗细密微雨 · 听着听着就睡着" }
+      ]
+    };
+
+    /* =========================================================================
+       二、ANTI-CHEAP ACOUSTIC ENGINE (纯噪声瞬态塑形 + 本地真实拟音直换槽)
+       ========================================================================= */
+    const FOLEY_PACK = {
+      knob: null,
+      tumble: null,
+      drop: null,
+      pop: null,
+      print: null,
+      tear: null
+    };
+
+    const SLEEP_CUSTOM_BUFFERS = [null, null, null];
+
+    const SoundEngine = {
+      ctx: null,
+      enabled: true,
+      lastClackTime: 0,
+      noiseBuf: null,
+
+      init() {
+        try {
+          if (!this.ctx) {
+            const AC = window.AudioContext || window.webkitAudioContext;
+            this.ctx = new AC();
+            // 预生成 2 秒干净白噪声缓冲，供瞬态滤波复用
+            const len = this.ctx.sampleRate * 2;
+            this.noiseBuf = this.ctx.createBuffer(1, len, this.ctx.sampleRate);
+            const d = this.noiseBuf.getChannelData(0);
+            for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
+          }
+          if (this.ctx.state === "suspended") this.ctx.resume();
+        } catch (e) {}
+      },
+
+      playBuffer(buf, gainVal = 0.7) {
+        if (!this.enabled || !buf) return false;
+        try {
+          this.init();
+          const src = this.ctx.createBufferSource();
+          src.buffer = buf;
+          const g = this.ctx.createGain();
+          g.gain.value = gainVal;
+          src.connect(g).connect(this.ctx.destination);
+          src.start();
+          return true;
+        } catch (e) { return false; }
+      },
+
+      // 1. 精密机械开关/旋钮 (8ms 带通瞬态冲击，零电子蜂鸣)
+      playKnob() {
+        if (!this.enabled) return;
+        if (this.playBuffer(FOLEY_PACK.knob, 0.75)) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 1850;
+          bp.Q.value = 2.4;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.28, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.009);
+          src.connect(bp).connect(g).connect(this.ctx.destination);
+          src.start(now, Math.random() * 1.2, 0.015);
+        } catch (e) {}
+      },
+
+      // 2. 物理引擎实时驱动的空心亚克力脆响 (节流 28ms，速度映射到音量与中心频)
+      playClack(velocity) {
+        if (!this.enabled) return;
+        const nowMs = performance.now();
+        if (nowMs - this.lastClackTime < 28) return;
+        this.lastClackTime = nowMs;
+
+        if (FOLEY_PACK.tumble) {
+          this.playBuffer(FOLEY_PACK.tumble, Math.min(0.45, 0.1 + velocity * 0.04));
+          return;
+        }
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const norm = Math.min(1, Math.max(0.12, velocity / 9));
+
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.value = 1150 + norm * 900 + (Math.random() * 180 - 90);
+          bp.Q.value = 5.5;
+
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.03 + norm * 0.16, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.016);
+
+          src.connect(bp).connect(g).connect(this.ctx.destination);
+          src.start(now, Math.random() * 1.4, 0.022);
+        } catch (e) {}
+      },
+
+      // 3. 落入金属托盘的闷实轻落 + 两下微弹
+      playDrop() {
+        if (!this.enabled) return;
+        if (this.playBuffer(FOLEY_PACK.drop, 0.75)) return;
+        try {
+          this.init();
+          const hits = [
+            { t: 0, freq: 620, vol: 0.20, dur: 0.024 },
+            { t: 0.11, freq: 740, vol: 0.10, dur: 0.016 },
+            { t: 0.19, freq: 800, vol: 0.05, dur: 0.012 }
+          ];
+          hits.forEach(h => {
+            const now = this.ctx.currentTime + h.t;
+            const src = this.ctx.createBufferSource();
+            src.buffer = this.noiseBuf;
+            const bp = this.ctx.createBiquadFilter();
+            bp.type = "bandpass";
+            bp.frequency.value = h.freq;
+            bp.Q.value = 3.2;
+            const g = this.ctx.createGain();
+            g.gain.setValueAtTime(h.vol, now);
+            g.gain.exponentialRampToValueAtTime(0.0008, now + h.dur);
+            src.connect(bp).connect(g).connect(this.ctx.destination);
+            src.start(now, Math.random() * 1.2, h.dur + 0.005);
+          });
+        } catch (e) {}
+      },
+
+      // 4. 拆蛋：干脆阻尼气动啵声 (12ms 滤噪 + 极短低频脉冲)
+      playPop() {
+        if (!this.enabled) return;
+        if (this.playBuffer(FOLEY_PACK.pop, 0.75)) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(920, now);
+          bp.frequency.exponentialRampToValueAtTime(420, now + 0.014);
+          bp.Q.value = 2.0;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.24, now);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.016);
+          src.connect(bp).connect(g).connect(this.ctx.destination);
+          src.start(now, Math.random() * 1.2, 0.02);
+        } catch (e) {}
+      },
+
+      // 5. 热敏小票单步走纸轻摩擦 (35ms 窄带高通沙声)
+      playPrintStep() {
+        if (!this.enabled) return;
+        if (this.playBuffer(FOLEY_PACK.print, 0.45)) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const hp = this.ctx.createBiquadFilter();
+          hp.type = "bandpass";
+          hp.frequency.value = 3400;
+          hp.Q.value = 1.6;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.065, now + 0.008);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.036);
+          src.connect(hp).connect(g).connect(this.ctx.destination);
+          src.start(now, Math.random() * 1.3, 0.042);
+        } catch (e) {}
+      },
+
+      // 6. 沿虚线撕纸声 (240ms 定向带通扫频“嘶拉”)
+      playTear() {
+        if (!this.enabled) return;
+        if (this.playBuffer(FOLEY_PACK.tear, 0.8)) return;
+        try {
+          this.init();
+          const now = this.ctx.currentTime;
+          const src = this.ctx.createBufferSource();
+          src.buffer = this.noiseBuf;
+          const bp = this.ctx.createBiquadFilter();
+          bp.type = "bandpass";
+          bp.frequency.setValueAtTime(2200, now);
+          bp.frequency.exponentialRampToValueAtTime(4800, now + 0.14);
+          bp.frequency.exponentialRampToValueAtTime(1900, now + 0.24);
+          bp.Q.value = 1.3;
+          const g = this.ctx.createGain();
+          g.gain.setValueAtTime(0.001, now);
+          g.gain.linearRampToValueAtTime(0.18, now + 0.03);
+          g.gain.linearRampToValueAtTime(0.14, now + 0.16);
+          g.gain.exponentialRampToValueAtTime(0.0008, now + 0.25);
+          src.connect(bp).connect(g).connect(this.ctx.destination);
+          src.start(now, Math.random() * 1.0, 0.26);
+        } catch (e) {}
+      },
+
+      // 7. SSR 香槟金蛋：极柔和低通毛毡木质微振（克制不刺耳）
+      playSSR() {
+        if (!this.enabled) return;
+        try {
+          this.init();
+          const freqs = [293.66, 440.0, 554.37]; // D4 - A4 - C#5 温暖大七
+          freqs.forEach((f, idx) => {
+            const t = this.ctx.currentTime + idx * 0.065;
+            const osc = this.ctx.createOscillator();
+            const lp = this.ctx.createBiquadFilter();
+            const g = this.ctx.createGain();
+            osc.type = "sine";
+            osc.frequency.value = f;
+            lp.type = "lowpass";
+            lp.frequency.value = 950;
+            g.gain.setValueAtTime(0.0008, t);
+            g.gain.linearRampToValueAtTime(0.075, t + 0.02);
+            g.gain.exponentialRampToValueAtTime(0.0005, t + 0.85);
+            osc.connect(lp).connect(g).connect(this.ctx.destination);
+            osc.start(t);
+            osc.stop(t + 0.88);
+          });
+        } catch (e) {}
+      }
+    };
+
+    /* =========================================================================
+       三、HIGH-DPI <CANVAS> 2D RIGID-BODY PHYSICS ENGINE (严格休眠锁 + 动态重力)
+       ========================================================================= */
+    const PhysicsDome = {
+      canvas: null,
+      ctx: null,
+      w: 244,
+      h: 186,
+      cx: 122,
+      cy: 112,
+      domeR: 108,
+      baseG: 0.36,
+      gx: 0,
+      gy: 0.36,
+      gravityAngleDeg: 0,
+      balls: [],
+      exitingBall: null,
+      rafId: null,
+      silentSettle: false,
+
+      init() {
+        this.canvas = document.getElementById("physics-canvas");
+        const dpr = Math.min(window.devicePixelRatio || 1, 2);
+        this.canvas.width = this.w * dpr;
+        this.canvas.height = this.h * dpr;
+        this.ctx = this.canvas.getContext("2d");
+        this.ctx.scale(dpr, dpr);
+        this.seedBalls();
+        // 初始渲染前静默结算 200 帧，让 13 颗蛋完全自然落定并进入静止休眠
+        this.preSettle(200);
+        this.loop();
+      },
+
+      seedBalls() {
+        const colorKeys = [
+          "slot0", "slot0", "slot1", "slot1", "slot2", "slot2", "slot3", "slot3",
+          "lilac", "lilac", "lilac", "cream", "cream"
+        ];
+        this.balls = colorKeys.map((key, i) => {
+          const col = i % 4;
+          const row = Math.floor(i / 4);
+          return {
+            id: i,
+            colorKey: key,
+            topColor: CAPSULE_PALETTE[key].top,
+            bottomColor: CAPSULE_PALETTE[key].bottom,
+            x: 64 + col * 38 + (row % 2 === 0 ? 0 : 12) + (Math.random() * 4 - 2),
+            y: 152 - row * 34 + (Math.random() * 3 - 1.5),
+            vx: 0,
+            vy: 0,
+            r: 19,
+            angle: Math.random() * Math.PI * 2,
+            vAngle: 0,
+            sleeping: false,
+            sleepCounter: 0,
+            exiting: false,
+            hidden: false
+          };
+        });
+      },
+
+      preSettle(frames = 200) {
+        this.silentSettle = true;
+        for (let f = 0; f < frames; f++) {
+          this.step();
+        }
+        // 强制锁死所有静止球，确保首帧纹丝不动
+        this.balls.forEach(b => {
+          b.vx = 0;
+          b.vy = 0;
+          b.vAngle = 0;
+          b.sleeping = true;
+          b.sleepCounter = 24;
+        });
+        this.silentSettle = false;
+      },
+
+      wakeAll() {
+        for (let i = 0; i < this.balls.length; i++) {
+          this.balls[i].sleeping = false;
+          this.balls[i].sleepCounter = 0;
+        }
+      },
+
+      // 按倾斜角度（度，0° 垂直向下，±90° 左右侧倾，±180° 倒置）更新重力向量
+      setGravityAngle(deg) {
+        const diff = Math.abs(deg - this.gravityAngleDeg);
+        if (diff < 1.8 && deg !== 0) return; // 1.8° 死区，防止微抖唤醒休眠球
+        if (diff > 0.25) this.wakeAll();
+        this.gravityAngleDeg = deg;
+        const rad = (deg * Math.PI) / 180;
+        this.gx = Math.sin(rad) * this.baseG;
+        this.gy = Math.cos(rad) * this.baseG;
+      },
+
+      // 摇一摇外部冲量
+      applyShake(ix, iy) {
+        this.wakeAll();
+        this.balls.forEach(b => {
+          if (b.hidden || b.exiting) return;
+          b.vx += ix + (Math.random() - 0.5) * 2.2;
+          b.vy += iy + (Math.random() - 0.5) * 2.2;
+          b.vAngle += (Math.random() - 0.5) * 0.26;
+        });
+      },
+
+      // 150ms–820ms：底部搅动片将满舱 13 颗球非对称顶起翻滚
+      agitate() {
+        this.wakeAll();
+        this.balls.forEach(b => {
+          if (b.hidden) return;
+          b.vx = (Math.random() - 0.5) * 9.5;
+          b.vy = -(5.8 + Math.random() * 5.2);
+          b.vAngle = (Math.random() - 0.5) * 0.38;
+        });
+      },
+
+      // 820ms–1020ms：选中同色球（或变身香槟金 SSR 球）平滑导向 6 点钟出口孔下沉
+      guideBallToExit(slotKey, isSSR) {
+        this.wakeAll();
+        let target = this.balls.find(b => !b.hidden && b.colorKey === slotKey);
+        if (!target) target = this.balls.find(b => !b.hidden);
+        if (!target) return;
+
+        if (isSSR) {
+          target.topColor = CAPSULE_PALETTE.gold.top;
+          target.bottomColor = CAPSULE_PALETTE.gold.bottom;
+        }
+        target.exiting = true;
+        this.exitingBall = target;
+      },
+
+      // 出蛋完成后，在顶部悄悄补回一颗同色球以维持满舱美感
+      respawnBall() {
+        if (!this.exitingBall) return;
+        this.wakeAll();
+        const b = this.exitingBall;
+        b.exiting = false;
+        b.hidden = false;
+        b.topColor = CAPSULE_PALETTE[b.colorKey].top;
+        b.bottomColor = CAPSULE_PALETTE[b.colorKey].bottom;
+        b.x = this.cx + (Math.random() - 0.5) * 40;
+        b.y = 42;
+        b.vx = (Math.random() - 0.5) * 1.5;
+        b.vy = 1.2;
+        b.vAngle = 0;
+        this.exitingBall = null;
+      },
+
+      step() {
+        // 若所有非隐藏球均已休眠且无正在出蛋的球，完全跳过物理迭代（100% 静止）
+        let anyAwake = false;
+        for (let i = 0; i < this.balls.length; i++) {
+          const b = this.balls[i];
+          if (!b.hidden && (!b.sleeping || b.exiting)) {
+            anyAwake = true;
+            break;
+          }
+        }
+        if (!anyAwake) return;
+
+        const restitution = 0.52;
+        const floorY = 176;
+        const slop = 0.35; // 位置修正容差，消除堆叠微颤
+
+        // 1. 积分位置与边界约束
+        for (let i = 0; i < this.balls.length; i++) {
+          const b = this.balls[i];
+          if (b.hidden) continue;
+
+          if (b.exiting) {
+            b.x += (this.cx - b.x) * 0.22;
+            b.y += (208 - b.y) * 0.18;
+            b.angle += 0.12;
+            if (b.y > 196) b.hidden = true;
+            continue;
+          }
+
+          if (b.sleeping) continue;
+
+          b.vx += this.gx;
+          b.vy += this.gy;
+          b.vx *= 0.985;
+          b.vy *= 0.985;
+          b.vAngle *= 0.92;
+
+          b.x += b.vx;
+          b.y += b.vy;
+          b.angle += b.vAngle;
+
+          // 底部平板约束
+          if (b.y + b.r > floorY) {
+            const impact = Math.abs(b.vy);
+            b.y = floorY - b.r;
+            b.vy = impact < 0.45 ? 0 : -b.vy * restitution;
+            b.vx *= 0.88;
+            b.vAngle = Math.abs(b.vx) > 0.05 ? b.vx * 0.048 : 0;
+            if (!this.silentSettle && impact > 2.0) SoundEngine.playClack(impact);
+          }
+
+          // 玻璃穹顶弧形约束
+          const dx = b.x - this.cx;
+          const dy = b.y - this.cy;
+          const dist = Math.hypot(dx, dy);
+          const maxDist = this.domeR - b.r;
+          if (dist > maxDist && (b.y < floorY - 6 || this.gy < 0)) {
+            const nx = dx / dist;
+            const ny = dy / dist;
+            b.x = this.cx + nx * maxDist;
+            b.y = this.cy + ny * maxDist;
+            const vn = b.vx * nx + b.vy * ny;
+            if (vn > 0) {
+              const bounce = vn < 0.45 ? 0 : restitution;
+              b.vx -= (1 + bounce) * vn * nx;
+              b.vy -= (1 + bounce) * vn * ny;
+              b.vx *= 0.94;
+              b.vy *= 0.94;
+              b.vAngle += (b.vx * ny - b.vy * nx) * 0.012;
+              if (!this.silentSettle && vn > 2.2) SoundEngine.playClack(vn);
+            }
+          }
+
+          // 左右底角收口保护
+          if (b.x - b.r < 14) { b.x = 14 + b.r; b.vx = Math.abs(b.vx) * restitution; }
+          if (b.x + b.r > this.w - 14) { b.x = this.w - 14 - b.r; b.vx = -Math.abs(b.vx) * restitution; }
+        }
+
+        // 2. 球体两两弹性碰撞（带 slop 容差与休眠唤醒）
+        for (let iter = 0; iter < 3; iter++) {
+          for (let i = 0; i < this.balls.length; i++) {
+            const a = this.balls[i];
+            if (a.hidden || a.exiting) continue;
+            for (let j = i + 1; j < this.balls.length; j++) {
+              const b = this.balls[j];
+              if (b.hidden || b.exiting) continue;
+              if (a.sleeping && b.sleeping) continue;
+
+              const dx = b.x - a.x;
+              const dy = b.y - a.y;
+              const dist = Math.hypot(dx, dy);
+              const minDist = a.r + b.r;
+              if (dist > 0 && dist < minDist) {
+                const nx = dx / dist;
+                const ny = dy / dist;
+                const pen = minDist - dist;
+                if (pen > slop) {
+                  const corr = (pen - slop) * 0.48;
+                  a.x -= nx * corr;
+                  a.y -= ny * corr;
+                  b.x += nx * corr;
+                  b.y += ny * corr;
+                }
+
+                const rvx = b.vx - a.vx;
+                const rvy = b.vy - a.vy;
+                const velAlongNormal = rvx * nx + rvy * ny;
+                if (velAlongNormal < 0) {
+                  const relSpeed = Math.abs(velAlongNormal);
+                  if (relSpeed > 0.35) {
+                    a.sleeping = false; a.sleepCounter = 0;
+                    b.sleeping = false; b.sleepCounter = 0;
+                  }
+                  const e = relSpeed < 0.55 ? 0 : 0.45;
+                  const jImpulse = -(1 + e) * velAlongNormal * 0.5;
+                  a.vx -= jImpulse * nx;
+                  a.vy -= jImpulse * ny;
+                  b.vx += jImpulse * nx;
+                  b.vy += jImpulse * ny;
+                  if (iter === 0 && !this.silentSettle && relSpeed > 2.0) {
+                    SoundEngine.playClack(relSpeed);
+                  }
+                }
+              }
+            }
+          }
+        }
+
+        // 3. 严格休眠锁检测：线速度 < 0.08 且角速度 < 0.015 连续 18 帧则锁死
+        for (let i = 0; i < this.balls.length; i++) {
+          const b = this.balls[i];
+          if (b.hidden || b.exiting || b.sleeping) continue;
+          const speed = Math.hypot(b.vx, b.vy);
+          if (speed < 0.08 && Math.abs(b.vAngle) < 0.015) {
+            b.sleepCounter++;
+            if (b.sleepCounter >= 18) {
+              b.vx = 0;
+              b.vy = 0;
+              b.vAngle = 0;
+              b.sleeping = true;
+            }
+          } else {
+            b.sleepCounter = 0;
+          }
+        }
+      },
+
+      drawCapsule(b) {
+        const ctx = this.ctx;
+        ctx.save();
+        ctx.translate(b.x, b.y);
+        ctx.rotate(b.angle);
+
+        // 柔和底影
+        ctx.beginPath();
+        ctx.arc(0, 1.5, b.r, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(58, 50, 44, 0.10)";
+        ctx.fill();
+
+        // 裁剪球体
+        ctx.beginPath();
+        ctx.arc(0, 0, b.r, 0, Math.PI * 2);
+        ctx.clip();
+
+        // 第 1 层：莫奈哑光颜料上半球
+        ctx.fillStyle = b.topColor;
+        ctx.fillRect(-b.r, -b.r, b.r * 2, b.r);
+
+        // 第 2 层：半透雾面下半球
+        ctx.fillStyle = b.bottomColor;
+        ctx.fillRect(-b.r, 0, b.r * 2, b.r);
+
+        // 内部微球面暗部过渡（立体体积感）
+        const shade = ctx.createRadialGradient(-b.r * 0.3, -b.r * 0.3, b.r * 0.2, 0, 0, b.r);
+        shade.addColorStop(0, "rgba(255, 253, 249, 0.22)");
+        shade.addColorStop(0.65, "rgba(0, 0, 0, 0)");
+        shade.addColorStop(1, "rgba(58, 50, 44, 0.18)");
+        ctx.fillStyle = shade;
+        ctx.fillRect(-b.r, -b.r, b.r * 2, b.r * 2);
+
+        // 第 3 层：1px 银白中缝腰线
+        ctx.beginPath();
+        ctx.moveTo(-b.r, 0);
+        ctx.lineTo(b.r, 0);
+        ctx.strokeStyle = "rgba(255, 253, 249, 0.88)";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+
+        // 第 4 层：左上角弧形环境高光
+        ctx.beginPath();
+        ctx.ellipse(-b.r * 0.34, -b.r * 0.36, b.r * 0.28, b.r * 0.16, -Math.PI / 4, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(255, 253, 249, 0.52)";
+        ctx.fill();
+
+        ctx.restore();
+      },
+
+      render() {
+        const ctx = this.ctx;
+        ctx.clearRect(0, 0, this.w, this.h);
+        // 底部 6 点钟暗槽出口阴影提示
+        ctx.beginPath();
+        ctx.ellipse(this.cx, 180, 22, 5, 0, 0, Math.PI * 2);
+        ctx.fillStyle = "rgba(58, 50, 44, 0.12)";
+        ctx.fill();
+
+        for (let i = 0; i < this.balls.length; i++) {
+          if (!this.balls[i].hidden) this.drawCapsule(this.balls[i]);
+        }
+      },
+
+      loop() {
+        this.step();
+        this.render();
+        this.rafId = requestAnimationFrame(() => this.loop());
+      }
+    };
+
+    /* =========================================================================
+       三·二、真机重力倾斜/摇晃感应 + iOS 13+ 自动首点授权 + 电脑端模拟控制
+       ========================================================================= */
+    const GravitySensor = {
+      active: false,
+      needsIOSPermission: false,
+      manualActive: false,
+      filteredDeg: 0,
+      lastShakeMs: 0,
+      isDraggingDome: false,
+      dragStartX: 0,
+      dragStartY: 0,
+
+      init() {
+        this.needsIOSPermission =
+          typeof DeviceOrientationEvent !== "undefined" &&
+          typeof DeviceOrientationEvent.requestPermission === "function";
+
+        this.bindDomeDesktopControls();
+
+        if (this.needsIOSPermission) {
+          // iOS 13+ 绑定在首次点击交互上无感请求权限（同时监听 touchend/click 保证 Safari 与微信内核均触发）
+          const autoReq = () => {
+            this.requestIOSPermission(true);
+            document.removeEventListener("touchend", autoReq, true);
+            document.removeEventListener("click", autoReq, true);
+          };
+          document.addEventListener("touchend", autoReq, true);
+          document.addEventListener("click", autoReq, true);
+          this.updateStatusUI("轻点授权重力感应", "");
+        } else if (typeof window.DeviceOrientationEvent !== "undefined") {
+          this.attachListeners();
+        } else {
+          this.updateStatusUI("桌面预览（可拖玻璃罩）", "sim");
+        }
+      },
+
+      async requestIOSPermission(silent = false) {
+        if (!this.needsIOSPermission || this.active) return;
+        try {
+          const res = await DeviceOrientationEvent.requestPermission();
+          if (typeof DeviceMotionEvent !== "undefined" && typeof DeviceMotionEvent.requestPermission === "function") {
+            try { await DeviceMotionEvent.requestPermission(); } catch (e) {}
+          }
+          if (res === "granted") {
+            this.attachListeners();
+            if (!silent) showToast("重力感应已开启，歪一下手机试试");
+          } else if (!silent) {
+            showToast("未授予重力感应权限，可在后厨模拟倾斜");
+          }
+        } catch (e) {}
+      },
+
+      attachListeners() {
+        if (this.active) return;
+        this.active = true;
+
+        window.addEventListener("deviceorientation", (e) => {
+          if (this.manualActive || this.isDraggingDome) return;
+          if (e.gamma === null && e.beta === null) return;
+
+          // gamma: 左右倾角 (-90 ~ 90)，beta: 前后俯仰 (-180 ~ 180)
+          let deg = e.gamma || 0;
+          if (e.beta !== null && e.beta < -15) {
+            // 倒置手机时让扭蛋顺势砸向顶部穹顶
+            deg = deg >= 0 ? 180 - deg : -180 - deg;
+          }
+          // 低通平滑滤波
+          this.filteredDeg = this.filteredDeg * 0.72 + deg * 0.28;
+          PhysicsDome.setGravityAngle(this.filteredDeg);
+          this.updateStatusUI("真机重力感应中", "live");
+        });
+
+        window.addEventListener("devicemotion", (e) => {
+          if (this.manualActive) return;
+          const acc = e.acceleration || e.accelerationIncludingGravity;
+          if (!acc) return;
+          const ax = acc.x || 0;
+          const ay = acc.y || 0;
+          const mag = Math.hypot(ax, ay);
+          const threshold = e.acceleration ? 7.5 : 16.5;
+          const now = performance.now();
+          if (mag > threshold && now - this.lastShakeMs > 260) {
+            this.lastShakeMs = now;
+            PhysicsDome.applyShake(Math.max(-6, Math.min(6, ax * 0.55)), Math.max(-6, Math.min(6, -Math.abs(ay) * 0.45 - 2.2)));
+          }
+        });
+      },
+
+      handleBadgeTap() {
+        SoundEngine.playKnob();
+        if (this.needsIOSPermission && !this.active) {
+          this.requestIOSPermission(false);
+        } else if (this.active) {
+          showToast("重力感应运行中，歪斜或摇晃手机即可互动");
+        } else {
+          showToast("按住玻璃罩左右拖拽可倾斜，双击摇一摇");
+        }
+      },
+
+      // 电脑端直接拖拽玻璃罩模拟倾斜 + 双击摇一摇
+      bindDomeDesktopControls() {
+        const dome = document.getElementById("optical-dome");
+        const badge = document.getElementById("dome-tilt-badge");
+        if (!dome) return;
+
+        dome.addEventListener("pointerdown", (e) => {
+          this.isDraggingDome = true;
+          this.dragStartX = e.clientX;
+          this.dragStartY = e.clientY;
+          dome.setPointerCapture(e.pointerId);
+        });
+
+        dome.addEventListener("pointermove", (e) => {
+          if (!this.isDraggingDome) return;
+          const dx = e.clientX - this.dragStartX;
+          const dy = e.clientY - this.dragStartY;
+          let deg = Math.max(-180, Math.min(180, Math.round(dx * 0.9)));
+          if (dy < -70) deg = dx >= 0 ? 180 : -180;
+          PhysicsDome.setGravityAngle(deg);
+          badge.textContent = `模拟倾斜 ${deg}°`;
+          badge.classList.add("visible");
+          this.syncBackendSlider(deg);
+        });
+
+        const endDrag = () => {
+          if (!this.isDraggingDome) return;
+          this.isDraggingDome = false;
+          badge.classList.remove("visible");
+          if (!this.manualActive) {
+            PhysicsDome.setGravityAngle(0);
+            this.syncBackendSlider(0);
+          }
+        };
+        dome.addEventListener("pointerup", endDrag);
+        dome.addEventListener("pointercancel", endDrag);
+
+        dome.addEventListener("dblclick", () => {
+          this.triggerDemoShake();
+        });
+      },
+
+      setManualSlider(val) {
+        const deg = parseInt(val, 10) || 0;
+        this.manualActive = deg !== 0;
+        PhysicsDome.setGravityAngle(deg);
+        this.syncBackendSlider(deg);
+        this.updateStatusUI(this.manualActive ? `手动模拟 ${deg}°` : "休眠静止中", this.manualActive ? "sim" : "");
+      },
+
+      resetManualTilt() {
+        SoundEngine.playKnob();
+        this.manualActive = false;
+        PhysicsDome.setGravityAngle(0);
+        this.syncBackendSlider(0);
+        this.updateStatusUI(this.active ? "真机重力感应中" : "休眠静止中", this.active ? "live" : "");
+      },
+
+      triggerDemoShake() {
+        SoundEngine.playKnob();
+        PhysicsDome.applyShake((Math.random() - 0.5) * 8, -(5.5 + Math.random() * 3));
+        showToast("摇一摇！");
+      },
+
+      syncBackendSlider(deg) {
+        const slider = document.getElementById("backend-tilt-slider");
+        const label = document.getElementById("backend-tilt-val");
+        if (slider) slider.value = deg;
+        if (label) label.textContent = `${deg}°`;
+      },
+
+      updateStatusUI(text, mode) {
+        const dot = document.getElementById("sensor-dot");
+        const status = document.getElementById("backend-sensor-status");
+        if (dot) {
+          dot.classList.remove("live", "sim");
+          if (mode) dot.classList.add(mode);
+        }
+        if (status) status.textContent = text;
+      }
+    };
+
+    /* =========================================================================
+       四、核心状态机与 4 槽扭蛋编排（1.35s 物理联动 + 跨组防撞）
+       ========================================================================= */
+    const STORAGE_KEY = "dayalin_goodnight_archive_v2";
+
+    const state = {
+      coins: 2,
+      roundPaid: false,
+      slots: [null, null, null, null],
+      ssrTriggered: null,
+      forceSSR: false,
+      busy: false,
+      pendingCapsule: null,
+      knobAngle: 0,
+      receiptPrinted: false,
+      receiptTorn: false,
+      currentOrder: null,
+      currentGlue: "",
+      archive: [],
+      usedWhispers: new Set()
+    };
+
+    function loadArchive() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (raw) {
+          const parsed = JSON.parse(raw);
+          if (Array.isArray(parsed)) state.archive = parsed;
+        }
+      } catch (e) {
+        state.archive = [];
+      }
+    }
+
+    function saveArchive() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state.archive.slice(0, 60)));
+      } catch (e) {}
+    }
+
+    function pickWhisper() {
+      if (state.usedWhispers.size >= DATA.whispers.length) {
+        state.usedWhispers.clear();
+      }
+      const available = DATA.whispers.filter((_, idx) => !state.usedWhispers.has(idx));
+      const chosen = available[Math.floor(Math.random() * available.length)];
+      const realIdx = DATA.whispers.indexOf(chosen);
+      state.usedWhispers.add(realIdx);
+      return chosen;
+    }
+
+    function buildCapsuleSVG(topColor, bottomColor) {
+      return `
+        <svg class="tray-capsule-svg" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <defs>
+            <clipPath id="capClip">
+              <circle cx="32" cy="32" r="26"/>
+            </clipPath>
+            <radialGradient id="capShade" cx="35%" cy="30%" r="70%">
+              <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.28"/>
+              <stop offset="65%" stop-color="#000000" stop-opacity="0"/>
+              <stop offset="100%" stop-color="#3A322C" stop-opacity="0.2"/>
+            </radialGradient>
+          </defs>
+          <g clip-path="url(#capClip)">
+            <rect x="4" y="4" width="56" height="28" fill="${topColor}"/>
+            <rect x="4" y="32" width="56" height="28" fill="${bottomColor}"/>
+            <rect x="4" y="4" width="56" height="56" fill="url(#capShade)"/>
+            <line x1="4" y1="32" x2="60" y2="32" stroke="#FFFDF9" stroke-opacity="0.92" stroke-width="2"/>
+            <ellipse cx="22" cy="21" rx="8" ry="4.5" transform="rotate(-35 22 21)" fill="#FFFDF9" fill-opacity="0.55"/>
+          </g>
+          <circle cx="32" cy="32" r="26" stroke="#FFFDF9" stroke-opacity="0.6" stroke-width="1"/>
+        </svg>
+      `;
+    }
+
+    function renderControls() {
+      const coinEl = document.getElementById("coin-status");
+      const ssrBadge = document.getElementById("ssr-mini-badge");
+      const grid = document.getElementById("slots-grid");
+      if (!grid) return;
+
+      const filledCount = state.slots.filter(Boolean).length;
+      if (coinEl) {
+        coinEl.textContent = filledCount === 4
+          ? "本轮 4 颗已集齐"
+          : `今日余币 ${state.coins}/2`;
+      }
+      if (ssrBadge) {
+        ssrBadge.classList.toggle("hidden", !state.ssrTriggered);
+      }
+
+      grid.innerHTML = SLOT_KEYS.map((slotKey, idx) => {
+        const pal = CAPSULE_PALETTE[slotKey];
+        const data = state.slots[idx];
+        const canReroll = Boolean(data) && !state.receiptPrinted && !state.busy && !state.pendingCapsule;
+
+        if (!data) {
+          return `
+            <button id="slot-btn-${idx}" onclick="triggerSlot(${idx}, false)" class="slot-keycap p-3.5 flex flex-col justify-between min-h-[76px]">
+              <div class="flex items-center justify-between w-full">
+                <span class="flex items-center gap-1.5 text-[11px] font-medium" style="color: var(--ink-secondary);">
+                  <span class="w-2.5 h-2.5 rounded-full inline-block" style="background: ${pal.top};"></span>
+                  ${pal.label}
+                </span>
+                <span class="text-[10px]" style="color: var(--ink-muted);">待拧</span>
+              </div>
+              <div class="text-[13.5px] font-semibold mt-2" style="color: var(--ink-primary);">轻点扭一颗</div>
+            </button>
+          `;
+        }
+
+        return `
+          <div id="slot-btn-${idx}" class="slot-keycap filled p-3.5 flex flex-col justify-between min-h-[76px] relative">
+            <div class="flex items-center justify-between w-full gap-1">
+              <span class="flex items-center gap-1.5 text-[10.5px] font-medium truncate" style="color: var(--ink-secondary);">
+                <span class="w-2.5 h-2.5 rounded-full inline-block shrink-0" style="background: ${pal.top};"></span>
+                ${pal.label}
+              </span>
+              ${canReroll ? `
+                <button onclick="event.stopPropagation(); triggerSlot(${idx}, true)"
+                  class="text-[10px] px-1.5 py-0.5 rounded-full shrink-0 transition active:scale-95"
+                  style="background: var(--surface-subtle); color: var(--ink-secondary);">
+                  换一个
+                </button>
+              ` : ""}
+            </div>
+            <div class="text-[13px] font-semibold mt-1.5 leading-snug truncate" style="color: var(--ink-primary);">${data.title}</div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    function drawSlotItem(idx) {
+      const prevTitle = state.slots[idx] ? state.slots[idx].title : null;
+
+      if (idx === 0 || idx === 1) {
+        const otherIdx = idx === 0 ? 1 : 0;
+        const otherRole = state.slots[otherIdx];
+        let pool = DATA.roles.filter(r => r.title !== prevTitle);
+        // 强制一二号主角跨组配对，100% 制造反差感
+        if (otherRole) {
+          pool = pool.filter(r => r.group !== otherRole.group);
+        }
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        return {
+          title: picked.title,
+          desc: picked.desc,
+          group: picked.group,
+          groupName: picked.groupName
+        };
+      }
+
+      if (idx === 2) {
+        const pool = DATA.genres.filter(g => g.title !== prevTitle);
+        const picked = pool[Math.floor(Math.random() * pool.length)];
+        return { title: picked.title, desc: picked.desc, group: "", groupName: "情绪底色" };
+      }
+
+      const pool = DATA.twists.filter(t => t.title !== prevTitle);
+      const picked = pool[Math.floor(Math.random() * pool.length)];
+      return { title: picked.title, desc: picked.desc, group: "", groupName: "剧情变数" };
+    }
+
+    function triggerSlot(idx, isReroll) {
+      if (state.busy || state.receiptPrinted) return;
+      if (state.pendingCapsule) {
+        showToast("先点一下出蛋口里的扭蛋拆开吧");
+        return;
+      }
+
+      if (isReroll) {
+        if (state.coins <= 0) {
+          SoundEngine.playKnob();
+          showToast("今晚只能换一次牌啦。剩下就看我怎么把这手烂牌给你打赢。");
+          return;
+        }
+        state.coins = Math.max(0, state.coins - 1);
+      } else {
+        if (!state.roundPaid) {
+          state.roundPaid = true;
+          state.coins = Math.max(0, state.coins - 1);
+        }
+      }
+
+      state.busy = true;
+      const slotKey = SLOT_KEYS[idx];
+      const pal = CAPSULE_PALETTE[slotKey];
+
+      // 判定是否触发 SSR 香槟金蛋（每轮最多 1 颗，默认概率 12%）
+      let hitSSR = null;
+      if (!state.ssrTriggered && (state.forceSSR || Math.random() < 0.12)) {
+        hitSSR = DATA.ssrs[Math.floor(Math.random() * DATA.ssrs.length)];
+        state.forceSSR = false;
+        syncForceSSRUI();
+      }
+
+      const drawn = drawSlotItem(idx);
+      const whisper = pickWhisper();
+      const btnEl = document.getElementById(`slot-btn-${idx}`);
+      if (btnEl) btnEl.classList.add("depressed");
+
+      // 0ms: 机械按压反馈 + 旋钮拧转 180°
+      SoundEngine.playKnob();
+      state.knobAngle += 180;
+      const knob = document.getElementById("rotary-knob");
+      if (knob) knob.style.transform = `rotate(${state.knobAngle}deg)`;
+
+      // 150ms: 满舱 13 颗刚体真滚球翻滚碰撞
+      setTimeout(() => {
+        if (btnEl) btnEl.classList.remove("depressed");
+        PhysicsDome.agitate();
+      }, 150);
+
+      // 820ms: 目标球锁轨沉入 6 点钟出口
+      setTimeout(() => {
+        PhysicsDome.guideBallToExit(slotKey, Boolean(hitSSR));
+      }, 820);
+
+      // 1020ms: 同色实体蛋（或香槟金蛋）滚入出蛋托盘停稳
+      setTimeout(() => {
+        SoundEngine.playDrop();
+        const capTop = hitSSR ? CAPSULE_PALETTE.gold.top : pal.top;
+        const capBottom = hitSSR ? CAPSULE_PALETTE.gold.bottom : pal.bottom;
+
+        state.pendingCapsule = {
+          idx,
+          slotKey,
+          label: pal.label,
+          ...drawn,
+          whisper,
+          ssr: hitSSR
+        };
+
+        const tray = document.getElementById("dispenser-tray");
+        if (tray) {
+          tray.innerHTML = `
+            <button onclick="openDispenserCapsule()" class="tray-capsule-btn" aria-label="点击拆开扭蛋">
+              ${buildCapsuleSVG(capTop, capBottom)}
+            </button>
+          `;
+        }
+        state.busy = false;
+        renderControls();
+      }, 1020);
+    }
+
+    function openDispenserCapsule() {
+      if (!state.pendingCapsule) return;
+      const cap = state.pendingCapsule;
+      state.pendingCapsule = null;
+
+      SoundEngine.playPop();
+      if (cap.ssr) {
+        state.ssrTriggered = cap.ssr;
+        setTimeout(() => SoundEngine.playSSR(), 110);
+      }
+
+      // 存入对应槽位并恢复托盘与满舱球数
+      state.slots[cap.idx] = cap;
+      const tray = document.getElementById("dispenser-tray");
+      if (tray) {
+        tray.innerHTML = `<span class="text-[11px] tracking-wide" style="color: var(--ink-muted); opacity: 0.72;">出蛋口</span>`;
+      }
+      PhysicsDome.respawnBall();
+      renderControls();
+
+      // 填充双层拆蛋卡
+      document.getElementById("reveal-slot-tag").textContent = cap.label;
+      document.getElementById("reveal-group-tag").textContent = cap.groupName || "";
+      document.getElementById("reveal-title").textContent = cap.title;
+      document.getElementById("reveal-desc").textContent = cap.desc;
+      document.getElementById("reveal-whisper").textContent = cap.whisper;
+
+      const ssrCard = document.getElementById("reveal-ssr-card");
+      if (cap.ssr) {
+        document.getElementById("reveal-ssr-title").textContent = cap.ssr.title;
+        document.getElementById("reveal-ssr-desc").textContent = cap.ssr.desc;
+        ssrCard.classList.remove("hidden");
+      } else {
+        ssrCard.classList.add("hidden");
+      }
+
+      const modal = document.getElementById("modal-reveal");
+      modal.classList.remove("hidden");
+      modal.classList.add("flex");
+    }
+
+    function closeRevealModal() {
+      SoundEngine.playKnob();
+      const modal = document.getElementById("modal-reveal");
+      modal.classList.add("hidden");
+      modal.classList.remove("flex");
+
+      // 集齐全部 4 颗蛋后，自动启动镜头上推 + 9 步进超市热敏小票打印
+      if (state.slots.every(Boolean) && !state.receiptPrinted) {
+        setTimeout(() => startReceiptPrint(), 280);
+      }
+    }
+
+    /* =========================================================================
+       五、超市热敏小票（镜头让位 + 9 步进顿挫吐纸 + 撕票留 6px 锯齿残边）
+       ========================================================================= */
+    function formatTodayDate() {
+      const d = new Date();
+      const y = d.getFullYear();
+      const m = String(d.getMonth() + 1).padStart(2, "0");
+      const day = String(d.getDate()).padStart(2, "0");
+      return `${y}.${m}.${day}`;
+    }
+
+    function buildWeChatOrderText(order) {
+      const lines = [
+        `【大鸭琳的晚安故事点单 ${order.orderNo}】`,
+        `日期：${order.date} ｜ 长沙 ⇄ 通化`,
+        `主角：${order.r1} × ${order.r2}`,
+        `口味：${order.genre}`,
+        `变数：${order.twist}`
+      ];
+      if (order.ssr) {
+        lines.push(`触发金蛋：✦ ${order.ssr}`);
+      }
+      lines.push("—— 宝接单，今晚看你把这手牌圆回来。");
+      return lines.join("\n");
+    }
+
+    function copyTextSafe(text) {
+      try {
+        const ta = document.createElement("textarea");
+        ta.value = text;
+        ta.setAttribute("readonly", "");
+        ta.style.position = "fixed";
+        ta.style.top = "-9999px";
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand("copy");
+        document.body.removeChild(ta);
+        return true;
+      } catch (e) {
+        return false;
+      }
+    }
+
+    function startReceiptPrint() {
+      state.receiptPrinted = true;
+      state.receiptTorn = false;
+
+      const nextNo = String(state.archive.length + 1).padStart(3, "0");
+      const order = {
+        orderNo: `#${nextNo}`,
+        date: formatTodayDate(),
+        r1: state.slots[0].title,
+        r2: state.slots[1].title,
+        genre: state.slots[2].title,
+        twist: state.slots[3].title,
+        ssr: state.ssrTriggered ? state.ssrTriggered.title : ""
+      };
+      state.currentOrder = order;
+
+      document.getElementById("rcpt-order-no").textContent = `ORDER ${order.orderNo}`;
+      document.getElementById("rcpt-date").textContent = order.date;
+      document.getElementById("rcpt-items").innerHTML = `
+        <div class="flex justify-between gap-2"><span style="color: var(--paper-muted);">一号主角</span><span class="font-semibold text-right">${order.r1}</span></div>
+        <div class="flex justify-between gap-2"><span style="color: var(--paper-muted);">二号主角</span><span class="font-semibold text-right">${order.r2}</span></div>
+        <div class="flex justify-between gap-2"><span style="color: var(--paper-muted);">故事口味</span><span class="font-semibold text-right">${order.genre}</span></div>
+        <div class="flex justify-between gap-2"><span style="color: var(--paper-muted);">麻烦开关</span><span class="font-semibold text-right">${order.twist}</span></div>
+      `;
+
+      const ssrBox = document.getElementById("rcpt-ssr-box");
+      if (order.ssr) {
+        document.getElementById("rcpt-ssr-text").textContent = order.ssr;
+        ssrBox.classList.remove("hidden");
+      } else {
+        ssrBox.classList.add("hidden");
+      }
+
+      // 镜头上推缩放让位，收起底部按键区防止 390px 屏幕截断
+      document.getElementById("stage-wrapper").classList.add("receipt-mode");
+      document.getElementById("controls-section").classList.add("hidden");
+      document.getElementById("post-tear-actions").classList.add("hidden");
+
+      const dock = document.getElementById("receipt-dock");
+      const wrap = document.getElementById("thermal-receipt-wrap");
+      const receipt = document.getElementById("thermal-receipt");
+      const stub = document.getElementById("paper-stub");
+
+      stub.classList.add("hidden");
+      receipt.classList.remove("receipt-tearing");
+      receipt.style.transform = "";
+      wrap.classList.remove("hidden");
+      dock.style.maxHeight = "0px";
+
+      // 9 节热敏步进吐纸动画（每节步进 + 0.4deg 微抖 + 走纸声）
+      const totalSteps = 9;
+      let step = 0;
+      const runStep = () => {
+        step++;
+        SoundEngine.playPrintStep();
+        dock.style.maxHeight = `${step * 46}px`;
+        receipt.style.transform = `rotate(${step % 2 === 0 ? 0.4 : -0.4}deg)`;
+        if (step < totalSteps) {
+          setTimeout(runStep, 105);
+        } else {
+          setTimeout(() => {
+            receipt.style.transform = "rotate(0deg)";
+            dock.style.maxHeight = "520px";
+            bindReceiptDragToTear();
+          }, 80);
+        }
+      };
+      setTimeout(runStep, 260);
+    }
+
+    function bindReceiptDragToTear() {
+      const el = document.getElementById("thermal-receipt");
+      if (!el || el.dataset.dragBound) return;
+      el.dataset.dragBound = "1";
+      let startY = 0;
+      let dragging = false;
+
+      el.addEventListener("pointerdown", e => {
+        if (e.target.tagName === "BUTTON" || state.receiptTorn) return;
+        dragging = true;
+        startY = e.clientY;
+      });
+      el.addEventListener("pointermove", e => {
+        if (!dragging || state.receiptTorn) return;
+        const dy = Math.max(0, Math.min(72, e.clientY - startY));
+        el.style.transform = `translateY(${dy * 0.45}px) rotate(${dy * 0.04}deg)`;
+      });
+      const finish = e => {
+        if (!dragging || state.receiptTorn) return;
+        dragging = false;
+        const dy = e.clientY - startY;
+        if (dy > 44) {
+          tearOffReceipt();
+        } else {
+          el.style.transform = "rotate(0deg)";
+        }
+      };
+      el.addEventListener("pointerup", finish);
+      el.addEventListener("pointercancel", finish);
+    }
+
+    function tearOffReceipt() {
+      if (state.receiptTorn || !state.currentOrder) return;
+      state.receiptTorn = true;
+
+      SoundEngine.playTear();
+      const receipt = document.getElementById("thermal-receipt");
+      receipt.classList.add("receipt-tearing");
+
+      // 永久存入本地往期小票墙并复制点单文案
+      state.archive.unshift(state.currentOrder);
+      saveArchive();
+      copyTextSafe(buildWeChatOrderText(state.currentOrder));
+      showToast("小票已撕好，切去微信直接发给宝");
+
+      setTimeout(() => {
+        document.getElementById("thermal-receipt-wrap").classList.add("hidden");
+        document.getElementById("paper-stub").classList.remove("hidden");
+        document.getElementById("receipt-dock").style.maxHeight = "18px";
+        document.getElementById("post-tear-actions").classList.remove("hidden");
+      }, 420);
+    }
+
+    function resetRound() {
+      SoundEngine.playKnob();
+      state.coins = 2;
+      state.roundPaid = false;
+      state.slots = [null, null, null, null];
+      state.ssrTriggered = null;
+      state.pendingCapsule = null;
+      state.receiptPrinted = false;
+      state.receiptTorn = false;
+      state.currentOrder = null;
+
+      document.getElementById("stage-wrapper").classList.remove("receipt-mode");
+      document.getElementById("controls-section").classList.remove("hidden");
+      document.getElementById("post-tear-actions").classList.add("hidden");
+      document.getElementById("paper-stub").classList.add("hidden");
+      document.getElementById("thermal-receipt-wrap").classList.add("hidden");
+      document.getElementById("receipt-dock").style.maxHeight = "0px";
+
+      const tray = document.getElementById("dispenser-tray");
+      if (tray) {
+        tray.innerHTML = `<span class="text-[11px] tracking-wide" style="color: var(--ink-muted); opacity: 0.72;">出蛋口</span>`;
+      }
+
+      refreshGlue();
+      renderControls();
+    }
+
+    /* =========================================================================
+       六、「不想用脑」哄睡舱（3 条专属助眠声景 + 15 分钟最后 30 秒指数渐弱）
+       ========================================================================= */
+    const SleepPod = {
+      activeTrack: 0,
+      playing: false,
+      totalSeconds: 15 * 60,
+      remainSeconds: 15 * 60,
+      timerId: null,
+      fadingOut: false,
+      nodes: null,
+      masterGain: null,
+
+      createBrownNoiseBuffer(ctx) {
+        const len = ctx.sampleRate * 4;
+        const buf = ctx.createBuffer(1, len, ctx.sampleRate);
+        const out = buf.getChannelData(0);
+        let last = 0;
+        for (let i = 0; i < len; i++) {
+          const white = Math.random() * 2 - 1;
+          last = (last + 0.02 * white) / 1.02;
+          out[i] = last * 3.2;
+        }
+        return buf;
+      },
+
+      stopAudio() {
+        if (this.nodes) {
+          try {
+            this.nodes.forEach(n => {
+              if (n.stop) n.stop();
+              if (n.disconnect) n.disconnect();
+            });
+          } catch (e) {}
+          this.nodes = null;
+          this.masterGain = null;
+        }
+      },
+
+      startAudio() {
+        this.stopAudio();
+        SoundEngine.init();
+        const ctx = SoundEngine.ctx;
+        if (!ctx) return;
+
+        const now = ctx.currentTime;
+        const master = ctx.createGain();
+        master.gain.setValueAtTime(0.0008, now);
+        master.gain.exponentialRampToValueAtTime(0.28, now + 1.2);
+        master.connect(ctx.destination);
+        this.masterGain = master;
+
+        const customBuf = SLEEP_CUSTOM_BUFFERS[this.activeTrack];
+        if (customBuf) {
+          const src = ctx.createBufferSource();
+          src.buffer = customBuf;
+          src.loop = true;
+          src.connect(master);
+          src.start(now);
+          this.nodes = [src, master];
+          return;
+        }
+
+        // 低通滤波布朗噪声 + 慢速呼吸调制（绝不刺耳）
+        const src = ctx.createBufferSource();
+        src.buffer = this.createBrownNoiseBuffer(ctx);
+        src.loop = true;
+
+        const lp = ctx.createBiquadFilter();
+        lp.type = "lowpass";
+        const lfo = ctx.createOscillator();
+        const lfoGain = ctx.createGain();
+        const modGain = ctx.createGain();
+        modGain.gain.value = 0.82;
+
+        if (this.activeTrack === 0) {
+          // 01: 开往通化的夜班慢车（低频轨道轻律动）
+          lp.frequency.value = 190;
+          lfo.frequency.value = 0.42;
+          lfoGain.gain.value = 0.14;
+        } else if (this.activeTrack === 1) {
+          // 02: 摇累了就收起小脚丫（暖壁炉低频温润底噪）
+          lp.frequency.value = 320;
+          lfo.frequency.value = 0.15;
+          lfoGain.gain.value = 0.10;
+        } else {
+          // 03: 噜噜代班值夜模式（隔窗细密微雨）
+          lp.frequency.value = 640;
+          lfo.frequency.value = 0.12;
+          lfoGain.gain.value = 0.08;
+        }
+
+        lfo.connect(lfoGain).connect(modGain.gain);
+        src.connect(lp).connect(modGain).connect(master);
+        src.start(now);
+        lfo.start(now);
+        this.nodes = [src, lfo, lfoGain, lp, modGain, master];
+      },
+
+      play() {
+        if (this.remainSeconds <= 0) this.remainSeconds = this.totalSeconds;
+        this.playing = true;
+        this.fadingOut = false;
+        this.startAudio();
+
+        if (this.timerId) clearInterval(this.timerId);
+        this.timerId = setInterval(() => {
+          this.remainSeconds--;
+          // 进入最后 30 秒启动指数平滑渐弱至绝对静音，防惊醒
+          if (this.remainSeconds <= 30 && !this.fadingOut && this.masterGain && SoundEngine.ctx) {
+            this.fadingOut = true;
+            const now = SoundEngine.ctx.currentTime;
+            const dur = Math.max(1, this.remainSeconds);
+            try {
+              this.masterGain.gain.cancelScheduledValues(now);
+              this.masterGain.gain.setValueAtTime(Math.max(0.001, this.masterGain.gain.value), now);
+              this.masterGain.gain.exponentialRampToValueAtTime(0.0001, now + dur);
+            } catch (e) {}
+          }
+          if (this.remainSeconds <= 0) {
+            this.remainSeconds = 0;
+            this.pause();
+            showToast("定时已到，晚安大鸭琳");
+          }
+          this.updateDisplay();
+        }, 1000);
+
+        this.updateDisplay();
+      },
+
+      pause() {
+        this.playing = false;
+        if (this.timerId) {
+          clearInterval(this.timerId);
+          this.timerId = null;
+        }
+        this.stopAudio();
+        this.updateDisplay();
+      },
+
+      updateDisplay() {
+        const mm = String(Math.floor(this.remainSeconds / 60)).padStart(2, "0");
+        const ss = String(this.remainSeconds % 60).padStart(2, "0");
+        const cdEl = document.getElementById("sleep-countdown");
+        const stEl = document.getElementById("sleep-status-text");
+        const btnEl = document.getElementById("btn-sleep-play");
+        const outer = document.getElementById("sleep-halo-outer");
+        const inner = document.getElementById("sleep-halo-inner");
+        const listEl = document.getElementById("sleep-tracks-list");
+
+        if (cdEl) cdEl.textContent = `${mm}:${ss}`;
+        if (stEl) stEl.textContent = this.playing ? (this.fadingOut ? "渐弱哄睡中" : "轻声陪伴中") : "已暂停";
+        if (btnEl) btnEl.textContent = this.playing ? "暂停哄睡" : "开始哄睡";
+        if (outer) outer.classList.toggle("paused", !this.playing);
+        if (inner) inner.classList.toggle("paused", !this.playing);
+
+        if (listEl) {
+          listEl.innerHTML = DATA.sleepTracks.map(t => {
+            const active = t.id === this.activeTrack;
+            const customTag = SLEEP_CUSTOM_BUFFERS[t.id] ? " · 真人语音" : "";
+            return `
+              <button onclick="selectSleepTrack(${t.id})"
+                class="w-full text-left px-4 py-3 rounded-2xl transition flex items-center justify-between gap-2"
+                style="background: ${active ? "rgba(212,167,106,0.18)" : "rgba(234,225,213,0.06)"}; border: 1px solid ${active ? "rgba(212,167,106,0.42)" : "rgba(234,225,213,0.08)"};">
+                <div class="min-w-0">
+                  <div class="text-[13px] font-medium truncate" style="color: ${active ? "#F5E6CE" : "#EAE1D5"};">${t.title}${customTag}</div>
+                  <div class="text-[11px] opacity-55 mt-0.5 truncate">${t.sub}</div>
+                </div>
+                <span class="text-[11px] shrink-0" style="color: ${active ? "#D4A76A" : "rgba(234,225,213,0.35)"};">${active ? "●" : "○"}</span>
+              </button>
+            `;
+          }).join("");
+        }
+      }
+    };
+
+    function openSleepPod() {
+      SoundEngine.playKnob();
+      SleepPod.updateDisplay();
+      const m = document.getElementById("modal-sleep");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeSleepPod() {
+      SoundEngine.playKnob();
+      const m = document.getElementById("modal-sleep");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function selectSleepTrack(id) {
+      SleepPod.activeTrack = id;
+      if (SleepPod.playing) SleepPod.play();
+      else SleepPod.updateDisplay();
+    }
+
+    function toggleSleepPlay() {
+      if (SleepPod.playing) SleepPod.pause();
+      else SleepPod.play();
+    }
+
+    function setSleepMinutes(mins) {
+      SleepPod.totalSeconds = mins * 60;
+      SleepPod.remainSeconds = mins * 60;
+      SleepPod.fadingOut = false;
+      [10, 15, 30].forEach(n => {
+        const el = document.getElementById(`timer-${n}`);
+        if (n === mins) {
+          el.style.background = "rgba(212,167,106,0.28)";
+          el.style.color = "#F5E6CE";
+          el.style.opacity = "1";
+        } else {
+          el.style.background = "rgba(234,225,213,0.08)";
+          el.style.color = "#EAE1D5";
+          el.style.opacity = "0.7";
+        }
+      });
+      if (SleepPod.playing) SleepPod.play();
+      else SleepPod.updateDisplay();
+    }
+
+    function testSleepFadeOut() {
+      SleepPod.remainSeconds = 30;
+      SleepPod.play();
+      showToast("已切入最后 30 秒指数渐弱测试");
+    }
+
+    /* =========================================================================
+       七、往期小票 & 宝的后厨（本地真实音效上传槽）
+       ========================================================================= */
+    function openHistoryModal() {
+      SoundEngine.playKnob();
+      const list = document.getElementById("history-list");
+      if (state.archive.length === 0) {
+        list.innerHTML = `<div class="py-10 text-center text-[13px]" style="color: var(--ink-muted);">还没有撕下的小票，先拧四颗蛋试试吧</div>`;
+      } else {
+        list.innerHTML = state.archive.map((r, idx) => `
+          <div class="p-3.5 rounded-2xl" style="background: var(--surface-subtle);">
+            <div class="flex items-center justify-between text-[11px] mb-1" style="color: var(--ink-muted);">
+              <span class="font-mono font-semibold">${r.orderNo} · ${r.date}</span>
+              <button onclick="copyArchiveOrder(${idx})" class="underline" style="color: var(--ink-secondary);">再复制</button>
+            </div>
+            <div class="text-[13.5px] font-semibold">${r.r1} × ${r.r2}</div>
+            <div class="text-[12px] mt-0.5" style="color: var(--ink-secondary);">${r.genre} · ${r.twist}</div>
+            ${r.ssr ? `<div class="text-[11px] mt-1 font-medium" style="color: #9A7432;">✦ ${r.ssr}</div>` : ""}
+          </div>
+        `).join("");
+      }
+      const m = document.getElementById("modal-history");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function copyArchiveOrder(idx) {
+      SoundEngine.playKnob();
+      copyTextSafe(buildWeChatOrderText(state.archive[idx]));
+      showToast("已复制这张往期小票");
+    }
+
+    function closeHistoryModal() {
+      SoundEngine.playKnob();
+      const m = document.getElementById("modal-history");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function openBackendModal() {
+      SoundEngine.playKnob();
+      document.getElementById("backend-glue").textContent = state.currentGlue;
+      syncForceSSRUI();
+      renderBackendUploadSlots();
+      const m = document.getElementById("modal-backend");
+      m.classList.remove("hidden");
+      m.classList.add("flex");
+    }
+
+    function closeBackendModal() {
+      SoundEngine.playKnob();
+      const m = document.getElementById("modal-backend");
+      m.classList.add("hidden");
+      m.classList.remove("flex");
+    }
+
+    function renderBackendUploadSlots() {
+      const foleyMeta = [
+        { key: "knob", name: "旋钮/按键 (knob)" },
+        { key: "tumble", name: "滚球碰撞 (tumble)" },
+        { key: "drop", name: "掉蛋入槽 (drop)" },
+        { key: "pop", name: "拆开蛋壳 (pop)" },
+        { key: "print", name: "热敏走纸 (print)" },
+        { key: "tear", name: "撕下小票 (tear)" }
+      ];
+      document.getElementById("foley-upload-list").innerHTML = foleyMeta.map(f => `
+        <div class="flex items-center justify-between gap-2 py-1">
+          <span class="truncate">${f.name} ${FOLEY_PACK[f.key] ? "✓" : ""}</span>
+          <label class="px-2.5 py-0.5 rounded-full text-[10.5px] cursor-pointer shrink-0"
+            style="background: var(--surface-solid); border: 1px solid var(--border-hairline);">
+            选音频
+            <input type="file" accept="audio/*" class="hidden" onchange="handleFoleyUpload('${f.key}', this)" />
+          </label>
+        </div>
+      `).join("");
+
+      document.getElementById("sleep-voice-upload-list").innerHTML = DATA.sleepTracks.map(t => `
+        <div class="flex items-center justify-between gap-2 py-1">
+          <span class="truncate">${t.title} ${SLEEP_CUSTOM_BUFFERS[t.id] ? "✓" : ""}</span>
+          <label class="px-2.5 py-0.5 rounded-full text-[10.5px] cursor-pointer shrink-0"
+            style="background: var(--surface-solid); border: 1px solid var(--border-hairline);">
+            选录音
+            <input type="file" accept="audio/*" class="hidden" onchange="handleSleepVoiceUpload(${t.id}, this)" />
+          </label>
+        </div>
+      `).join("");
+    }
+
+    function handleFoleyUpload(key, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      SoundEngine.init();
+      const reader = new FileReader();
+      reader.onload = async e => {
+        try {
+          FOLEY_PACK[key] = await SoundEngine.ctx.decodeAudioData(e.target.result);
+          renderBackendUploadSlots();
+          SoundEngine.playBuffer(FOLEY_PACK[key], 0.75);
+          showToast(`已载入 ${key} 真实音效`);
+        } catch (err) {
+          showToast("音频解码失败，请换 mp3/wav");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function handleSleepVoiceUpload(trackId, input) {
+      const file = input.files && input.files[0];
+      if (!file) return;
+      SoundEngine.init();
+      const reader = new FileReader();
+      reader.onload = async e => {
+        try {
+          SLEEP_CUSTOM_BUFFERS[trackId] = await SoundEngine.ctx.decodeAudioData(e.target.result);
+          renderBackendUploadSlots();
+          showToast(`已替换哄睡音轨 0${trackId + 1}`);
+        } catch (err) {
+          showToast("音频解码失败，请换 mp3/wav");
+        }
+      };
+      reader.readAsArrayBuffer(file);
+    }
+
+    function resetFoleyPack() {
+      Object.keys(FOLEY_PACK).forEach(k => FOLEY_PACK[k] = null);
+      renderBackendUploadSlots();
+      showToast("已恢复默认物理拟音");
+    }
+
+    function refreshGlue() {
+      state.currentGlue = DATA.glues[Math.floor(Math.random() * DATA.glues.length)];
+      const el = document.getElementById("backend-glue");
+      if (el) el.textContent = state.currentGlue;
+    }
+
+    function toggleForceSSR() {
+      SoundEngine.playKnob();
+      state.forceSSR = !state.forceSSR;
+      syncForceSSRUI();
+    }
+
+    function syncForceSSRUI() {
+      const track = document.getElementById("btn-force-ssr");
+      const knob = document.getElementById("force-ssr-knob");
+      if (!track || !knob) return;
+      track.style.background = state.forceSSR ? "#7B9B85" : "rgba(132, 121, 110, 0.28)";
+      knob.style.transform = state.forceSSR ? "translateX(20px)" : "translateX(0)";
+    }
+
+    function backendResetAll() {
+      closeBackendModal();
+      resetRound();
+    }
+
+    function toggleNightMode() {
+      SoundEngine.playKnob();
+      const on = document.body.classList.toggle("night-mode");
+      document.getElementById("btn-night").classList.toggle("active", on);
+      const themeMeta = document.getElementById("meta-theme-color");
+      if (themeMeta) themeMeta.setAttribute("content", on ? "#E5DDD0" : "#FAF7F2");
+      showToast(on ? "2700K 暖石护眼模式" : "莫奈浅色模式");
+    }
+
+    function toggleSound() {
+      SoundEngine.enabled = !SoundEngine.enabled;
+      document.getElementById("icon-vol-on").classList.toggle("hidden", !SoundEngine.enabled);
+      document.getElementById("icon-vol-off").classList.toggle("hidden", SoundEngine.enabled);
+      if (SoundEngine.enabled) SoundEngine.playKnob();
+      showToast(SoundEngine.enabled ? "已开启物理拟音" : "已静音");
+    }
+
+    let toastTimer = null;
+    function showToast(msg) {
+      const t = document.getElementById("toast");
+      t.textContent = msg;
+      t.style.opacity = "1";
+      t.style.transform = "translate(-50%, 0)";
+      if (toastTimer) clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        t.style.opacity = "0";
+        t.style.transform = "translate(-50%, -8px)";
+      }, 2400);
+    }
+
+    window.onload = function () {
+      loadArchive();
+      refreshGlue();
+      renderControls();
+      PhysicsDome.init();
+      GravitySensor.init();
+      // iOS Safari / 微信内首次轻触立即预热 Web Audio，确保第一下音效也不丢声
+      const unlockAudio = () => {
+        SoundEngine.init();
+        document.removeEventListener("touchstart", unlockAudio, true);
+        document.removeEventListener("pointerdown", unlockAudio, true);
+      };
+      document.addEventListener("touchstart", unlockAudio, true);
+      document.addEventListener("pointerdown", unlockAudio, true);
+      document.addEventListener("WeixinJSBridgeReady", () => SoundEngine.init(), false);
+    };
+  </script>
+</body>
+</html>

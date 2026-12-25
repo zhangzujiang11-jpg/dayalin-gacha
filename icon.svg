@@ -1,0 +1,101 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512" width="512" height="512">
+  <defs>
+    <!-- 莫奈暖亚麻釉面底色（满幅不透明，适配 iOS 桌面图标自动裁切） -->
+    <linearGradient id="bgGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#FAF7F2"/>
+      <stop offset="55%" stop-color="#F3EDE3"/>
+      <stop offset="100%" stop-color="#E9E0D2"/>
+    </linearGradient>
+
+    <!-- 背景柔光晕：吉维尼睡莲粉与晨雾蓝 -->
+    <radialGradient id="haloRose" cx="24%" cy="22%" r="55%">
+      <stop offset="0%" stop-color="#C98A9A" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#C98A9A" stop-opacity="0"/>
+    </radialGradient>
+    <radialGradient id="haloBlue" cx="80%" cy="78%" r="52%">
+      <stop offset="0%" stop-color="#6E94AD" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#6E94AD" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 扭蛋球柔焦投影 -->
+    <radialGradient id="ballShadow" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#4A3C2E" stop-opacity="0.24"/>
+      <stop offset="65%" stop-color="#4A3C2E" stop-opacity="0.08"/>
+      <stop offset="100%" stop-color="#4A3C2E" stop-opacity="0"/>
+    </radialGradient>
+
+    <!-- 扭蛋上半球：睡莲玫瑰粉哑光釉 -->
+    <linearGradient id="topShell" x1="20%" y1="0%" x2="85%" y2="100%">
+      <stop offset="0%" stop-color="#D9A0AE"/>
+      <stop offset="52%" stop-color="#C98A9A"/>
+      <stop offset="100%" stop-color="#B06F80"/>
+    </linearGradient>
+
+    <!-- 扭蛋下半球：半透雾面暖奶白 -->
+    <linearGradient id="bottomShell" x1="20%" y1="0%" x2="80%" y2="100%">
+      <stop offset="0%" stop-color="#FDFBF7"/>
+      <stop offset="65%" stop-color="#F5E7EA"/>
+      <stop offset="100%" stop-color="#E6D5D9"/>
+    </linearGradient>
+
+    <!-- 球体内部立体光影 -->
+    <radialGradient id="sphereShade" cx="34%" cy="28%" r="72%">
+      <stop offset="0%" stop-color="#FFFDF9" stop-opacity="0.34"/>
+      <stop offset="58%" stop-color="#000000" stop-opacity="0"/>
+      <stop offset="100%" stop-color="#3A322C" stop-opacity="0.22"/>
+    </radialGradient>
+
+    <!-- 香槟金卡扣渐变 -->
+    <linearGradient id="champagneGold" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#F7EEDB"/>
+      <stop offset="50%" stop-color="#D4A76A"/>
+      <stop offset="100%" stop-color="#B68748"/>
+    </linearGradient>
+
+    <clipPath id="capsuleClip">
+      <circle cx="256" cy="248" r="152"/>
+    </clipPath>
+  </defs>
+
+  <!-- 1. 满幅莫奈暖瓷底图 -->
+  <rect width="512" height="512" fill="url(#bgGrad)"/>
+  <rect width="512" height="512" fill="url(#haloRose)"/>
+  <rect width="512" height="512" fill="url(#haloBlue)"/>
+
+  <!-- 2. 极轻柔的晚安星芒点缀 -->
+  <g fill="#C69C54" opacity="0.72">
+    <path d="M112 106 L116 118 L128 122 L116 126 L112 138 L108 126 L96 122 L108 118 Z"/>
+    <circle cx="394" cy="118" r="6" opacity="0.65"/>
+    <circle cx="412" cy="142" r="3.5" opacity="0.45"/>
+    <circle cx="102" cy="368" r="4.5" fill="#7B9B85" opacity="0.55"/>
+  </g>
+
+  <!-- 3. 底部柔焦地面投影 -->
+  <ellipse cx="256" cy="414" rx="118" ry="22" fill="url(#ballShadow)"/>
+
+  <!-- 4. 莫奈双色釉面扭蛋主体（微倾 -10° 增添灵动感） -->
+  <g transform="rotate(-10 256 248)">
+    <g clip-path="url(#capsuleClip)">
+      <!-- 上半球：睡莲玫瑰粉 -->
+      <rect x="96" y="88" width="320" height="160" fill="url(#topShell)"/>
+      <!-- 下半球：半透暖雾白 -->
+      <rect x="96" y="248" width="320" height="160" fill="url(#bottomShell)"/>
+      <!-- 球面立体阴影 -->
+      <rect x="96" y="88" width="320" height="320" fill="url(#sphereShade)"/>
+      <!-- 银白与暖金双层中缝腰线 -->
+      <rect x="96" y="241" width="320" height="14" fill="#FFFDF9" fill-opacity="0.92"/>
+      <line x1="96" y1="248" x2="416" y2="248" stroke="#D4C7B8" stroke-opacity="0.55" stroke-width="2.5"/>
+      <!-- 左上角环境玻璃高光 -->
+      <ellipse cx="198" cy="176" rx="44" ry="22" transform="rotate(-32 198 176)" fill="#FFFDF9" fill-opacity="0.58"/>
+      <circle cx="164" cy="212" r="9" fill="#FFFDF9" fill-opacity="0.42"/>
+    </g>
+
+    <!-- 外轮廓釉面高光边 -->
+    <circle cx="256" cy="248" r="152" fill="none" stroke="#FFFDF9" stroke-opacity="0.82" stroke-width="4"/>
+
+    <!-- 中央香槟金扭蛋卡扣 -->
+    <circle cx="256" cy="248" r="24" fill="#FFFDF9" stroke="#E2D8CA" stroke-width="3"/>
+    <circle cx="256" cy="248" r="13" fill="url(#champagneGold)"/>
+    <circle cx="252" cy="244" r="3.5" fill="#FFFDF9" fill-opacity="0.72"/>
+  </g>
+</svg>
