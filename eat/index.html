@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>今天吃什么</title>
-  <meta name="description" content="家庭极简菜单扭蛋机，轻轻一按决定今天吃什么">
+  <meta name="description" content="家庭极简菜单扭蛋机，拉动摇杆决定今天吃什么">
   <meta name="theme-color" content="#F4EFE6">
   <meta name="apple-mobile-web-app-capable" content="yes">
   <meta name="apple-mobile-web-app-status-bar-style" content="default">
@@ -14,16 +14,28 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/eat/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/eat/icon-512.png">
   <style>
+    /* 纯本地子集化清秀手写字体（仅含其余 28 道菜名与日期数字） */
+    @font-face {
+      font-family: "EatHandwriting";
+      src: url("/eat/fonts/handwriting-subset.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+    @font-face {
+      font-family: "EatHandwritingDigits";
+      src: url("/eat/fonts/handwriting-digits.woff2") format("woff2");
+      font-weight: 400;
+      font-style: normal;
+      font-display: swap;
+    }
+
     :root {
       --ink-dark: #1C1B1A;
       --ink-muted: #6E675E;
       --vermeer-red: #C44536;
-      --vermeer-ochre: #D49B38;
-      --vermeer-blue: #4C6F8C;
-      --vermeer-sage: #6F8E75;
-      --vermeer-linen: #E6DCC8;
       --paper-cream: #FCFBF7;
-      --apple-black: #1D1D1F;
+      --note-paper: #F6F1E5;
       --stamp-red: #C22D24;
     }
 
@@ -49,62 +61,49 @@
       -webkit-font-smoothing: antialiased;
     }
 
-    /* 单屏精密画廊舞台：无标题、无角落图标，仅呈现扭蛋机实体与底部硬件级主按钮 */
+    /* 单屏绝对光学居中舞台（无标题、无底部按钮，仅呈现扭蛋机实体 + 左噜噜 + 右摇杆） */
     .gallery-stage {
       width: 100%;
       height: 100dvh;
       padding:
         max(14px, env(safe-area-inset-top))
-        12px
-        max(20px, env(safe-area-inset-bottom))
-        12px;
+        0
+        max(16px, env(safe-area-inset-bottom))
+        0;
       display: flex;
-      flex-direction: column;
       align-items: center;
       justify-content: center;
-      gap: clamp(22px, 4.6vh, 40px);
       overflow: hidden;
       position: relative;
     }
 
     /* =========================================================================
-       扭蛋机 + 右侧机械摇杆装配体（总宽 min(90vw, 344px) 光学居中）
-       左侧机身 84% (~288px)，右侧摇杆专属空间 16% (~56px)
+       绝对光学居中主体：扭蛋机本体严格居于视口水平正中线（left: 50% 对称配重）
+       机身宽 244px，在 375px 屏上左右各余 65.5px 对称空间承载左噜噜与右摇杆
        ========================================================================= */
-    .gacha-assembly {
-      width: min(90vw, 344px);
+    .machine-core {
+      width: 244px;
       display: flex;
-      align-items: flex-end;
-      justify-content: flex-start;
+      flex-direction: column;
+      align-items: center;
       position: relative;
       flex-shrink: 0;
       transform-origin: center center;
     }
 
-    /* 左侧扭蛋机主体：占装配总宽 84% */
-    .machine-body {
-      width: 84%;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      position: relative;
-      z-index: 2;
-    }
-
-    /* 1. 上部光学玻璃球罩（约占机身总高 56%） */
+    /* 1. 上部光学玻璃球罩 */
     .glass-dome-shell {
-      width: 92%;
-      aspect-ratio: 1.08 / 1;
+      width: 228px;
+      height: 212px;
       border-radius: 50% 50% 34% 34% / 54% 54% 30% 30%;
       position: relative;
       overflow: hidden;
       cursor: pointer;
       z-index: 3;
       background:
-        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.72) 0%, rgba(248, 244, 236, 0.34) 52%, rgba(212, 203, 188, 0.36) 100%);
+        radial-gradient(circle at 30% 24%, rgba(255, 255, 255, 0.74) 0%, rgba(248, 244, 236, 0.34) 52%, rgba(212, 203, 188, 0.36) 100%);
       box-shadow:
-        /* 外缘 1px 柔和冷白菲涅尔边光 */
-        inset 0 0 0 1.2px rgba(255, 255, 255, 0.82),
+        inset 0 0 0 1.2px rgba(255, 255, 255, 0.84),
         inset 0 10px 26px rgba(255, 255, 255, 0.56),
         inset -10px -12px 24px rgba(42, 33, 24, 0.08),
         0 6px 18px rgba(42, 33, 24, 0.08);
@@ -118,7 +117,6 @@
       z-index: 2;
     }
 
-    /* 球罩底部承载彩蛋的柔和接触影 */
     .dome-floor-shadow {
       position: absolute;
       left: 10%;
@@ -131,7 +129,6 @@
       z-index: 1;
     }
 
-    /* 左上 35° 柔和弯曲摄影棚柔光窗反光高光（低透明渐变椭圆，非生硬白块） */
     .dome-studio-glare {
       position: absolute;
       inset: 0;
@@ -163,9 +160,9 @@
         inset -1.5px -2px 4px rgba(130, 118, 104, 0.16);
     }
 
-    /* 2. 中段金属承托环（8px 高拉丝阳极氧化铝环） */
+    /* 2. 中段 8px 拉丝阳极氧化铝承托环 */
     .aluminum-collar {
-      width: 84%;
+      width: 204px;
       height: 8px;
       margin-top: -3px;
       border-radius: 4px;
@@ -178,15 +175,15 @@
         0 3px 6px rgba(42, 33, 24, 0.16);
     }
 
-    /* 3. 下部暖骨瓷釉面底座（占机身总高约 44%，Squircle 造型） */
-    .ceramic-base {
-      width: 100%;
-      height: 174px;
+    /* 3. 下部苹果陶瓷釉面「馋嘴表情包」底座 */
+    .ceramic-face-base {
+      width: 244px;
+      height: 196px;
       margin-top: -1px;
-      border-radius: 20px 20px 38px 38px;
+      border-radius: 26px 26px 46px 46px;
       background: linear-gradient(145deg, #FDFBF7 0%, #F2EDE3 68%, #E6DFD2 100%);
       box-shadow:
-        inset 0 1.5px 1px rgba(255, 255, 255, 0.95),
+        inset 0 1.5px 1px rgba(255, 255, 255, 0.96),
         0 26px 48px -14px rgba(42, 33, 24, 0.22),
         0 6px 14px -4px rgba(42, 33, 24, 0.16);
       position: relative;
@@ -194,83 +191,252 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      justify-content: flex-end;
-      padding-bottom: 22px;
+      padding-top: 22px;
     }
 
     /* 底座上方极细微骨瓷曲率高光 */
-    .ceramic-base::before {
+    .ceramic-face-base::before {
       content: "";
       position: absolute;
       top: 10px;
-      left: 16px;
-      right: 16px;
+      left: 18px;
+      right: 18px;
       height: 1px;
-      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.75) 30%, rgba(255,255,255,0.2) 100%);
+      background: linear-gradient(90deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0.78) 32%, rgba(255,255,255,0.2) 100%);
       pointer-events: none;
     }
 
-    /* 底座正面下中凹陷拱形出蛋口（真实纵深暗腔） */
-    .dispenser-cavity {
-      width: 82px;
-      height: 68px;
-      border-radius: 41px 41px 16px 16px;
-      background: linear-gradient(180deg, #3A3530 0%, #26221E 100%);
+    /* 馋嘴脸部上半部：俏皮小弯眉 + 立体卡通大眼 + 柔和粉红腮红 */
+    .face-upper {
+      width: 176px;
+      height: 54px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 6px 24px 0;
+    }
+
+    /* 俏皮小弯眉 */
+    .eyebrow {
+      position: absolute;
+      top: 0;
+      width: 22px;
+      height: 8px;
+      border-top: 3px solid #4A3E35;
+      border-radius: 50% 50% 0 0;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .eyebrow.left { left: 25px; transform: rotate(-8deg); }
+    .eyebrow.right { right: 25px; transform: rotate(8deg); }
+
+    .ceramic-face-base.peeking .eyebrow.left { transform: translateY(-4px) rotate(-14deg); }
+    .ceramic-face-base.peeking .eyebrow.right { transform: translateY(-4px) rotate(14deg); }
+    .ceramic-face-base.happy .eyebrow.left { transform: translateY(-2px) rotate(-4deg); }
+    .ceramic-face-base.happy .eyebrow.right { transform: translateY(-2px) rotate(4deg); }
+
+    /* 立体卡通大眼 */
+    .face-eye {
+      width: 26px;
+      height: 28px;
+      border-radius: 50%;
+      background: radial-gradient(circle at 42% 38%, #3B322C 0%, #1E1814 78%);
       box-shadow:
-        inset 0 6px 10px rgba(0, 0, 0, 0.45),
-        inset 0 -2px 4px rgba(255, 248, 236, 0.08),
-        0 1.5px 0 rgba(255, 255, 255, 0.85),
-        0 -1px 1px rgba(42, 33, 24, 0.14);
+        inset 0 2px 4px rgba(0, 0, 0, 0.5),
+        0 1.5px 0 rgba(255, 255, 255, 0.85);
+      position: relative;
+      overflow: hidden;
+      transition: transform 200ms cubic-bezier(0.22, 1, 0.36, 1), opacity 140ms ease;
+    }
+
+    .eye-pupil-group {
+      position: absolute;
+      inset: 0;
+      transition: transform 220ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    /* 主高光点 + 次高光点 */
+    .eye-glint-lg {
+      position: absolute;
+      top: 5px;
+      left: 6px;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.94);
+    }
+    .eye-glint-sm {
+      position: absolute;
+      bottom: 6px;
+      right: 6px;
+      width: 3.5px;
+      height: 3.5px;
+      border-radius: 50%;
+      background: rgba(255, 255, 255, 0.72);
+    }
+
+    /* 待机自然眨眼动画 */
+    .ceramic-face-base.blinking .face-eye {
+      transform: scaleY(0.1);
+    }
+
+    /* 拉动摇杆：兴奋微瞪向上偷瞄玻璃罩 */
+    .ceramic-face-base.peeking .face-eye {
+      transform: scale(1.12);
+    }
+    .ceramic-face-base.peeking .eye-pupil-group {
+      transform: translateY(-4px);
+    }
+
+    /* 开心弯弯笑眼（扭蛋落进嘴里瞬间切换） */
+    .happy-eye {
+      position: absolute;
+      top: 16px;
+      width: 26px;
+      height: 15px;
+      border-top: 4px solid #2A211B;
+      border-radius: 50% 50% 0 0;
+      opacity: 0;
+      transform: scale(0.75);
+      transition: opacity 150ms ease, transform 200ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      pointer-events: none;
+    }
+    .happy-eye.left { left: 24px; }
+    .happy-eye.right { right: 24px; }
+
+    .ceramic-face-base.happy .face-eye {
+      opacity: 0;
+      transform: scale(0.7);
+    }
+    .ceramic-face-base.happy .happy-eye {
+      opacity: 1;
+      transform: scale(1);
+    }
+
+    /* 柔和粉红腮红 */
+    .cheek-blush {
+      position: absolute;
+      top: 34px;
+      width: 28px;
+      height: 14px;
+      border-radius: 50%;
+      background: radial-gradient(ellipse at center, rgba(238, 128, 128, 0.42) 0%, rgba(238, 128, 128, 0) 75%);
+      transition: transform 220ms ease, opacity 220ms ease;
+      pointer-events: none;
+    }
+    .cheek-blush.left { left: 2px; }
+    .cheek-blush.right { right: 2px; }
+    .ceramic-face-base.happy .cheek-blush {
+      transform: scale(1.22);
+      opacity: 1;
+    }
+
+    /* 馋嘴大张出蛋口（上排圆润小白牙 + 纵深暗暖口腔 + 粉嫩立体舌头） */
+    .hungry-mouth {
+      width: 104px;
+      height: 76px;
+      margin-top: 10px;
+      border-radius: 26px 26px 50px 50px / 18px 18px 54px 54px;
+      background: linear-gradient(180deg, #3D1C1B 0%, #240D0E 100%);
+      box-shadow:
+        inset 0 8px 12px rgba(0, 0, 0, 0.56),
+        inset 0 -3px 6px rgba(255, 220, 210, 0.08),
+        0 2px 0 rgba(255, 255, 255, 0.88),
+        0 -1px 1.5px rgba(42, 33, 24, 0.16);
       position: relative;
       overflow: hidden;
       display: flex;
       align-items: flex-end;
       justify-content: center;
-      padding-bottom: 8px;
+      padding-bottom: 9px;
     }
 
-    /* 出蛋口底部金属托唇微光 */
-    .dispenser-cavity::after {
-      content: "";
+    /* 上排圆润可爱小白牙 */
+    .mouth-teeth {
       position: absolute;
-      left: 8px;
-      right: 8px;
-      bottom: 2px;
-      height: 5px;
-      border-radius: 50%;
-      background: radial-gradient(ellipse at center, rgba(0, 0, 0, 0.42) 0%, rgba(0, 0, 0, 0) 80%);
+      top: -1px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 2px;
+      z-index: 3;
       pointer-events: none;
     }
+    .tooth {
+      width: 15px;
+      height: 11px;
+      background: linear-gradient(180deg, #FFFFFF 0%, #F4EFE6 100%);
+      border-radius: 0 0 7px 7px;
+      box-shadow: 0 1.5px 2px rgba(0, 0, 0, 0.28);
+    }
+    .tooth.side {
+      width: 12px;
+      height: 9px;
+      border-radius: 0 0 6px 6px;
+    }
 
-    /* 暗腔内落定的双色小扭蛋（第 2 拍滑出，第 3 拍坐标接力交棒给顶层大扭蛋） */
-    .cavity-capsule {
-      width: 38px;
-      height: 38px;
+    /* 底部粉嫩圆润立体舌头 */
+    .mouth-tongue {
+      position: absolute;
+      bottom: -14px;
+      left: 50%;
+      transform: translateX(-50%);
+      width: 74px;
+      height: 36px;
+      border-radius: 50% 50% 42% 42%;
+      background: radial-gradient(ellipse at 50% 24%, #F99AA4 0%, #E76B78 65%, #C94D5C 100%);
+      box-shadow: inset 0 2px 4px rgba(255, 255, 255, 0.36);
+      z-index: 1;
+      pointer-events: none;
+    }
+    .mouth-tongue::after {
+      content: "";
+      position: absolute;
+      top: 5px;
+      left: 50%;
+      width: 2px;
+      height: 13px;
+      margin-left: -1px;
+      border-radius: 1px;
+      background: rgba(168, 46, 62, 0.28);
+    }
+
+    /* 精准掉进馋嘴里、落在舌头上轻弹两下的双色/大花袄扭蛋 */
+    .mouth-capsule {
+      width: 40px;
+      height: 40px;
       border-radius: 50%;
       position: relative;
       z-index: 2;
       opacity: 0;
-      transform: translate3d(0, -54px, 0) scale(0.84);
+      transform: translate3d(0, -56px, 0) scale(0.84);
       box-shadow:
-        0 5px 10px rgba(0, 0, 0, 0.42),
+        0 6px 12px rgba(0, 0, 0, 0.45),
         inset -3px -4px 7px rgba(30, 24, 18, 0.24);
       overflow: hidden;
       will-change: transform, opacity;
     }
 
-    .cavity-capsule-top {
+    .mouth-capsule-top {
       position: absolute;
       inset: 0 0 50% 0;
       background: var(--cap-color, #C44536);
     }
 
-    .cavity-capsule-bottom {
+    .mouth-capsule-bottom {
       position: absolute;
       inset: 50% 0 0 0;
       background: #F7F2E7;
     }
 
-    .cavity-capsule::before {
+    .mouth-capsule.is-peony .mouth-capsule-top,
+    .mouth-capsule.is-peony .mouth-capsule-bottom {
+      background-image: var(--peony-tex);
+      background-size: 40px 40px;
+      background-position: center center;
+    }
+
+    .mouth-capsule::before {
       content: "";
       position: absolute;
       left: 0;
@@ -279,11 +445,11 @@
       height: 1.5px;
       margin-top: -0.75px;
       background: rgba(255, 255, 255, 0.88);
-      box-shadow: 0 0.8px 0 rgba(42, 33, 24, 0.18);
+      box-shadow: 0 0.8px 0 rgba(42, 33, 24, 0.2);
       z-index: 3;
     }
 
-    .cavity-capsule::after {
+    .mouth-capsule::after {
       content: "";
       position: absolute;
       top: 16%;
@@ -296,207 +462,352 @@
       z-index: 4;
     }
 
-    .cavity-capsule.drop-in {
-      animation: cavityDrop 260ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    .mouth-capsule.drop-in {
+      animation: tongueBounceDrop 320ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
     }
 
-    @keyframes cavityDrop {
-      0% {
-        opacity: 0;
-        transform: translate3d(0, -52px, 0) scale(0.82) rotate(-22deg);
-      }
-      55% {
-        opacity: 1;
-        transform: translate3d(0, 3px, 0) scale(1.03, 0.96) rotate(6deg);
-      }
-      78% {
-        opacity: 1;
-        transform: translate3d(0, -3px, 0) scale(0.99, 1.02) rotate(-2deg);
-      }
-      100% {
-        opacity: 1;
-        transform: translate3d(0, 0, 0) scale(1) rotate(0deg);
-      }
+    @keyframes tongueBounceDrop {
+      0% { opacity: 0; transform: translate3d(0, -54px, 0) scale(0.82) rotate(-20deg); }
+      46% { opacity: 1; transform: translate3d(0, 4px, 0) scale(1.05, 0.94) rotate(8deg); }
+      66% { opacity: 1; transform: translate3d(0, -7px, 0) scale(0.97, 1.04) rotate(-4deg); }
+      84% { opacity: 1; transform: translate3d(0, 2px, 0) scale(1.02, 0.98) rotate(2deg); }
+      100% { opacity: 1; transform: translate3d(0, 0, 0) scale(1) rotate(0deg); }
     }
 
     /* =========================================================================
-       机身右侧实体游戏机机械摇杆（占装配总宽 16%，精准嵌合陶瓷底座右侧中上腰线）
+       左侧肩部「噜噜」吃播循环动画（严格还原附图：暖黄渐变大橘嘴 + 头顶绿蒂小橘子 + 星星蓝裤）
+       左缘位于机身左侧 -46px，在 375px 屏上留白 ~19.5px，与右侧摇杆完全对称平衡
        ========================================================================= */
-    .lever-bay {
-      width: 16%;
-      height: 174px;
-      position: relative;
-      z-index: 1;
-      flex-shrink: 0;
-    }
-
-    /* 嵌入式暗钛灰机械槽座（紧贴机身右侧弧面，严禁浮空） */
-    .lever-socket {
+    .lulu-perch {
       position: absolute;
-      left: -6px;
-      top: 50px;
-      width: 18px;
-      height: 46px;
-      border-radius: 4px 10px 10px 4px;
-      background: linear-gradient(180deg, #4A4641 0%, #2E2B28 100%);
-      box-shadow:
-        inset 1px 1px 2px rgba(255, 255, 255, 0.18),
-        inset -2px -2px 5px rgba(0, 0, 0, 0.52),
-        2px 6px 12px rgba(42, 33, 24, 0.22);
-      z-index: 2;
-    }
-
-    /* 槽座内部轴孔凹槽 */
-    .lever-socket::after {
-      content: "";
-      position: absolute;
-      right: 3px;
-      top: 7px;
-      bottom: 7px;
-      width: 6px;
-      border-radius: 3px;
-      background: #1B1917;
-      box-shadow: inset 0 2px 3px rgba(0, 0, 0, 0.8);
-    }
-
-    /* 摇杆枢轴组：transform-origin 精确锁定在槽座内部轴心点 */
-    .lever-pivot {
-      position: absolute;
-      left: 0px;
-      top: 73px;
-      width: 10px;
-      height: 10px;
-      transform-origin: 0px 0px;
-      transform: rotate(4deg);
-      cursor: pointer;
-      z-index: 3;
+      left: -46px;
+      top: 146px;
+      width: 82px;
+      height: 92px;
+      z-index: 6;
+      pointer-events: none;
+      transform-origin: 50% 88%;
       will-change: transform;
     }
 
-    /* 扩大可点击/轻拨热区（长辈友好，不改变视觉大小） */
-    .lever-hit-area {
+    .lulu-perch.hop {
+      animation: luluHappyHop 460ms cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+
+    @keyframes luluHappyHop {
+      0% { transform: translateY(0) scale(1, 1); }
+      22% { transform: translateY(3px) scale(1.07, 0.92); }
+      55% { transform: translateY(-16px) scale(0.95, 1.06); }
+      82% { transform: translateY(2px) scale(1.03, 0.97); }
+      100% { transform: translateY(0) scale(1, 1); }
+    }
+
+    /* 噜噜 6.5s 三段式吃播循环关键帧 */
+    .lulu-head {
+      transform-origin: 50px 52px;
+      animation: luluHeadCycle 6.5s ease-in-out infinite;
+    }
+    @keyframes luluHeadCycle {
+      0%, 6%, 12%, 18%, 24%, 30%, 36%, 42% { transform: rotate(-2deg) translateY(0px); }
+      3%, 9%, 15%, 21%, 27%, 33%, 39% { transform: rotate(2.5deg) translateY(1.2px); }
+      46%, 64% { transform: rotate(-1.5deg) translateY(0px); }
+      72%, 90% { transform: rotate(3.5deg) translateY(0.8px); }
+      81% { transform: rotate(-3.5deg) translateY(0px); }
+      100% { transform: rotate(-2deg) translateY(0px); }
+    }
+
+    /* 腮帮子卖力咀嚼（0~2.8s = 0%~43%） */
+    .lulu-cheeks {
+      transform-origin: 50px 58px;
+      animation: luluChew 6.5s ease-in-out infinite;
+    }
+    @keyframes luluChew {
+      0%, 44%, 100% { transform: scale(1, 1); }
+      5%, 13%, 21%, 29%, 37% { transform: scale(1.07, 0.95); }
+      9%, 17%, 25%, 33%, 41% { transform: scale(0.96, 1.04); }
+    }
+
+    /* 噜噜嘴巴张合咀嚼 */
+    .lulu-mouth-open {
+      transform-origin: 50px 61px;
+      animation: luluMouthChew 6.5s ease-in-out infinite;
+    }
+    @keyframes luluMouthChew {
+      0%, 43%, 100% { transform: scaleY(0.25); opacity: 0.9; }
+      4%, 12%, 20%, 28%, 36% { transform: scaleY(1.05); opacity: 1; }
+      8%, 16%, 24%, 32%, 40% { transform: scaleY(0.35); opacity: 0.9; }
+      68%, 94% { transform: scaleY(0.18); opacity: 0.75; }
+    }
+
+    /* 眼睛：吃东西/擦嘴睁圆，摸肚子享受（66%~98%）眯成弯弯月牙 */
+    .lulu-eyes-open {
+      animation: luluEyesOpen 6.5s step-end infinite;
+    }
+    @keyframes luluEyesOpen {
+      0%, 66% { opacity: 1; }
+      67%, 97% { opacity: 0; }
+      98%, 100% { opacity: 1; }
+    }
+
+    .lulu-eyes-happy {
+      animation: luluEyesHappy 6.5s step-end infinite;
+    }
+    @keyframes luluEyesHappy {
+      0%, 66% { opacity: 0; }
+      67%, 97% { opacity: 1; }
+      98%, 100% { opacity: 0; }
+    }
+
+    /* 左手：0~43% 捧零食送嘴，66%~100% 轻扶圆肚 */
+    .lulu-arm-left {
+      transform-origin: 30px 76px;
+      animation: luluArmLeft 6.5s ease-in-out infinite;
+    }
+    @keyframes luluArmLeft {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      8%, 24%, 38% { transform: translate(7px, -13px) rotate(-18deg); }
+      16%, 32% { transform: translate(4px, -9px) rotate(-10deg); }
+      46%, 64% { transform: translate(0, 2px) rotate(6deg); }
+      72%, 92% { transform: translate(6px, 4px) rotate(12deg); }
+    }
+
+    /* 右手：0~43% 捧零食 -> 43%~66% 抬手嘴边擦两下 -> 66%~100% 摸圆肚子画圈 */
+    .lulu-arm-right {
+      transform-origin: 70px 76px;
+      animation: luluArmRight 6.5s ease-in-out infinite;
+    }
+    @keyframes luluArmRight {
+      0%, 100% { transform: translate(0, 0) rotate(0deg); }
+      8%, 24%, 38% { transform: translate(-7px, -13px) rotate(18deg); }
+      16%, 32% { transform: translate(-4px, -9px) rotate(10deg); }
+      /* 擦嘴巴两下 */
+      46% { transform: translate(-15px, -15px) rotate(28deg); }
+      51% { transform: translate(-8px, -14px) rotate(16deg); }
+      56% { transform: translate(-16px, -15px) rotate(30deg); }
+      61% { transform: translate(-8px, -14px) rotate(16deg); }
+      /* 摸圆肚子温柔画圈 */
+      70% { transform: translate(-11px, 3px) rotate(8deg); }
+      78% { transform: translate(-15px, 6px) rotate(14deg); }
+      86% { transform: translate(-9px, 7px) rotate(6deg); }
+      94% { transform: translate(-13px, 2px) rotate(10deg); }
+    }
+
+    /* 小点心/爆米花（0~42% 显露在手边，吃完后消失） */
+    .lulu-snack {
+      animation: luluSnackVis 6.5s ease-in-out infinite;
+    }
+    @keyframes luluSnackVis {
+      0%, 38% { opacity: 1; transform: translate(0, 0) scale(1); }
+      42%, 96% { opacity: 0; transform: translate(0, -4px) scale(0.5); }
+      100% { opacity: 1; transform: translate(0, 0) scale(1); }
+    }
+
+    /* 极细小点心碎屑飘落（0~42%） */
+    .lulu-crumb {
+      animation: luluCrumbFall 6.5s linear infinite;
+    }
+    .lulu-crumb.c2 { animation-delay: 0.45s; }
+    @keyframes luluCrumbFall {
+      0%, 10% { opacity: 0; transform: translate(0, 0); }
+      14% { opacity: 0.95; transform: translate(-2px, 3px); }
+      26% { opacity: 0; transform: translate(-5px, 16px); }
+      30% { opacity: 0; transform: translate(2px, 0); }
+      34% { opacity: 0.9; transform: translate(4px, 4px); }
+      44%, 100% { opacity: 0; transform: translate(6px, 18px); }
+    }
+
+    /* 满足腮红（摸肚子时微深） */
+    .lulu-happy-blush {
+      animation: luluBlush 6.5s ease-in-out infinite;
+    }
+    @keyframes luluBlush {
+      0%, 64%, 100% { opacity: 0.3; }
+      72%, 94% { opacity: 0.72; }
+    }
+
+    /* =========================================================================
+       右侧「前后拉动」2.5D 透视街机拉杆（严禁左右甩动，与左侧噜噜完全对称配重）
+       ========================================================================= */
+    .lever-module {
       position: absolute;
-      left: -14px;
-      top: -80px;
-      width: 60px;
-      height: 100px;
+      right: -46px;
+      top: 238px;
+      width: 52px;
+      height: 132px;
+      z-index: 6;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    /* 宽 74px 高 136px 隐形防误触热区，方便长辈精准点击或向下拉动 */
+    .lever-hit-zone {
+      position: absolute;
+      left: -12px;
+      top: -12px;
+      width: 74px;
+      height: 136px;
       cursor: pointer;
+      z-index: 10;
+      touch-action: none;
     }
 
-    /* CNC 拉丝铝摇杆金属杆（长 52px、粗 9px，横向金属渐变反光） */
-    .lever-rod {
-      position: absolute;
-      left: 0;
-      bottom: 0;
-      width: 9px;
-      height: 52px;
-      border-radius: 4.5px;
-      background: linear-gradient(90deg, #9C978E 0%, #ECE8E0 36%, #CFCAC0 68%, #858078 100%);
+    /* 紧贴底座右侧弧面的竖直金属滑槽 */
+    .lever-track-housing {
+      position: relative;
+      width: 24px;
+      height: 92px;
+      margin-left: -14px;
+      border-radius: 6px 12px 12px 6px;
+      background: linear-gradient(180deg, #524E49 0%, #312E2A 100%);
       box-shadow:
-        1px 4px 8px rgba(42, 33, 24, 0.20),
-        inset 0 1px 0 rgba(255, 255, 255, 0.7);
-      pointer-events: none;
+        inset 1px 1px 2px rgba(255, 255, 255, 0.2),
+        inset -2px -2px 6px rgba(0, 0, 0, 0.52),
+        3px 8px 16px rgba(42, 33, 24, 0.24);
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
     }
 
-    /* 顶部维米尔朱红烤漆圆球手柄（直径 34px） */
-    .lever-knob {
+    .lever-track-slot {
+      width: 8px;
+      height: 100%;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #181614 0%, #2B2724 100%);
+      box-shadow: inset 0 2px 5px rgba(0, 0, 0, 0.85);
+      position: relative;
+    }
+
+    /* 随 2.5D 前后弧线透视自然压缩/伸展的 CNC 金属连接杆 */
+    .lever-stem {
       position: absolute;
-      left: -12.5px;
-      bottom: 43px;
-      width: 34px;
-      height: 34px;
+      left: 50%;
+      top: 50%;
+      width: 10px;
+      height: 36px;
+      margin-left: -5px;
+      border-radius: 5px;
+      background: linear-gradient(90deg, #8F8A82 0%, #EFECE5 38%, #C9C4BA 70%, #7C7770 100%);
+      box-shadow: 2px 4px 8px rgba(42, 33, 24, 0.28);
+      transform-origin: center bottom;
+      transform: translate3d(0, -34px, 0) scaleY(1);
+      pointer-events: none;
+      z-index: 4;
+      will-change: transform;
+    }
+
+    /* 维米尔朱红烤漆圆球手柄（直径 36px，2.5D 前后弧线推进放大） */
+    .lever-ball {
+      position: absolute;
+      left: 50%;
+      top: 10px;
+      width: 36px;
+      height: 36px;
+      margin-left: -18px;
       border-radius: 50%;
       background:
-        radial-gradient(circle at 30% 26%, #EE7C6B 0%, #C44536 44%, #8E2A1E 84%, #6D1D14 100%);
+        radial-gradient(circle at 30% 26%, #F08070 0%, #C44536 44%, #8E2A1E 84%, #681B12 100%);
       box-shadow:
-        0 8px 14px rgba(42, 33, 24, 0.26),
+        0 8px 14px rgba(42, 33, 24, 0.28),
         inset -3px -4px 6px rgba(244, 210, 180, 0.24);
+      transform: translate3d(0, -14px, 0) scale(1);
       pointer-events: none;
+      z-index: 5;
+      will-change: transform, box-shadow;
     }
 
-    /* 球头左上锐利烤漆高光点 */
-    .lever-knob::before {
+    .lever-ball::before {
       content: "";
       position: absolute;
       top: 5px;
       left: 7px;
-      width: 10px;
-      height: 6px;
+      width: 11px;
+      height: 6.5px;
       border-radius: 50%;
       transform: rotate(-35deg);
-      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0) 78%);
+      background: radial-gradient(ellipse at center, rgba(255, 255, 255, 0.94) 0%, rgba(255, 255, 255, 0) 78%);
     }
 
-    /* 摇杆下压状态（240ms 机械阻力曲线，+62deg） */
-    .lever-pivot.pulling {
-      transition: transform 240ms cubic-bezier(0.32, 0, 0.24, 1);
-      transform: rotate(66deg);
+    /* 自动下压关键帧：260ms 经过中段最靠近镜头放大至 scale(1.22)，底端停在 scale(1.10) */
+    .lever-module.pulling .lever-ball {
+      animation: leverBallPull 260ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
+    }
+    @keyframes leverBallPull {
+      0% {
+        transform: translate3d(0, -14px, 0) scale(1);
+        box-shadow: 0 8px 14px rgba(42, 33, 24, 0.28), inset -3px -4px 6px rgba(244, 210, 180, 0.24);
+      }
+      50% {
+        transform: translate3d(4px, 24px, 0) scale(1.22);
+        box-shadow: 4px 20px 26px rgba(42, 33, 24, 0.36), inset -3px -4px 6px rgba(244, 210, 180, 0.28);
+      }
+      100% {
+        transform: translate3d(2px, 52px, 0) scale(1.10);
+        box-shadow: 2px 12px 18px rgba(42, 33, 24, 0.30), inset -3px -4px 6px rgba(244, 210, 180, 0.24);
+      }
     }
 
-    /* 摇杆弹簧回弹归位 */
-    .lever-pivot.releasing {
-      transition: transform 340ms cubic-bezier(0.34, 1.56, 0.64, 1);
-      transform: rotate(4deg);
+    .lever-module.pulling .lever-stem {
+      animation: leverStemPull 260ms cubic-bezier(0.32, 0, 0.24, 1) forwards;
+    }
+    @keyframes leverStemPull {
+      0% { transform: translate3d(0, -34px, 0) scaleY(1); }
+      50% { transform: translate3d(2px, -8px, 0) scaleY(0.36); }
+      100% { transform: translate3d(1px, 2px, 0) scaleY(-0.88); }
+    }
+
+    /* 弹簧回弹态 */
+    .lever-module.releasing .lever-ball {
+      transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 360ms ease;
+      transform: translate3d(0, -14px, 0) scale(1);
+      box-shadow: 0 8px 14px rgba(42, 33, 24, 0.28), inset -3px -4px 6px rgba(244, 210, 180, 0.24);
+    }
+    .lever-module.releasing .lever-stem {
+      transition: transform 360ms cubic-bezier(0.34, 1.56, 0.64, 1);
+      transform: translate3d(0, -34px, 0) scaleY(1);
+    }
+
+    /* 摇杆槽正下方极克制浅灰微字提示「下拉摇杆」+ 淡淡向下箭头，首次操作后淡出 */
+    .lever-hint {
+      margin-top: 10px;
+      margin-left: 4px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 2px;
+      color: rgba(110, 103, 94, 0.72);
+      font-size: 11px;
+      font-weight: 500;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      pointer-events: none;
+      transition: opacity 420ms ease, transform 420ms ease;
+    }
+
+    .lever-hint.faded {
+      opacity: 0;
+      transform: translateY(4px);
+    }
+
+    .lever-hint-arrow {
+      width: 12px;
+      height: 12px;
+      opacity: 0.68;
+      animation: hintBob 1.9s ease-in-out infinite;
+    }
+
+    @keyframes hintBob {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(3px); }
+    }
+
+    /* 极小高度视口平滑微缩 */
+    @media (max-height: 540px) {
+      .machine-core { transform: scale(0.9); }
     }
 
     /* =========================================================================
-       底部 Apple 硬件深空炭黑主按钮「摇一顿饭」
-       ========================================================================= */
-    .btn-primary-hardware {
-      width: min(78vw, 300px);
-      height: 58px;
-      border-radius: 29px;
-      border: none;
-      background: linear-gradient(180deg, #27272A 0%, #1D1D1F 100%);
-      color: #FFFFFF;
-      font-size: 21px;
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      cursor: pointer;
-      flex-shrink: 0;
-      box-shadow:
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.20),
-        0 12px 24px -8px rgba(29, 29, 31, 0.36),
-        0 3px 8px rgba(29, 29, 31, 0.16);
-      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease, box-shadow 120ms ease;
-    }
-
-    .btn-primary-hardware:active:not(:disabled) {
-      transform: scale(0.97) translateY(1px);
-      box-shadow:
-        inset 0 1px 0.5px rgba(255, 255, 255, 0.14),
-        0 6px 14px -6px rgba(29, 29, 31, 0.34);
-    }
-
-    .btn-primary-hardware:disabled {
-      opacity: 0.74;
-      cursor: default;
-      transform: scale(0.985);
-    }
-
-    /* 小高度视口（微信 375×667 扣除导航栏后约 560px）平滑缩放，确保摇杆与按钮零裁切 */
-    @media (max-height: 620px) {
-      .gallery-stage {
-        gap: 18px;
-      }
-      .gacha-assembly {
-        transform: scale(0.91);
-        margin: -14px 0;
-      }
-    }
-
-    @media (max-height: 550px) {
-      .gallery-stage {
-        gap: 14px;
-      }
-      .gacha-assembly {
-        transform: scale(0.83);
-        margin: -26px 0;
-      }
-    }
-
-    /* =========================================================================
-       四拍独立顶层舞台（预模糊景深层 + 坐标接力大扭蛋 + 阶段 A/B 纸条小票）
+       顶层独立舞台（预模糊景深层 + 嘴部接力大扭蛋 + 真实横线手写纸条 + 超市热敏小票）
        ========================================================================= */
     .reveal-stage {
       position: fixed;
@@ -512,7 +823,6 @@
       pointer-events: auto;
     }
 
-    /* 预模糊毛玻璃景深层：固定 blur(14px)，动画全程仅过渡 opacity (0 -> 1)，60fps 零掉帧 */
     .stage-backdrop {
       position: absolute;
       inset: 0;
@@ -528,7 +838,7 @@
       opacity: 1;
     }
 
-    /* 高精度双半立体大扭蛋（目标直径 158px） */
+    /* 高精度双半立体大扭蛋（158px，支持普通维米尔油画色与东北大花袄专属纹理） */
     .hero-capsule {
       position: fixed;
       left: 50%;
@@ -541,20 +851,6 @@
       opacity: 0;
       pointer-events: none;
       will-change: transform, opacity;
-    }
-
-    /* 扭蛋内部暗腔核心阴影（裂壳瞬间显露立体内壁） */
-    .hero-capsule-core {
-      position: absolute;
-      inset: 14px;
-      border-radius: 50%;
-      background: radial-gradient(circle at 50% 45%, #4A423A 0%, #241F1B 100%);
-      opacity: 0;
-      transition: opacity 180ms ease;
-    }
-
-    .hero-capsule.splitting .hero-capsule-core {
-      opacity: 0;
     }
 
     .hero-shell-top,
@@ -581,7 +877,6 @@
         0 18px 34px rgba(42, 33, 24, 0.24);
     }
 
-    /* 上半彩壳顶左柔光点 */
     .hero-shell-top::after {
       content: "";
       position: absolute;
@@ -605,39 +900,53 @@
         0 24px 40px -8px rgba(42, 33, 24, 0.26);
     }
 
-    /* 赤道合缝微影 */
+    /* 东北大花袄专属大扭蛋（抽中「下馆子随便点」强绑定） */
+    .hero-capsule.is-peony .hero-shell-top {
+      background-image:
+        radial-gradient(circle at 32% 36%, rgba(255, 255, 255, 0.34) 0%, rgba(255, 255, 255, 0) 48%),
+        radial-gradient(circle at 68% 95%, rgba(28, 22, 16, 0.26) 0%, rgba(28, 22, 16, 0) 64%),
+        var(--peony-tex);
+      background-size: 158px 158px, 158px 158px, 158px 158px;
+      background-position: 0 0, 0 0, 0 0;
+    }
+
+    .hero-capsule.is-peony .hero-shell-bottom {
+      background-image:
+        radial-gradient(circle at 32% 18%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 52%),
+        radial-gradient(circle at 60% 80%, rgba(28, 22, 16, 0.28) 0%, rgba(28, 22, 16, 0) 65%),
+        var(--peony-tex);
+      background-size: 158px 158px, 158px 158px, 158px 158px;
+      background-position: 0 -79px, 0 -79px, 0 -79px;
+    }
+
     .hero-seam {
       position: absolute;
       left: 0;
       right: 0;
       top: 78px;
       height: 2px;
-      background: linear-gradient(90deg, rgba(42,33,24,0.12) 0%, rgba(255,255,255,0.92) 32%, rgba(42,33,24,0.16) 100%);
+      background: linear-gradient(90deg, rgba(42,33,24,0.14) 0%, rgba(255,255,255,0.92) 32%, rgba(42,33,24,0.18) 100%);
       z-index: 3;
       transition: opacity 120ms ease;
     }
 
-    .hero-capsule.splitting .hero-seam {
-      opacity: 0;
-    }
-
+    .hero-capsule.splitting .hero-seam { opacity: 0; }
     .hero-capsule.splitting .hero-shell-top {
       transform: translate3d(16px, -74px, 0) rotate(-14deg);
       opacity: 0;
     }
-
     .hero-capsule.splitting .hero-shell-bottom {
       transform: translate3d(-14px, 74px, 0) rotate(12deg);
       opacity: 0;
     }
 
     /* =========================================================================
-       阶段 A：蛋内纸条（待决定）
+       阶段 A：真实横线手写纸条（刚从笔记本撕下的手感纸条 + 17 道真实手写 PNG / 28 道本地手写体）
        ========================================================================= */
     .note-stage {
       position: relative;
       z-index: 90;
-      width: min(82vw, 304px);
+      width: min(86vw, 316px);
       display: none;
       flex-direction: column;
       align-items: center;
@@ -647,9 +956,7 @@
       will-change: transform, opacity;
     }
 
-    .note-stage.mounted {
-      display: flex;
-    }
+    .note-stage.mounted { display: flex; }
 
     .note-stage.open {
       transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
@@ -663,53 +970,97 @@
       transform: scale(0.92) translateY(10px);
     }
 
-    .note-paper {
+    .torn-note-wrap {
       width: 100%;
-      background: var(--paper-cream);
-      border-radius: 14px;
-      padding: 22px 20px 30px;
-      box-shadow:
-        0 20px 42px -12px rgba(42, 33, 24, 0.22),
-        0 4px 12px rgba(42, 33, 24, 0.08),
-        inset 0 1px 0 rgba(255, 255, 255, 0.96);
-      position: relative;
-      text-align: center;
+      transform: rotate(-0.8deg);
+      filter: drop-shadow(0 18px 28px rgba(42, 33, 24, 0.20)) drop-shadow(0 3px 8px rgba(42, 33, 24, 0.10));
     }
 
-    /* 纸条极细微折叠压痕 */
-    .note-paper::after {
-      content: "";
-      position: absolute;
-      left: 14px;
-      right: 14px;
-      top: 50%;
-      height: 1px;
-      background: linear-gradient(90deg, rgba(42,33,24,0) 0%, rgba(42,33,24,0.045) 50%, rgba(42,33,24,0) 100%);
+    .torn-edge-svg {
+      display: block;
+      width: 100%;
+      height: 10px;
+    }
+
+    /* 暖米白横线笔记本纸底 #F6F1E5 */
+    .ruled-note-body {
+      width: 100%;
+      min-height: 174px;
+      padding: 12px 22px 24px;
+      background-color: var(--note-paper);
+      background-image:
+        repeating-linear-gradient(
+          to bottom,
+          transparent 0px,
+          transparent 37px,
+          rgba(132, 124, 114, 0.28) 37px,
+          rgba(132, 124, 114, 0.28) 38px
+        ),
+        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35) 0%, rgba(226, 217, 198, 0.18) 100%);
+      background-position: 0 6px, 0 0;
+      position: relative;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* 左上角手写日期（稳落第一条横线上） */
+    .ruled-note-date {
+      font-family: "EatHandwritingDigits", "EatHandwriting", cursive, sans-serif;
+      font-size: 19px;
+      line-height: 30px;
+      letter-spacing: 0.06em;
+      color: #544D46;
+      text-align: left;
+      padding-left: 2px;
+      mix-blend-mode: multiply;
+    }
+
+    /* 横线正中手写菜名展示区 */
+    .ruled-dish-slot {
+      flex: 1;
+      min-height: 104px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding-top: 8px;
+    }
+
+    /* 17 道真实手写墨迹 PNG（multiply 渗入横线纸面） */
+    .handwriting-img {
+      display: none;
+      max-width: 92%;
+      max-height: 74px;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      mix-blend-mode: multiply;
+      filter: contrast(1.08);
       pointer-events: none;
     }
 
-    .note-date {
-      font-size: 13px;
-      font-weight: 500;
-      letter-spacing: 0.1em;
-      color: var(--ink-muted);
-      margin-bottom: 18px;
+    .handwriting-img.visible {
+      display: block;
     }
 
-    .dish-title {
+    /* 其余 28 道菜名使用本地子集清秀手写体 */
+    .handwriting-text {
+      display: none;
       margin: 0;
-      color: var(--ink-dark);
-      font-weight: 800;
-      line-height: 1.24;
-      letter-spacing: 0.02em;
-      word-break: keep-all;
+      font-family: "EatHandwriting", "EatHandwritingDigits", "KaiTi", "STKaiti", cursive, serif;
+      font-weight: 400;
+      color: #1D1916;
+      line-height: 1.2;
+      letter-spacing: 0.04em;
       text-align: center;
+      word-break: keep-all;
+      mix-blend-mode: multiply;
     }
 
-    .dish-title.len-short { font-size: 42px; }
-    .dish-title.len-medium { font-size: 32px; }
-    .dish-title.len-long {
-      font-size: clamp(23px, 6.8vw, 26px);
+    .handwriting-text.visible { display: block; }
+    .handwriting-text.hw-short { font-size: 48px; }
+    .handwriting-text.hw-medium { font-size: 38px; }
+    .handwriting-text.hw-long {
+      font-size: clamp(29px, 8.2vw, 33px);
       white-space: nowrap;
     }
 
@@ -733,9 +1084,7 @@
       transition: transform 120ms ease, opacity 150ms ease;
     }
 
-    .btn-note:active:not(:disabled) {
-      transform: scale(0.97);
-    }
+    .btn-note:active:not(:disabled) { transform: scale(0.97); }
 
     .btn-note-reroll {
       flex: 1;
@@ -756,7 +1105,7 @@
     }
 
     /* =========================================================================
-       阶段 B：仿真超市热敏小票 + 正规 SVG 圆形红章（总高严格 <= 500px，375×667 一屏装下）
+       阶段 B：超市热敏小票 + 正规 SVG 圆形红章「就吃它了」（保留已验证一屏装下规格）
        ========================================================================= */
     .receipt-stage {
       position: relative;
@@ -769,9 +1118,7 @@
       will-change: transform, opacity;
     }
 
-    .receipt-stage.mounted {
-      display: flex;
-    }
+    .receipt-stage.mounted { display: flex; }
 
     .receipt-stage.closing {
       transition: transform 200ms ease, opacity 180ms ease;
@@ -793,7 +1140,6 @@
       transform: translateY(0);
     }
 
-    /* 落印瞬间纸身 2px 下沉微震回弹 */
     .receipt-sheet-shell.thud {
       animation: paperThud 180ms cubic-bezier(0.22, 1, 0.36, 1);
     }
@@ -844,7 +1190,6 @@
       margin: 0;
     }
 
-    /* 核心菜名区：克制留白 + 右上方清晰盖章区不遮挡菜名 */
     .receipt-dish-zone {
       position: relative;
       min-height: 118px;
@@ -854,7 +1199,22 @@
       justify-content: center;
     }
 
-    /* 正规中国圆形红章 90×90px（落印于菜名右上方留白处） */
+    .receipt-dish-title {
+      margin: 0;
+      color: var(--ink-dark);
+      font-weight: 800;
+      line-height: 1.24;
+      letter-spacing: 0.02em;
+      word-break: keep-all;
+      text-align: center;
+    }
+    .receipt-dish-title.len-short { font-size: 42px; }
+    .receipt-dish-title.len-medium { font-size: 32px; }
+    .receipt-dish-title.len-long {
+      font-size: clamp(23px, 6.8vw, 26px);
+      white-space: nowrap;
+    }
+
     .official-seal-wrap {
       position: absolute;
       top: 2px;
@@ -873,18 +1233,9 @@
     }
 
     @keyframes sealPress {
-      0% {
-        opacity: 0;
-        transform: scale(1.85) rotate(-22deg);
-      }
-      68% {
-        opacity: 0.88;
-        transform: scale(0.96) rotate(-14deg);
-      }
-      100% {
-        opacity: 0.86;
-        transform: scale(1) rotate(-14deg);
-      }
+      0% { opacity: 0; transform: scale(1.85) rotate(-22deg); }
+      68% { opacity: 0.88; transform: scale(0.96) rotate(-14deg); }
+      100% { opacity: 0.86; transform: scale(1) rotate(-14deg); }
     }
 
     .receipt-detail-row {
@@ -924,7 +1275,6 @@
       font-family: ui-monospace, "SF Mono", Menlo, Monaco, Consolas, monospace;
     }
 
-    /* 底部克制收口按钮（高 48px） */
     .btn-receipt-done {
       width: 100%;
       height: 48px;
@@ -944,85 +1294,241 @@
       transition: opacity 260ms ease, transform 260ms ease;
     }
 
-    .btn-receipt-done.visible {
-      opacity: 1;
-      transform: translateY(0);
-    }
-
-    .btn-receipt-done:active {
-      transform: scale(0.97);
-    }
+    .btn-receipt-done.visible { opacity: 1; transform: translateY(0); }
+    .btn-receipt-done:active { transform: scale(0.97); }
   </style>
 </head>
 <body>
   <main class="gallery-stage">
-    <!-- 带右侧机械摇杆的扭蛋机实体（装配总宽 min(90vw, 344px) 光学居中） -->
-    <section class="gacha-assembly" aria-label="今天吃什么扭蛋机">
-      <div class="machine-body">
-        <!-- 上部光学玻璃球罩 -->
-        <div id="glass-dome" class="glass-dome-shell" aria-label="光学玻璃扭蛋罩">
-          <div class="dome-floor-shadow" aria-hidden="true"></div>
-          <canvas id="physics-canvas"></canvas>
-          <div class="dome-studio-glare" aria-hidden="true"></div>
+    <!-- 绝对光学居中的扭蛋机实体（左噜噜、右前后拉动摇杆对称配重，无底部主按钮） -->
+    <section id="machine-core" class="machine-core" aria-label="今天吃什么扭蛋机">
+      <!-- 上部光学玻璃球罩 -->
+      <div id="glass-dome" class="glass-dome-shell" aria-label="光学玻璃扭蛋罩">
+        <div class="dome-floor-shadow" aria-hidden="true"></div>
+        <canvas id="physics-canvas"></canvas>
+        <div class="dome-studio-glare" aria-hidden="true"></div>
+      </div>
+
+      <!-- 中段 8px 拉丝阳极氧化铝承托环 -->
+      <div class="aluminum-collar" aria-hidden="true"></div>
+
+      <!-- 左侧肩部「噜噜」吃播三段式循环动画（精准还原附图暖黄渐变大橘嘴 + 头顶绿蒂小橘子 + 星星蓝裤） -->
+      <div id="lulu-perch" class="lulu-perch" aria-hidden="true">
+        <svg viewBox="0 0 100 112" width="82" height="92" overflow="visible">
+          <defs>
+            <!-- 噜噜暖鹅黄到暖橘渐变身体与头部 -->
+            <radialGradient id="lulu-body-grad" cx="38%" cy="28%" r="72%">
+              <stop offset="0%" stop-color="#FFE67A"/>
+              <stop offset="56%" stop-color="#FFC242"/>
+              <stop offset="100%" stop-color="#F29B28"/>
+            </radialGradient>
+            <!-- 招牌圆润大橘色吻部 -->
+            <radialGradient id="lulu-snout-grad" cx="42%" cy="32%" r="68%">
+              <stop offset="0%" stop-color="#FFB13B"/>
+              <stop offset="55%" stop-color="#F98A24"/>
+              <stop offset="100%" stop-color="#E26B14"/>
+            </radialGradient>
+            <!-- 头顶小橘子 -->
+            <radialGradient id="lulu-tangerine" cx="35%" cy="30%" r="68%">
+              <stop offset="0%" stop-color="#FFB548"/>
+              <stop offset="60%" stop-color="#F9841E"/>
+              <stop offset="100%" stop-color="#D96210"/>
+            </radialGradient>
+            <!-- 浅天蓝星星睡裤 -->
+            <linearGradient id="lulu-pants" x1="0%" y1="0%" x2="100%" y2="100%">
+              <stop offset="0%" stop-color="#A6C8EB"/>
+              <stop offset="100%" stop-color="#7EA5CF"/>
+            </linearGradient>
+            <!-- 柔和接触影 -->
+            <radialGradient id="lulu-shadow" cx="50%" cy="50%" r="50%">
+              <stop offset="0%" stop-color="rgba(42,33,24,0.24)"/>
+              <stop offset="100%" stop-color="rgba(42,33,24,0)"/>
+            </radialGradient>
+          </defs>
+
+          <!-- 底座接触软影 -->
+          <ellipse cx="52" cy="103" rx="30" ry="6.5" fill="url(#lulu-shadow)"/>
+
+          <!-- 圆滚滚坐姿小身子 + 浅蓝星星小睡裤 -->
+          <ellipse cx="50" cy="83" rx="25" ry="20" fill="url(#lulu-body-grad)"/>
+          <path d="M 26,84 C 26,98 37,104 50,104 C 63,104 74,98 74,84 C 66,81 34,81 26,84 Z" fill="url(#lulu-pants)"/>
+          <!-- 裤腰白边与小星星印花 -->
+          <path d="M 26.5,83.5 Q 50,80.5 73.5,83.5" fill="none" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round"/>
+          <polygon points="38,89 39.3,91.8 42.3,92 40,93.8 40.8,96.7 38,95.1 35.2,96.7 36,93.8 33.7,92 36.7,91.8" fill="#FFE066"/>
+          <polygon points="61,90 62,92.2 64.4,92.4 62.6,93.8 63.2,96.1 61,94.8 58.8,96.1 59.4,93.8 57.6,92.4 60,92.2" fill="#FFE066"/>
+          <!-- 两只胖嘟嘟小脚丫 -->
+          <ellipse cx="34" cy="99" rx="8.5" ry="6" fill="#FFB93C" transform="rotate(-14 34 99)"/>
+          <ellipse cx="66" cy="99" rx="8.5" ry="6" fill="#FFB93C" transform="rotate(14 66 99)"/>
+
+          <!-- 头部整体（咀嚼/满足微晃） -->
+          <g class="lulu-head">
+            <!-- 两侧小尖圆耳朵 -->
+            <ellipse cx="23" cy="34" rx="7" ry="6" fill="#FFB93A" transform="rotate(-28 23 34)"/>
+            <ellipse cx="77" cy="34" rx="7" ry="6" fill="#FFB93A" transform="rotate(28 77 34)"/>
+
+            <!-- 头顶正中绿蒂小橘子 -->
+            <ellipse cx="50" cy="21" rx="11.5" ry="9" fill="url(#lulu-tangerine)"/>
+            <ellipse cx="46.5" cy="17.5" rx="3.5" ry="1.8" fill="rgba(255,255,255,0.42)" transform="rotate(-24 46.5 17.5)"/>
+            <path d="M 50,13 Q 51,8.5 53,7.5" fill="none" stroke="#5E8C4B" stroke-width="2.4" stroke-linecap="round"/>
+
+            <!-- 暖鹅黄圆脑袋 -->
+            <ellipse cx="50" cy="48" rx="31" ry="24" fill="url(#lulu-body-grad)"/>
+
+            <!-- 招牌圆润大橘色吻部（咀嚼时腮帮子一鼓一鼓） -->
+            <g class="lulu-cheeks">
+              <ellipse cx="50" cy="57" rx="28" ry="17" fill="url(#lulu-snout-grad)"/>
+              <!-- 腮红（摸肚子享受时加深） -->
+              <ellipse class="lulu-happy-blush" cx="27" cy="57" rx="6.5" ry="3.8" fill="#F06A6A"/>
+              <ellipse class="lulu-happy-blush" cx="73" cy="57" rx="6.5" ry="3.8" fill="#F06A6A"/>
+              <!-- 嘴巴 + 两颗圆润小白门牙 -->
+              <g class="lulu-mouth-open">
+                <ellipse cx="50" cy="61" rx="7.5" ry="5.5" fill="#461A18"/>
+                <rect x="46.5" y="55.5" width="7" height="3.2" rx="1.4" fill="#FFFFFF"/>
+              </g>
+            </g>
+
+            <!-- 睁圆呆萌大眼（白眼仁 + 深灰蓝虹膜 + 黑瞳孔 + 高光） -->
+            <g class="lulu-eyes-open">
+              <ellipse cx="37" cy="39.5" rx="6.2" ry="6.8" fill="#FFFFFF"/>
+              <circle cx="38.2" cy="40.2" r="4.3" fill="#435368"/>
+              <circle cx="38.4" cy="40.2" r="2.8" fill="#17191C"/>
+              <circle cx="36.8" cy="38.2" r="1.4" fill="#FFFFFF"/>
+
+              <ellipse cx="63" cy="39.5" rx="6.2" ry="6.8" fill="#FFFFFF"/>
+              <circle cx="61.8" cy="40.2" r="4.3" fill="#435368"/>
+              <circle cx="61.6" cy="40.2" r="2.8" fill="#17191C"/>
+              <circle cx="60.2" cy="38.2" r="1.4" fill="#FFFFFF"/>
+            </g>
+
+            <!-- 满足弯弯月牙笑眼（摸圆肚子享受段显示） -->
+            <g class="lulu-eyes-happy">
+              <path d="M 32,41 Q 37,34.5 42,41" fill="none" stroke="#2D231C" stroke-width="2.6" stroke-linecap="round"/>
+              <path d="M 58,41 Q 63,34.5 68,41" fill="none" stroke="#2D231C" stroke-width="2.6" stroke-linecap="round"/>
+            </g>
+          </g>
+
+          <!-- 小点心/金黄爆米花 + 飘落碎屑 -->
+          <g class="lulu-snack">
+            <circle cx="48" cy="70" r="4.8" fill="#FFE27A" stroke="#E8A938" stroke-width="0.9"/>
+            <circle cx="53" cy="71.5" r="4.2" fill="#FFD35C" stroke="#E8A938" stroke-width="0.9"/>
+            <circle cx="50.5" cy="67.5" r="3.6" fill="#FFF0A8"/>
+          </g>
+          <circle class="lulu-crumb" cx="44" cy="68" r="1.5" fill="#F2B844"/>
+          <circle class="lulu-crumb c2" cx="56" cy="68" r="1.3" fill="#FFE07D"/>
+
+          <!-- 胖嘟嘟左右小手（吃播 -> 擦嘴 -> 摸圆肚子） -->
+          <g class="lulu-arm-left">
+            <ellipse cx="31" cy="77" rx="7.5" ry="6" fill="#FFC447" stroke="#E89D24" stroke-width="0.7"/>
+          </g>
+          <g class="lulu-arm-right">
+            <ellipse cx="69" cy="77" rx="7.5" ry="6" fill="#FFC447" stroke="#E89D24" stroke-width="0.7"/>
+          </g>
+        </svg>
+      </div>
+
+      <!-- 下部苹果陶瓷釉面「馋嘴表情包」底座 -->
+      <div id="ceramic-face" class="ceramic-face-base">
+        <div class="face-upper" aria-hidden="true">
+          <div class="eyebrow left"></div>
+          <div class="eyebrow right"></div>
+
+          <div class="face-eye">
+            <div class="eye-pupil-group">
+              <div class="eye-glint-lg"></div>
+              <div class="eye-glint-sm"></div>
+            </div>
+          </div>
+          <div class="face-eye">
+            <div class="eye-pupil-group">
+              <div class="eye-glint-lg"></div>
+              <div class="eye-glint-sm"></div>
+            </div>
+          </div>
+
+          <div class="happy-eye left"></div>
+          <div class="happy-eye right"></div>
+
+          <div class="cheek-blush left"></div>
+          <div class="cheek-blush right"></div>
         </div>
 
-        <!-- 中段 8px 拉丝阳极氧化铝承托环 -->
-        <div class="aluminum-collar" aria-hidden="true"></div>
-
-        <!-- 下部暖骨瓷釉面底座 + 凹陷拱形出蛋口 -->
-        <div class="ceramic-base">
-          <div id="dispenser-cavity" class="dispenser-cavity" aria-hidden="true">
-            <div id="cavity-capsule" class="cavity-capsule">
-              <div class="cavity-capsule-top"></div>
-              <div class="cavity-capsule-bottom"></div>
-            </div>
+        <!-- 大张圆润馋嘴出蛋口（上排小白牙 + 暗暖口腔 + 粉嫩立体舌头 + 落蛋） -->
+        <div id="hungry-mouth" class="hungry-mouth" aria-hidden="true">
+          <div class="mouth-teeth">
+            <div class="tooth side"></div>
+            <div class="tooth"></div>
+            <div class="tooth"></div>
+            <div class="tooth side"></div>
+          </div>
+          <div class="mouth-tongue"></div>
+          <div id="mouth-capsule" class="mouth-capsule">
+            <div class="mouth-capsule-top"></div>
+            <div class="mouth-capsule-bottom"></div>
           </div>
         </div>
       </div>
 
-      <!-- 右侧实体机械摇杆专属空间（16%） -->
-      <div class="lever-bay">
-        <div class="lever-socket" aria-hidden="true"></div>
-        <div id="lever-pivot" class="lever-pivot" role="button" tabindex="0" aria-label="拉动机械摇杆摇一顿饭">
-          <div class="lever-hit-area"></div>
-          <div class="lever-rod"></div>
-          <div class="lever-knob"></div>
+      <!-- 右侧「前后拉动」2.5D 透视机械摇杆（唯一主操作入口） -->
+      <div id="lever-module" class="lever-module">
+        <div id="lever-hit-zone" class="lever-hit-zone" role="button" tabindex="0" aria-label="点击或向下拉动摇杆决定今天吃什么"></div>
+        <div class="lever-track-housing" aria-hidden="true">
+          <div class="lever-track-slot">
+            <div id="lever-stem" class="lever-stem"></div>
+            <div id="lever-ball" class="lever-ball"></div>
+          </div>
+        </div>
+        <div id="lever-hint" class="lever-hint" aria-hidden="true">
+          <span>下拉摇杆</span>
+          <svg class="lever-hint-arrow" viewBox="0 0 12 12">
+            <path d="M2.5 4.2 L6 7.8 L9.5 4.2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
         </div>
       </div>
     </section>
-
-    <!-- 底部 Apple 硬件深空炭黑主按钮 -->
-    <button id="btn-spin" class="btn-primary-hardware" type="button">摇一顿饭</button>
   </main>
 
-  <!-- 四拍开蛋与两阶段展示独立顶层舞台 -->
+  <!-- 顶层舞台：预模糊景深层 + 嘴部接力大扭蛋 + 真实横线手写纸条 + 超市热敏小票 -->
   <div id="reveal-stage" class="reveal-stage" aria-live="polite">
     <div id="stage-backdrop" class="stage-backdrop"></div>
 
-    <!-- 第 3/4 拍：高精度双半立体大扭蛋（158px） -->
+    <!-- 第 3/4 拍：158px 双半立体大扭蛋（普通维米尔油画色 / 东北大花袄专属） -->
     <div id="hero-capsule" class="hero-capsule" aria-hidden="true">
-      <div class="hero-capsule-core"></div>
       <div class="hero-shell-top"></div>
       <div class="hero-shell-bottom"></div>
       <div class="hero-seam"></div>
     </div>
 
-    <!-- 阶段 A：蛋内纸条（待决定） -->
-    <div id="note-stage" class="note-stage" role="dialog" aria-modal="true" aria-labelledby="note-dish-name">
-      <div class="note-paper">
-        <div id="note-date" class="note-date">2026.12.26</div>
-        <h2 id="note-dish-name" class="dish-title len-short">火锅</h2>
+    <!-- 阶段 A：真实横线手写纸条 -->
+    <div id="note-stage" class="note-stage" role="dialog" aria-modal="true" aria-label="今日抽中菜单纸条">
+      <div class="torn-note-wrap">
+        <!-- 顶部不规则手撕纸毛边 -->
+        <svg class="torn-edge-svg" viewBox="0 0 316 10" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#F6F1E5" d="M0,10 L0,6 L11,3 L22,7 L34,2 L48,6 L61,3 L76,8 L90,2 L106,6 L122,3 L137,7 L154,2 L169,6 L184,3 L199,8 L214,3 L230,6 L246,2 L262,7 L278,3 L294,6 L306,3 L316,6 L316,10 Z"/>
+        </svg>
+
+        <article class="ruled-note-body">
+          <div id="ruled-note-date" class="ruled-note-date">2026.12.26</div>
+          <div class="ruled-dish-slot">
+            <img id="handwriting-img" class="handwriting-img" alt="" decoding="async">
+            <h2 id="handwriting-text" class="handwriting-text hw-short"></h2>
+          </div>
+        </article>
+
+        <!-- 底部不规则手撕纸毛边 -->
+        <svg class="torn-edge-svg" viewBox="0 0 316 10" preserveAspectRatio="none" aria-hidden="true">
+          <path fill="#F6F1E5" d="M0,0 L316,0 L316,4 L303,7 L289,3 L274,8 L258,4 L242,7 L226,3 L210,8 L194,4 L178,7 L162,3 L146,8 L130,4 L114,7 L98,3 L82,8 L66,4 L50,7 L34,3 L18,8 L6,4 L0,6 Z"/>
+        </svg>
       </div>
+
       <div class="note-actions">
         <button id="btn-reroll" class="btn-note btn-note-reroll" type="button">换一个</button>
         <button id="btn-confirm" class="btn-note btn-note-confirm" type="button">就吃这个</button>
       </div>
     </div>
 
-    <!-- 阶段 B：仿真超市热敏小票 + 正规 SVG 圆形红章 -->
+    <!-- 阶段 B：超市热敏小票 + 正规 SVG 圆形红章「就吃它了」 -->
     <div id="receipt-stage" class="receipt-stage" role="dialog" aria-modal="true" aria-labelledby="receipt-dish-name">
       <div id="receipt-sheet-shell" class="receipt-sheet-shell">
-        <!-- 顶部 SVG 锐利三角锯齿撕纸边 -->
         <svg class="serrated-edge" viewBox="0 0 312 8" preserveAspectRatio="none" aria-hidden="true">
           <path id="top-serration-path" fill="#FCFBF7"></path>
         </svg>
@@ -1036,11 +1542,9 @@
           <hr class="receipt-dash">
 
           <div class="receipt-dish-zone">
-            <!-- 正规中国圆形红章 90×90px（SVG 精绘 + textPath 圆弧宋体 + feTurbulence 印油颗粒） -->
             <div id="official-seal" class="official-seal-wrap" aria-hidden="true">
               <svg viewBox="0 0 100 100" width="90" height="90">
                 <defs>
-                  <!-- 极微弱印油渗纸颗粒纹理 -->
                   <filter id="seal-ink-texture" x="-8%" y="-8%" width="116%" height="116%">
                     <feTurbulence type="fractalNoise" baseFrequency="0.95" numOctaves="2" seed="7" result="noise"/>
                     <feColorMatrix type="matrix" values="
@@ -1050,27 +1554,19 @@
                       0 0 0 -0.32 1.08" in="noise" result="grain"/>
                     <feComposite in="SourceGraphic" in2="grain" operator="in"/>
                   </filter>
-                  <!-- 上半圆弧路径（顺时针，供「就 吃 它 了」沿弧排布） -->
                   <path id="seal-top-arc" d="M 19,52 A 31,31 0 1,1 81,52" fill="none"/>
-                  <!-- 下半圆弧路径（左到右正向阅读，供日期排布） -->
                   <path id="seal-bottom-arc" d="M 18,56 A 33,33 0 0,0 82,56" fill="none"/>
                 </defs>
                 <g filter="url(#seal-ink-texture)" fill="#C22D24" stroke="#C22D24">
-                  <!-- 外圈粗实红圆环 -->
                   <circle cx="50" cy="50" r="46" fill="none" stroke-width="3.2"/>
-                  <!-- 内圈极细同心红环 -->
                   <circle cx="50" cy="50" r="41.4" fill="none" stroke-width="1"/>
-                  <!-- 正中心锐利小红五角星 -->
                   <polygon stroke="none" points="50,36.5 53.3,46.2 63.6,46.2 55.2,52.2 58.4,62.0 50,55.9 41.6,62.0 44.8,52.2 36.4,46.2 46.7,46.2"/>
-                  <!-- 左右对称极小圆点 -->
                   <circle cx="16.5" cy="54.5" r="1.4" stroke="none"/>
                   <circle cx="83.5" cy="54.5" r="1.4" stroke="none"/>
-                  <!-- 上半圆弧粗宋体「就 吃 它 了」 -->
                   <text stroke="none" font-size="12.5" font-weight="700" letter-spacing="5.5"
                         font-family="'Songti SC', 'STSong', 'Noto Serif SC', 'SimSun', serif">
                     <textPath href="#seal-top-arc" startOffset="50%" text-anchor="middle">就吃它了</textPath>
                   </text>
-                  <!-- 下半圆弧极小号当天日期 -->
                   <text stroke="none" font-size="7.6" font-weight="700" letter-spacing="1.2"
                         font-family="ui-monospace, 'SF Mono', Menlo, monospace">
                     <textPath id="seal-date-text" href="#seal-bottom-arc" startOffset="50%" text-anchor="middle">2026.12.26</textPath>
@@ -1079,7 +1575,7 @@
               </svg>
             </div>
 
-            <h2 id="receipt-dish-name" class="dish-title len-short">火锅</h2>
+            <h2 id="receipt-dish-name" class="receipt-dish-title len-short">火锅</h2>
           </div>
 
           <div class="receipt-detail-row">
@@ -1089,14 +1585,12 @@
 
           <hr class="receipt-dash">
 
-          <!-- 42 根 Code-128 风格实心黑白竖条形码 -->
           <div class="barcode-block">
             <svg id="barcode-svg" class="barcode-svg" viewBox="0 0 240 34" preserveAspectRatio="none" aria-hidden="true"></svg>
             <div class="barcode-caption">THANK YOU · 好好吃饭</div>
           </div>
         </article>
 
-        <!-- 底部 SVG 锐利三角锯齿撕纸边 -->
         <svg class="serrated-edge" viewBox="0 0 312 8" preserveAspectRatio="none" aria-hidden="true">
           <path id="bottom-serration-path" fill="#FCFBF7"></path>
         </svg>
@@ -1110,7 +1604,7 @@
     "use strict";
 
     /* =========================================================================
-       一、45 项纯菜名菜单库与 family_eat_recent 最近 5 次防连抽
+       一、45 项纯菜名菜单库 + 17 道真实手写透明 PNG 映射 + 最近 5 次防连抽
        ========================================================================= */
     const DISH_MENU = [
       "火锅", "烧烤", "土豆粉", "麻辣烫", "饺子",
@@ -1123,6 +1617,29 @@
       "酱脊骨", "蘸酱菜", "铁锅炖", "酸菜馅饺子", "韭菜鸡蛋饺子",
       "鸡蛋西红柿打卤面", "茄子肉丁拌面", "皮蛋瘦肉粥", "葱油饼", "下馆子随便点"
     ];
+
+    const PEONY_SPECIAL_DISH = "下馆子随便点";
+
+    // 17 道真实手写 PNG 绝对子路径映射（均带 /eat/ 前缀）
+    const HANDWRITING_PNG_MAP = {
+      "火锅": "/eat/handwriting/hw_01.png",
+      "烧烤": "/eat/handwriting/hw_02.png",
+      "土豆粉": "/eat/handwriting/hw_03.png",
+      "麻辣烫": "/eat/handwriting/hw_04.png",
+      "饺子": "/eat/handwriting/hw_05.png",
+      "馄饨": "/eat/handwriting/hw_06.png",
+      "卷干豆腐": "/eat/handwriting/hw_07.png",
+      "水煮菜": "/eat/handwriting/hw_08.png",
+      "牛排": "/eat/handwriting/hw_09.png",
+      "鸭货": "/eat/handwriting/hw_10.png",
+      "米线": "/eat/handwriting/hw_11.png",
+      "蛋炒饭": "/eat/handwriting/hw_12.png",
+      "炸串": "/eat/handwriting/hw_13.png",
+      "水果": "/eat/handwriting/hw_14.png",
+      "小零食": "/eat/handwriting/hw_15.png",
+      "方便面": "/eat/handwriting/hw_16.png",
+      "拌面": "/eat/handwriting/hw_17.png"
+    };
 
     const RECENT_STORAGE_KEY = "family_eat_recent";
     const RECENT_LIMIT = 5;
@@ -1169,32 +1686,128 @@
     }
 
     /* =========================================================================
-       二、静态 SVG 精密生成（热敏锯齿边 + 42 根 Code-128 风格条形码）
+       二、离屏精绘「东北大花袄」高清大牡丹纹理（Canvas 物理球与 DOM 大扭蛋共用）
        ========================================================================= */
+    let peonyPatternCanvas = null;
+
+    function createPeonyTexture() {
+      const c = document.createElement("canvas");
+      c.width = 160;
+      c.height = 160;
+      const ctx = c.getContext("2d");
+
+      // 正红大花布底色 #C82525
+      ctx.fillStyle = "#C82525";
+      ctx.fillRect(0, 0, 160, 160);
+
+      // 翠绿锯齿大叶
+      function drawLeaf(cx, cy, ang, len, wid) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        ctx.rotate(ang);
+        ctx.beginPath();
+        ctx.moveTo(0, 0);
+        ctx.quadraticCurveTo(len * 0.45, -wid, len, 0);
+        ctx.quadraticCurveTo(len * 0.45, wid, 0, 0);
+        ctx.fillStyle = "#1E9E49";
+        ctx.fill();
+        ctx.strokeStyle = "#106E30";
+        ctx.lineWidth = 1.4;
+        ctx.stroke();
+        // 叶脉
+        ctx.beginPath();
+        ctx.moveTo(2, 0);
+        ctx.lineTo(len * 0.85, 0);
+        ctx.strokeStyle = "#5EE07E";
+        ctx.lineWidth = 1.1;
+        ctx.stroke();
+        ctx.restore();
+      }
+
+      // 重瓣粉红/玫红大牡丹 + 金黄花蕊
+      function drawPeony(cx, cy, r) {
+        ctx.save();
+        ctx.translate(cx, cy);
+        // 外层翠绿锯齿叶
+        for (let i = 0; i < 6; i++) {
+          drawLeaf(0, 0, (i * Math.PI) / 3 + 0.35, r * 1.38, r * 0.36);
+        }
+        // 外层玫红大花瓣
+        for (let i = 0; i < 8; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI) / 4);
+          ctx.beginPath();
+          ctx.ellipse(r * 0.48, 0, r * 0.46, r * 0.32, 0, 0, Math.PI * 2);
+          ctx.fillStyle = i % 2 === 0 ? "#F23D7A" : "#FF5C93";
+          ctx.fill();
+          ctx.strokeStyle = "#FFF0F5";
+          ctx.lineWidth = 0.8;
+          ctx.stroke();
+          ctx.restore();
+        }
+        // 中层浅粉重瓣
+        for (let i = 0; i < 7; i++) {
+          ctx.save();
+          ctx.rotate((i * Math.PI * 2) / 7 + 0.2);
+          ctx.beginPath();
+          ctx.ellipse(r * 0.28, 0, r * 0.32, r * 0.22, 0, 0, Math.PI * 2);
+          ctx.fillStyle = "#FF8FB8";
+          ctx.fill();
+          ctx.restore();
+        }
+        // 内层淡粉花心
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.24, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFD1E3";
+        ctx.fill();
+        // 金黄花蕊
+        ctx.beginPath();
+        ctx.arc(0, 0, r * 0.14, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFD23F";
+        ctx.fill();
+        for (let i = 0; i < 8; i++) {
+          const a = (i * Math.PI) / 4;
+          ctx.beginPath();
+          ctx.arc(Math.cos(a) * r * 0.17, Math.sin(a) * r * 0.17, 1.8, 0, Math.PI * 2);
+          ctx.fillStyle = "#FFF3A1";
+          ctx.fill();
+        }
+        ctx.restore();
+      }
+
+      // 饱满错落排布（大牡丹 + 边角小牡丹 + 点缀小黄花）
+      drawPeony(80, 74, 42);
+      drawPeony(24, 24, 22);
+      drawPeony(138, 28, 22);
+      drawPeony(26, 134, 23);
+      drawPeony(136, 134, 23);
+
+      // 金黄碎花点缀
+      [[54, 20], [110, 18], [16, 82], [146, 82], [78, 146]].forEach(([x, y]) => {
+        ctx.beginPath();
+        ctx.arc(x, y, 4.2, 0, Math.PI * 2);
+        ctx.fillStyle = "#FFD23F";
+        ctx.fill();
+      });
+
+      peonyPatternCanvas = c;
+      document.documentElement.style.setProperty("--peony-tex", `url("${c.toDataURL("image/png")}")`);
+    }
+
     function initReceiptVectors() {
-      // 生成顶部与底部锐利三角锯齿路径
-      const w = 312;
-      const teeth = 26;
-      const step = w / teeth;
+      const w = 312, teeth = 26, step = w / teeth;
       let topD = `M 0,8`;
       for (let i = 0; i < teeth; i++) {
-        const midX = (i + 0.5) * step;
-        const endX = (i + 1) * step;
-        topD += ` L ${midX.toFixed(1)},0 L ${endX.toFixed(1)},8`;
+        topD += ` L ${((i + 0.5) * step).toFixed(1)},0 L ${((i + 1) * step).toFixed(1)},8`;
       }
-      topD += ` Z`;
-      document.getElementById("top-serration-path").setAttribute("d", topD);
+      document.getElementById("top-serration-path").setAttribute("d", topD + " Z");
 
       let botD = `M 0,0`;
       for (let i = 0; i < teeth; i++) {
-        const midX = (i + 0.5) * step;
-        const endX = (i + 1) * step;
-        botD += ` L ${midX.toFixed(1)},8 L ${endX.toFixed(1)},0`;
+        botD += ` L ${((i + 0.5) * step).toFixed(1)},8 L ${((i + 1) * step).toFixed(1)},0`;
       }
-      botD += ` Z`;
-      document.getElementById("bottom-serration-path").setAttribute("d", botD);
+      document.getElementById("bottom-serration-path").setAttribute("d", botD + " Z");
 
-      // 42 根宽窄交替 Code-128 风格实心黑条
       const widths = [
         3, 1.5, 2, 1, 3.5, 1.5, 2, 1, 1.5, 3, 1, 2.5, 1.5, 3,
         1, 2, 1.5, 3.5, 1, 1.5, 2.5, 1, 3, 1.5, 2, 1, 3, 1.5,
@@ -1207,15 +1820,13 @@
       ];
       const total = widths.reduce((a, b) => a + b, 0) + gaps.reduce((a, b) => a + b, 0);
       const scale = 236 / total;
-      const svg = document.getElementById("barcode-svg");
-      let x = 2;
-      let rects = "";
+      let x = 2, rects = "";
       for (let i = 0; i < widths.length; i++) {
         const bw = widths[i] * scale;
         rects += `<rect x="${x.toFixed(2)}" y="0" width="${bw.toFixed(2)}" height="34" fill="#1C1B1A"/>`;
         x += (widths[i] + gaps[i]) * scale;
       }
-      svg.innerHTML = rects;
+      document.getElementById("barcode-svg").innerHTML = rects;
     }
 
     /* =========================================================================
@@ -1239,9 +1850,7 @@
             const d = this.noiseBuf.getChannelData(0);
             for (let i = 0; i < len; i++) d[i] = Math.random() * 2 - 1;
           }
-          if (this.ctx && this.ctx.state === "suspended") {
-            this.ctx.resume();
-          }
+          if (this.ctx && this.ctx.state === "suspended") this.ctx.resume();
         } catch (e) {}
       },
 
@@ -1264,17 +1873,15 @@
         } catch (e) {}
       },
 
-      // 机械摇杆到达底端：双瞬态清脆棘轮“咔嗒”声
       playRatchet() {
         if (!this.enabled) return;
         try {
           this.init();
           if (!this.ctx || !this.noiseBuf) return;
-          const clicks = [
+          [
             { dt: 0, freq: 1920, q: 3.4, vol: 0.24, dur: 0.011 },
             { dt: 0.026, freq: 2480, q: 4.0, vol: 0.28, dur: 0.013 }
-          ];
-          clicks.forEach(c => {
+          ].forEach(c => {
             const t = this.ctx.currentTime + c.dt;
             const src = this.ctx.createBufferSource();
             src.buffer = this.noiseBuf;
@@ -1291,7 +1898,6 @@
         } catch (e) {}
       },
 
-      // 物理引擎驱动的蛋壳碰撞脆响（28ms 节流）
       playClack(velocity) {
         if (!this.enabled) return;
         const nowMs = performance.now();
@@ -1316,18 +1922,16 @@
         } catch (e) {}
       },
 
-      // 落入暗腔出蛋口的温润落蛋闷响 + 微弹
       playDrop() {
         if (!this.enabled) return;
         try {
           this.init();
           if (!this.ctx || !this.noiseBuf) return;
-          const hits = [
+          [
             { t: 0, freq: 580, vol: 0.22, dur: 0.026 },
             { t: 0.105, freq: 720, vol: 0.10, dur: 0.016 },
             { t: 0.18, freq: 780, vol: 0.05, dur: 0.012 }
-          ];
-          hits.forEach(h => {
+          ].forEach(h => {
             const now = this.ctx.currentTime + h.t;
             const src = this.ctx.createBufferSource();
             src.buffer = this.noiseBuf;
@@ -1344,7 +1948,6 @@
         } catch (e) {}
       },
 
-      // 空心开壳清脆“啵”声
       playPop() {
         if (!this.enabled) return;
         try {
@@ -1364,7 +1967,6 @@
           src.connect(bp).connect(g).connect(this.ctx.destination);
           src.start(now, Math.random() * 1.2, 0.024);
 
-          // 叠加极短空心气腔音头
           const osc = this.ctx.createOscillator();
           const og = this.ctx.createGain();
           osc.type = "sine";
@@ -1378,7 +1980,6 @@
         } catch (e) {}
       },
 
-      // 0.65s 柔和慢撕纸音效（Paul Kellet 粉红噪声 + 双级温和滤波）
       playTear() {
         if (!this.enabled) return;
         try {
@@ -1437,7 +2038,6 @@
         } catch (e) {}
       },
 
-      // 约 90ms 短促沉实低频橡胶印章落纸闷响
       playStampThud() {
         if (!this.enabled) return;
         try {
@@ -1445,7 +2045,6 @@
           if (!this.ctx || !this.noiseBuf) return;
           const now = this.ctx.currentTime;
 
-          // 1. 低频沉实橡胶压纸主体
           const osc = this.ctx.createOscillator();
           const og = this.ctx.createGain();
           osc.type = "sine";
@@ -1457,7 +2056,6 @@
           osc.start(now);
           osc.stop(now + 0.095);
 
-          // 2. 低通纸面瞬态触碰噪声
           const src = this.ctx.createBufferSource();
           src.buffer = this.noiseBuf;
           const lp = this.ctx.createBiquadFilter();
@@ -1474,7 +2072,7 @@
     };
 
     /* =========================================================================
-       四、High-DPI Canvas 2D 物理滚球引擎（18 颗维米尔双半釉面油画彩蛋 + 1.5s 防抖休眠）
+       四、High-DPI Canvas 2D 物理引擎（17 颗维米尔油画球 + 1 颗专属东北大花袄彩蛋）
        ========================================================================= */
     const VERMEER_PALETTE = [
       "#D49B38", // 赭石金
@@ -1487,12 +2085,12 @@
     const PhysicsDome = {
       canvas: null,
       ctx: null,
-      w: 256,
-      h: 236,
-      cx: 128,
-      cy: 128,
-      domeR: 120,
-      floorY: 224,
+      w: 228,
+      h: 212,
+      cx: 114,
+      cy: 114,
+      domeR: 106,
+      floorY: 202,
       baseG: 0.36,
       gx: 0,
       gy: 0.36,
@@ -1514,27 +2112,28 @@
         this.loop();
       },
 
-      // 18 颗维米尔油画色盘彩蛋均匀分布
+      // 18 颗球：17 颗维米尔油画色 + 1 颗（位于前排显眼处）专属东北大花袄彩蛋
       seedBalls() {
-        const indices = [
-          0, 1, 2, 3, 4,
-          0, 1, 2, 3, 4,
-          0, 1, 2, 3, 4,
-          0, 1, 2
+        const specs = [
+          { peony: false, ci: 0 }, { peony: false, ci: 1 }, { peony: false, ci: 2 }, { peony: false, ci: 3 }, { peony: false, ci: 4 },
+          { peony: false, ci: 1 }, { peony: false, ci: 3 }, { peony: true,  ci: 2 }, { peony: false, ci: 0 }, { peony: false, ci: 4 },
+          { peony: false, ci: 2 }, { peony: false, ci: 4 }, { peony: false, ci: 0 }, { peony: false, ci: 1 }, { peony: false, ci: 3 },
+          { peony: false, ci: 0 }, { peony: false, ci: 1 }, { peony: false, ci: 3 }
         ];
-        this.balls = indices.map((ci, i) => {
+        this.balls = specs.map((sp, i) => {
           const col = i % 5;
           const row = Math.floor(i / 5);
           return {
             id: i,
-            topColor: VERMEER_PALETTE[ci],
+            isPeony: sp.peony,
+            topColor: VERMEER_PALETTE[sp.ci],
             bottomColor: "#F7F2E7",
-            x: 50 + col * 38 + (row % 2 === 0 ? 0 : 10) + (Math.random() * 4 - 2),
-            y: 196 - row * 34 + (Math.random() * 3 - 1.5),
+            x: 42 + col * 35 + (row % 2 === 0 ? 0 : 9) + (Math.random() * 4 - 2),
+            y: 178 - row * 31 + (Math.random() * 3 - 1.5),
             vx: 0,
             vy: 0,
-            r: 17.5,
-            angle: Math.random() * Math.PI * 2,
+            r: 15.8,
+            angle: sp.peony ? 0.15 : Math.random() * Math.PI * 2,
             vAngle: 0,
             sleeping: false,
             sleepCounter: 0,
@@ -1548,11 +2147,8 @@
         this.silentSettle = true;
         for (let f = 0; f < frames; f++) this.step();
         this.balls.forEach(b => {
-          b.vx = 0;
-          b.vy = 0;
-          b.vAngle = 0;
-          b.sleeping = true;
-          b.sleepCounter = 90;
+          b.vx = 0; b.vy = 0; b.vAngle = 0;
+          b.sleeping = true; b.sleepCounter = 90;
         });
         this.silentSettle = false;
       },
@@ -1567,9 +2163,7 @@
       setGravityAngle(deg, gyScale = 1) {
         const diff = Math.abs(deg - this.gravityAngleDeg);
         if (diff < 1.2 && deg !== 0) return;
-        if (diff > 4 || (deg === 0 && this.gravityAngleDeg !== 0)) {
-          this.wakeAll();
-        }
+        if (diff > 4 || (deg === 0 && this.gravityAngleDeg !== 0)) this.wakeAll();
         this.gravityAngleDeg = deg;
         const rad = (deg * Math.PI) / 180;
         this.gx = Math.sin(rad) * this.baseG * 1.18;
@@ -1586,25 +2180,31 @@
         });
       },
 
-      // 第 1 拍注入向上与旋转冲量，18 颗彩蛋在罩内饱满翻滚
       agitate() {
         this.wakeAll();
         this.balls.forEach(b => {
           if (b.hidden) return;
-          b.vx = (Math.random() - 0.5) * 10.2;
-          b.vy = -(6.2 + Math.random() * 5.6);
-          b.vAngle = (Math.random() - 0.5) * 0.42;
+          b.vx = (Math.random() - 0.5) * 9.8;
+          b.vy = -(5.8 + Math.random() * 5.4);
+          b.vAngle = (Math.random() - 0.5) * 0.40;
         });
       },
 
-      guideBallToExit() {
+      // 强绑定逻辑：抽中「下馆子随便点」必出东北大花袄蛋，其余 44 菜必出普通油画彩蛋
+      guideBallToExit(mustBePeony) {
         this.wakeAll();
-        const visible = this.balls.filter(b => !b.hidden);
-        if (visible.length === 0) return VERMEER_PALETTE[2];
-        const target = visible[Math.floor(Math.random() * visible.length)];
+        let target;
+        if (mustBePeony) {
+          target = this.balls.find(b => b.isPeony && !b.hidden) || this.balls.find(b => b.isPeony);
+        } else {
+          const normals = this.balls.filter(b => !b.isPeony && !b.hidden);
+          target = normals[Math.floor(Math.random() * normals.length)];
+        }
+        if (!target) return { isPeony: mustBePeony, color: VERMEER_PALETTE[2] };
+        target.hidden = false;
         target.exiting = true;
         this.exitingBall = target;
-        return target.topColor;
+        return { isPeony: target.isPeony, color: target.topColor };
       },
 
       respawnBall() {
@@ -1613,8 +2213,8 @@
         const b = this.exitingBall;
         b.exiting = false;
         b.hidden = false;
-        b.x = this.cx + (Math.random() - 0.5) * 44;
-        b.y = 46;
+        b.x = this.cx + (Math.random() - 0.5) * 38;
+        b.y = 42;
         b.vx = (Math.random() - 0.5) * 1.6;
         b.vy = 1.2;
         b.vAngle = 0;
@@ -1625,10 +2225,7 @@
         let anyAwake = false;
         for (let i = 0; i < this.balls.length; i++) {
           const b = this.balls[i];
-          if (!b.hidden && (!b.sleeping || b.exiting)) {
-            anyAwake = true;
-            break;
-          }
+          if (!b.hidden && (!b.sleeping || b.exiting)) { anyAwake = true; break; }
         }
         if (!anyAwake) return;
 
@@ -1641,9 +2238,9 @@
 
           if (b.exiting) {
             b.x += (this.cx - b.x) * 0.24;
-            b.y += (this.h + 26 - b.y) * 0.22;
+            b.y += (this.h + 24 - b.y) * 0.22;
             b.angle += 0.14;
-            if (b.y > this.h + 12) b.hidden = true;
+            if (b.y > this.h + 10) b.hidden = true;
             continue;
           }
 
@@ -1696,8 +2293,8 @@
             }
           }
 
-          if (b.x - b.r < 10) { b.x = 10 + b.r; b.vx = Math.abs(b.vx) * restitution; }
-          if (b.x + b.r > this.w - 10) { b.x = this.w - 10 - b.r; b.vx = -Math.abs(b.vx) * restitution; }
+          if (b.x - b.r < 9) { b.x = 9 + b.r; b.vx = Math.abs(b.vx) * restitution; }
+          if (b.x + b.r > this.w - 9) { b.x = this.w - 9 - b.r; b.vx = -Math.abs(b.vx) * restitution; }
         }
 
         for (let iter = 0; iter < 3; iter++) {
@@ -1719,15 +2316,11 @@
                 const pen = minDist - dist;
                 if (pen > slop) {
                   const corr = (pen - slop) * 0.48;
-                  a.x -= nx * corr;
-                  a.y -= ny * corr;
-                  b.x += nx * corr;
-                  b.y += ny * corr;
+                  a.x -= nx * corr; a.y -= ny * corr;
+                  b.x += nx * corr; b.y += ny * corr;
                 }
 
-                const rvx = b.vx - a.vx;
-                const rvy = b.vy - a.vy;
-                const velAlongNormal = rvx * nx + rvy * ny;
+                const velAlongNormal = (b.vx - a.vx) * nx + (b.vy - a.vy) * ny;
                 if (velAlongNormal < 0) {
                   const relSpeed = Math.abs(velAlongNormal);
                   if (relSpeed > 0.35) {
@@ -1735,21 +2328,17 @@
                     b.sleeping = false; b.sleepCounter = 0;
                   }
                   const e = relSpeed < 0.55 ? 0 : 0.45;
-                  const jImpulse = -(1 + e) * velAlongNormal * 0.5;
-                  a.vx -= jImpulse * nx;
-                  a.vy -= jImpulse * ny;
-                  b.vx += jImpulse * nx;
-                  b.vy += jImpulse * ny;
-                  if (iter === 0 && !this.silentSettle && relSpeed > 2.0) {
-                    SoundEngine.playClack(relSpeed);
-                  }
+                  const jImp = -(1 + e) * velAlongNormal * 0.5;
+                  a.vx -= jImp * nx; a.vy -= jImp * ny;
+                  b.vx += jImp * nx; b.vy += jImp * ny;
+                  if (iter === 0 && !this.silentSettle && relSpeed > 2.0) SoundEngine.playClack(relSpeed);
                 }
               }
             }
           }
         }
 
-        // 1.5s 防抖休眠锁（88 帧锁死静止）
+        // 1.5s 防抖休眠锁（88 帧锁死）
         for (let i = 0; i < this.balls.length; i++) {
           const b = this.balls[i];
           if (b.hidden || b.exiting || b.sleeping) continue;
@@ -1757,10 +2346,7 @@
           if (speed < 0.075 && Math.abs(b.vAngle) < 0.015) {
             b.sleepCounter++;
             if (b.sleepCounter >= 88) {
-              b.vx = 0;
-              b.vy = 0;
-              b.vAngle = 0;
-              b.sleeping = true;
+              b.vx = 0; b.vy = 0; b.vAngle = 0; b.sleeping = true;
             }
           } else {
             b.sleepCounter = 0;
@@ -1768,52 +2354,52 @@
         }
       },
 
-      // 统一 135° 顶左光源双半釉面油画彩蛋渲染（壳体随物理旋转，球面柔光与阴影锁定顶左光源）
       drawCapsule(b) {
         const ctx = this.ctx;
         ctx.save();
         ctx.translate(b.x, b.y);
 
-        // 贴底微弱环境投影（偏向右下，呼应 135° 顶左光源）
+        // 统一 135° 顶左光源右下软影
         ctx.beginPath();
-        ctx.arc(1.2, 2.2, b.r * 0.98, 0, Math.PI * 2);
+        ctx.arc(1.1, 2.0, b.r * 0.98, 0, Math.PI * 2);
         ctx.fillStyle = "rgba(42, 33, 24, 0.13)";
         ctx.fill();
 
-        // 球体裁剪区
         ctx.save();
         ctx.beginPath();
         ctx.arc(0, 0, b.r, 0, Math.PI * 2);
         ctx.clip();
 
-        // 旋转局部坐标系绘制上下双半壳与赤道合缝
         ctx.save();
         ctx.rotate(b.angle);
 
-        ctx.fillStyle = b.topColor;
-        ctx.fillRect(-b.r - 1, -b.r - 1, b.r * 2 + 2, b.r + 1);
+        if (b.isPeony && peonyPatternCanvas) {
+          ctx.drawImage(peonyPatternCanvas, -b.r, -b.r, b.r * 2, b.r * 2);
+        } else {
+          ctx.fillStyle = b.topColor;
+          ctx.fillRect(-b.r - 1, -b.r - 1, b.r * 2 + 2, b.r + 1);
+          ctx.fillStyle = b.bottomColor;
+          ctx.fillRect(-b.r - 1, 0, b.r * 2 + 2, b.r + 1);
+        }
 
-        ctx.fillStyle = b.bottomColor;
-        ctx.fillRect(-b.r - 1, 0, b.r * 2 + 2, b.r + 1);
-
-        // 赤道微细合缝高光线 + 极微暗缝
+        // 赤道微细合缝线
         ctx.beginPath();
-        ctx.moveTo(-b.r, 0.6);
-        ctx.lineTo(b.r, 0.6);
-        ctx.strokeStyle = "rgba(42, 33, 24, 0.16)";
+        ctx.moveTo(-b.r, 0.5);
+        ctx.lineTo(b.r, 0.5);
+        ctx.strokeStyle = "rgba(42, 33, 24, 0.18)";
         ctx.lineWidth = 0.8;
         ctx.stroke();
 
         ctx.beginPath();
         ctx.moveTo(-b.r, -0.4);
         ctx.lineTo(b.r, -0.4);
-        ctx.strokeStyle = "rgba(255, 255, 255, 0.86)";
-        ctx.lineWidth = 1.2;
+        ctx.strokeStyle = "rgba(255, 255, 255, 0.85)";
+        ctx.lineWidth = 1.15;
         ctx.stroke();
 
         ctx.restore();
 
-        // 世界空间 135° 顶左光源球面明暗体积过渡
+        // 世界空间 135° 顶左球面明暗体积
         const volume = ctx.createRadialGradient(-b.r * 0.36, -b.r * 0.36, b.r * 0.12, 0, 0, b.r * 1.08);
         volume.addColorStop(0, "rgba(255, 254, 250, 0.30)");
         volume.addColorStop(0.55, "rgba(255, 255, 255, 0)");
@@ -1847,7 +2433,7 @@
     };
 
     /* =========================================================================
-       五、无打扰分平台重力感应（安卓自动启用，iOS 仅轻点玻璃罩静默并发授权）
+       五、无打扰分平台重力感应（安卓自动启用，iOS 仅轻点玻璃罩静默并发请求）
        ========================================================================= */
     const GravitySensor = {
       active: false,
@@ -1917,8 +2503,7 @@
           const absG = Math.abs(rawGamma);
           if (absG > 3) {
             const sign = rawGamma >= 0 ? 1 : -1;
-            const boosted = Math.pow(absG - 3, 0.92) * 2.55;
-            mappedDeg = sign * Math.min(82, boosted);
+            mappedDeg = sign * Math.min(82, Math.pow(absG - 3, 0.92) * 2.55);
           }
 
           if (beta < -15) {
@@ -1938,10 +2523,7 @@
         });
 
         window.addEventListener("devicemotion", (e) => {
-          let ax = 0;
-          let ay = 0;
-          let hasLinear = false;
-
+          let ax = 0, ay = 0, hasLinear = false;
           if (e.acceleration && (e.acceleration.x !== null || e.acceleration.y !== null)) {
             ax = e.acceleration.x || 0;
             ay = e.acceleration.y || 0;
@@ -1950,9 +2532,7 @@
             const gx = e.accelerationIncludingGravity.x || 0;
             const gy = e.accelerationIncludingGravity.y || 0;
             if (!this.gravEstInit) {
-              this.gravEstX = gx;
-              this.gravEstY = gy;
-              this.gravEstInit = true;
+              this.gravEstX = gx; this.gravEstY = gy; this.gravEstInit = true;
             } else {
               this.gravEstX = this.gravEstX * 0.82 + gx * 0.18;
               this.gravEstY = this.gravEstY * 0.82 + gy * 0.18;
@@ -1969,7 +2549,6 @@
           const now = performance.now();
 
           if (mag > wakeThreshold) PhysicsDome.wakeAll();
-
           if (mag > shakeThreshold && now - this.lastShakeMs > 180) {
             this.lastShakeMs = now;
             const ix = Math.max(-4.8, Math.min(4.8, ax * 0.62));
@@ -2023,24 +2602,32 @@
     };
 
     /* =========================================================================
-       六、四拍推进开蛋 Choreography + 阶段 A/B 状态机
+       六、主流程状态机（前后拉动摇杆 + 馋嘴表情 + 噜噜蹦跳 + 四拍开蛋 + 手写纸条/热敏小票）
        ========================================================================= */
     const State = {
-      phase: "idle", // "idle" | "spinning" | "note" | "receipt"
+      phase: "idle", // "idle" | "spinning" | "note" | "receipt" | "closing"
       currentDish: "",
+      hasOperated: false,
       timers: []
     };
 
-    const elBtnSpin = document.getElementById("btn-spin");
-    const elLeverPivot = document.getElementById("lever-pivot");
-    const elCavityCapsule = document.getElementById("cavity-capsule");
+    const elCeramicFace = document.getElementById("ceramic-face");
+    const elLuluPerch = document.getElementById("lulu-perch");
+    const elLeverModule = document.getElementById("lever-module");
+    const elLeverHitZone = document.getElementById("lever-hit-zone");
+    const elLeverBall = document.getElementById("lever-ball");
+    const elLeverStem = document.getElementById("lever-stem");
+    const elLeverHint = document.getElementById("lever-hint");
+    const elMouthCapsule = document.getElementById("mouth-capsule");
+
     const elRevealStage = document.getElementById("reveal-stage");
     const elBackdrop = document.getElementById("stage-backdrop");
     const elHeroCapsule = document.getElementById("hero-capsule");
 
     const elNoteStage = document.getElementById("note-stage");
-    const elNoteDate = document.getElementById("note-date");
-    const elNoteDish = document.getElementById("note-dish-name");
+    const elRuledDate = document.getElementById("ruled-note-date");
+    const elHwImg = document.getElementById("handwriting-img");
+    const elHwText = document.getElementById("handwriting-text");
     const elBtnReroll = document.getElementById("btn-reroll");
     const elBtnConfirm = document.getElementById("btn-confirm");
 
@@ -2062,7 +2649,30 @@
       return id;
     }
 
-    function applyDishSizing(el, dish) {
+    // 馋嘴底座待机自然眨眼循环
+    function scheduleIdleBlink() {
+      const delay = 3200 + Math.random() * 2400;
+      setTimeout(() => {
+        if (State.phase === "idle") {
+          elCeramicFace.classList.add("blinking");
+          setTimeout(() => elCeramicFace.classList.remove("blinking"), 130);
+        }
+        scheduleIdleBlink();
+      }, delay);
+    }
+
+    function setFaceMood(mood) {
+      elCeramicFace.classList.remove("peeking", "happy", "blinking");
+      if (mood) elCeramicFace.classList.add(mood);
+    }
+
+    function hopLulu() {
+      elLuluPerch.classList.remove("hop");
+      void elLuluPerch.offsetWidth;
+      elLuluPerch.classList.add("hop");
+    }
+
+    function applyReceiptDishSizing(el, dish) {
       el.classList.remove("len-short", "len-medium", "len-long");
       const len = Array.from(dish).length;
       if (len <= 4) el.classList.add("len-short");
@@ -2070,112 +2680,149 @@
       else el.classList.add("len-long");
     }
 
+    // 渲染真实横线手写纸条内容（17 道菜用真实手写透明 PNG，其余 28 道用本地子集手写体）
+    function renderHandwrittenNote(dish, dotDate) {
+      elRuledDate.textContent = dotDate;
+      const pngPath = HANDWRITING_PNG_MAP[dish];
+      if (pngPath) {
+        elHwImg.src = pngPath;
+        elHwImg.alt = dish;
+        elHwImg.classList.add("visible");
+        elHwText.classList.remove("visible");
+      } else {
+        elHwImg.classList.remove("visible");
+        elHwText.textContent = dish;
+        elHwText.classList.remove("hw-short", "hw-medium", "hw-long");
+        const len = Array.from(dish).length;
+        if (len <= 4) elHwText.classList.add("hw-short");
+        else if (len <= 6) elHwText.classList.add("hw-medium");
+        else elHwText.classList.add("hw-long");
+        elHwText.classList.add("visible");
+      }
+    }
+
     function resetHeroCapsule() {
-      elHeroCapsule.classList.remove("splitting");
+      elHeroCapsule.classList.remove("splitting", "is-peony");
       elHeroCapsule.style.transition = "none";
       elHeroCapsule.style.opacity = "0";
       elHeroCapsule.style.transform = "translate3d(0, 0, 0) scale(0.26)";
     }
 
-    // 摇杆机械联动：240ms 下压 +62deg -> 底端双瞬态棘轮咔嗒 + 60ms 微顿 -> 弹簧回弹归位
-    function pullMechanicalLever() {
-      elLeverPivot.classList.remove("pulling", "releasing");
-      void elLeverPivot.offsetWidth;
-      elLeverPivot.classList.add("pulling");
-
-      later(() => {
-        SoundEngine.playRatchet();
-      }, 235);
-
-      later(() => {
-        elLeverPivot.classList.remove("pulling");
-        elLeverPivot.classList.add("releasing");
-      }, 300);
+    function clearInlineLeverDrag() {
+      elLeverBall.style.transform = "";
+      elLeverBall.style.boxShadow = "";
+      elLeverStem.style.transform = "";
     }
 
-    // 四拍精准开蛋演出（总耗时 ~1.65s）
-    function startFourBeatSpin() {
+    function playLeverPullAnimation(alreadyPulled) {
+      clearInlineLeverDrag();
+      elLeverModule.classList.remove("pulling", "releasing");
+      void elLeverModule.offsetWidth;
+
+      if (alreadyPulled) {
+        // 用户手拉到底松手：立刻棘轮咔嗒 + 60ms 微顿后弹簧回弹
+        elLeverBall.style.transform = "translate3d(2px, 52px, 0) scale(1.10)";
+        elLeverStem.style.transform = "translate3d(1px, 2px, 0) scaleY(-0.88)";
+        SoundEngine.playRatchet();
+        later(() => {
+          clearInlineLeverDrag();
+          elLeverModule.classList.add("releasing");
+        }, 60);
+      } else {
+        // 直接点击摇杆：260ms 2.5D 前后弧线下压 -> 棘轮咔嗒 -> 60ms 微顿 -> 弹簧回弹
+        elLeverModule.classList.add("pulling");
+        later(() => SoundEngine.playRatchet(), 255);
+        later(() => {
+          elLeverModule.classList.remove("pulling");
+          elLeverModule.classList.add("releasing");
+        }, 320);
+      }
+    }
+
+    // 四拍精准推进开蛋（支持传入 forcedDish 便于测试，正常抽卡自动调用 pickNextDish）
+    function startFourBeatSpin(alreadyPulled = false, forcedDish = null) {
       SoundEngine.unlock();
       if (State.phase !== "idle") return;
 
       State.phase = "spinning";
-      elBtnSpin.disabled = true;
+      if (!State.hasOperated) {
+        State.hasOperated = true;
+        elLeverHint.classList.add("faded");
+      }
       clearTimers();
 
-      // 预备下一道菜（排除最近 5 次）
-      const dish = pickNextDish();
+      const dish = forcedDish || pickNextDish();
       State.currentDish = dish;
+      const isPeonyDish = dish === PEONY_SPECIAL_DISH;
 
       // 清理上一轮视觉残留
-      elCavityCapsule.classList.remove("drop-in");
-      elCavityCapsule.style.opacity = "0";
+      elMouthCapsule.classList.remove("drop-in", "is-peony");
+      elMouthCapsule.style.opacity = "0";
       resetHeroCapsule();
 
-      // 【第 1 拍：0 ~ 420ms · 拉杆翻滚】
-      pullMechanicalLever();
+      // 【第 1 拍：0 ~ 420ms · 前后拉动摇杆 + 噜噜蹦跳 + 馋嘴眼睛上瞄 + 18 颗蛋翻滚】
+      playLeverPullAnimation(alreadyPulled);
+      hopLulu();
+      setFaceMood("peeking");
       PhysicsDome.agitate();
 
-      let pickedColor = VERMEER_PALETTE[2];
+      let picked = { isPeony: isPeonyDish, color: VERMEER_PALETTE[2] };
       later(() => {
-        pickedColor = PhysicsDome.guideBallToExit();
+        picked = PhysicsDome.guideBallToExit(isPeonyDish);
       }, 260);
 
-      // 【第 2 拍：420 ~ 680ms · 落入暗腔出蛋口】
+      // 【第 2 拍：420 ~ 720ms · 彩蛋精准掉进馋嘴舌头轻弹 + 表情眯成开心笑眼】
       later(() => {
-        elCavityCapsule.style.setProperty("--cap-color", pickedColor);
-        elCavityCapsule.style.opacity = "";
-        elCavityCapsule.classList.remove("drop-in");
-        void elCavityCapsule.offsetWidth;
-        elCavityCapsule.classList.add("drop-in");
+        elMouthCapsule.classList.toggle("is-peony", picked.isPeony);
+        elMouthCapsule.style.setProperty("--cap-color", picked.color);
+        elMouthCapsule.style.opacity = "";
+        elMouthCapsule.classList.remove("drop-in");
+        void elMouthCapsule.offsetWidth;
+        elMouthCapsule.classList.add("drop-in");
+        setFaceMood("happy");
         SoundEngine.playDrop();
       }, 420);
 
-      // 【第 3 拍：680 ~ 1220ms · Canvas → DOM 坐标接力 + 景深推进放大】
+      // 【第 3 拍：720 ~ 1240ms · 嘴部坐标接力 + 景深推进放大 158px 大扭蛋】
       later(() => {
-        const rect = elCavityCapsule.getBoundingClientRect();
+        const rect = elMouthCapsule.getBoundingClientRect();
         const startX = rect.left + rect.width / 2;
         const startY = rect.top + rect.height / 2;
         const dx = startX - window.innerWidth / 2;
         const dy = startY - window.innerHeight / 2;
 
-        // 暗腔小蛋交棒隐藏，罩内悄悄补回彩蛋
-        elCavityCapsule.classList.remove("drop-in");
-        elCavityCapsule.style.opacity = "0";
+        elMouthCapsule.classList.remove("drop-in");
+        elMouthCapsule.style.opacity = "0";
         PhysicsDome.respawnBall();
 
-        // 在出蛋口精确坐标定位顶层大扭蛋（scale 0.26）
-        elHeroCapsule.style.setProperty("--hero-color", pickedColor);
+        elHeroCapsule.classList.toggle("is-peony", picked.isPeony);
+        elHeroCapsule.style.setProperty("--hero-color", picked.color);
         elHeroCapsule.classList.remove("splitting");
         elHeroCapsule.style.transition = "none";
         elHeroCapsule.style.opacity = "1";
         elHeroCapsule.style.transform = `translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(0.26)`;
         void elHeroCapsule.offsetWidth;
 
-        // 同步淡入预模糊景深层（仅过渡 opacity），大扭蛋丝滑推进至屏幕正中央
         elRevealStage.classList.add("interactive");
         elBackdrop.classList.add("visible");
-        elHeroCapsule.style.transition = "transform 540ms cubic-bezier(0.22, 1, 0.36, 1)";
+        elHeroCapsule.style.transition = "transform 520ms cubic-bezier(0.22, 1, 0.36, 1)";
         elHeroCapsule.style.transform = "translate3d(0, 0, 0) scale(1)";
-      }, 680);
+      }, 720);
 
-      // 【第 4 拍：1220 ~ 1650ms · 70ms 蓄力微压 -> 裂壳 -> 纸条展开定格阶段 A】
+      // 【第 4 拍：1240 ~ 1660ms · 70ms 蓄力微压 -> 裂壳 -> 弹出真实横线手写纸条】
       later(() => {
         elHeroCapsule.style.transition = "transform 70ms cubic-bezier(0.32, 0, 0.24, 1)";
         elHeroCapsule.style.transform = "translate3d(0, 0, 0) scale(1.04, 0.96)";
-      }, 1220);
+      }, 1240);
 
       later(() => {
-        // 裂壳 + 空心“啵”声
         SoundEngine.playPop();
         elHeroCapsule.style.transition = "transform 80ms ease-out";
         elHeroCapsule.style.transform = "translate3d(0, 0, 0) scale(1)";
         elHeroCapsule.classList.add("splitting");
 
-        // 蛋芯正中央展开阶段 A 纸条
         const { dotDate } = getDateParts();
-        elNoteDate.textContent = dotDate;
-        elNoteDish.textContent = dish;
-        applyDishSizing(elNoteDish, dish);
+        renderHandwrittenNote(dish, dotDate);
 
         elBtnConfirm.disabled = false;
         elBtnReroll.disabled = false;
@@ -2183,16 +2830,16 @@
         elNoteStage.classList.add("mounted");
         void elNoteStage.offsetWidth;
         elNoteStage.classList.add("open");
-      }, 1290);
+      }, 1310);
 
-      // 1650ms 定格阶段 A，解锁纸条按钮
       later(() => {
         resetHeroCapsule();
+        setFaceMood("");
         State.phase = "note";
-      }, 1650);
+      }, 1660);
     }
 
-    // 阶段 A -> 换一个（200ms 内利落收起，自动重新执行完整四拍）
+    // 换一个：200ms 利落收起纸条，自动重新触发完整拉杆开蛋
     function handleReroll() {
       SoundEngine.unlock();
       if (State.phase !== "note") return;
@@ -2209,11 +2856,11 @@
         elNoteStage.classList.remove("mounted", "closing");
         elRevealStage.classList.remove("interactive");
         State.phase = "idle";
-        startFourBeatSpin();
+        startFourBeatSpin(false);
       }, 200);
     }
 
-    // 阶段 A -> 就吃这个 -> 阶段 B（慢撕展开热敏小票 + 580ms 正规圆形红章落印 + 纸面微震）
+    // 就吃这个：0.65s 慢撕纸音效 -> 展开超市热敏小票 + 580ms 正规圆形红章「就吃它了」
     function handleConfirm() {
       SoundEngine.unlock();
       if (State.phase !== "note") return;
@@ -2225,13 +2872,11 @@
       const { dotDate, orderNo } = getDateParts();
       elReceiptOrderNo.textContent = orderNo;
       elReceiptDish.textContent = State.currentDish;
-      applyDishSizing(elReceiptDish, State.currentDish);
+      applyReceiptDishSizing(elReceiptDish, State.currentDish);
       elSealDateText.textContent = dotDate;
 
-      // 隐藏阶段 A 纸条
       elNoteStage.classList.remove("mounted", "open", "closing");
 
-      // 准备阶段 B 超市热敏小票
       elOfficialSeal.classList.remove("stamped");
       elReceiptShell.classList.remove("unrolling", "thud");
       elBtnReceiptDone.classList.remove("visible");
@@ -2239,24 +2884,20 @@
       elReceiptStage.classList.add("mounted");
       void elReceiptShell.offsetWidth;
 
-      // 第一段（0 ~ 560ms）：播放 0.65s 柔和慢撕纸音效 + 小票向下顺滑展开
       SoundEngine.playTear();
       elReceiptShell.classList.add("unrolling");
 
-      // 第二段（580ms）：90ms 橡胶印章落纸闷响 + 正规圆章弹性落印 + 小票 2px 微震回弹
       later(() => {
         SoundEngine.playStampThud();
         elOfficialSeal.classList.add("stamped");
         elReceiptShell.classList.add("thud");
       }, 580);
 
-      // 展示底部克制收口按钮
       later(() => {
         elBtnReceiptDone.classList.add("visible");
       }, 760);
     }
 
-    // 阶段 B 收起回到干净的扭蛋机主界面
     function closeReceiptToIdle() {
       if (State.phase !== "receipt") return;
       State.phase = "closing";
@@ -2271,43 +2912,87 @@
         elOfficialSeal.classList.remove("stamped");
         elBtnReceiptDone.classList.remove("visible");
         elRevealStage.classList.remove("interactive");
-        elBtnSpin.disabled = false;
+        setFaceMood("");
         State.phase = "idle";
       }, 210);
     }
 
     /* =========================================================================
-       七、事件绑定（主按钮 + 摇杆轻点/向下轻拨 + 微信音频预热）
+       七、右侧摇杆交互绑定（同时支持直接点击 + 手指按住向下跟手拉动）
        ========================================================================= */
-    elBtnSpin.addEventListener("click", startFourBeatSpin);
+    let dragActive = false;
+    let dragStartY = 0;
+    let dragMaxProgress = 0;
 
-    // 摇杆支持轻点或向下轻拨触发同一套拉杆与四拍开蛋
-    let leverTouchY = 0;
-    let leverTriggeredBySwipe = false;
+    function applyLeverDragProgress(p) {
+      // p ∈ [0, 1]：0 顶端，0.5 中段最近镜头 scale(1.22)，1 底端 scale(1.10)
+      const y = -14 + p * 66;
+      const x = Math.sin(p * Math.PI) * 4 + p * 2;
+      const scale = p <= 0.5
+        ? 1 + (p / 0.5) * 0.22
+        : 1.22 - ((p - 0.5) / 0.5) * 0.12;
+      const blur = 14 + Math.sin(p * Math.PI) * 12;
+      const sy = 8 + Math.sin(p * Math.PI) * 12;
+      elLeverBall.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, 0) scale(${scale.toFixed(3)})`;
+      elLeverBall.style.boxShadow = `${x.toFixed(1)}px ${sy.toFixed(1)}px ${blur.toFixed(1)}px rgba(42,33,24,0.34), inset -3px -4px 6px rgba(244,210,180,0.24)`;
 
-    elLeverPivot.addEventListener("pointerdown", (e) => {
+      const stemScaleY = p <= 0.5 ? 1 - (p / 0.5) * 0.64 : 0.36 - ((p - 0.5) / 0.5) * 1.24;
+      const stemY = -34 + p * 36;
+      elLeverStem.style.transform = `translate3d(${(x * 0.4).toFixed(1)}px, ${stemY.toFixed(1)}px, 0) scaleY(${stemScaleY.toFixed(3)})`;
+    }
+
+    elLeverHitZone.addEventListener("pointerdown", (e) => {
       SoundEngine.unlock();
-      leverTouchY = e.clientY;
-      leverTriggeredBySwipe = false;
+      if (State.phase !== "idle") return;
+      dragActive = true;
+      dragStartY = e.clientY;
+      dragMaxProgress = 0;
+      elLeverModule.classList.remove("pulling", "releasing");
+      try { elLeverHitZone.setPointerCapture(e.pointerId); } catch (err) {}
     });
 
-    elLeverPivot.addEventListener("pointermove", (e) => {
-      if (leverTriggeredBySwipe || State.phase !== "idle") return;
-      if (e.clientY - leverTouchY > 18) {
-        leverTriggeredBySwipe = true;
-        startFourBeatSpin();
+    elLeverHitZone.addEventListener("pointermove", (e) => {
+      if (!dragActive || State.phase !== "idle") return;
+      const dy = Math.max(0, e.clientY - dragStartY);
+      const p = Math.min(1, dy / 64);
+      if (p > dragMaxProgress) dragMaxProgress = p;
+      if (dy > 4) {
+        applyLeverDragProgress(p);
+        setFaceMood("peeking");
+      }
+      // 拉到近底端立即触发抽奖，顺滑零延迟
+      if (p >= 0.88) {
+        dragActive = false;
+        startFourBeatSpin(true);
       }
     });
 
-    elLeverPivot.addEventListener("click", () => {
-      if (!leverTriggeredBySwipe) startFourBeatSpin();
-      leverTriggeredBySwipe = false;
-    });
+    function finishLeverPointer() {
+      if (!dragActive) return;
+      dragActive = false;
+      if (State.phase !== "idle") return;
 
-    elLeverPivot.addEventListener("keydown", (e) => {
+      if (dragMaxProgress < 0.14) {
+        // 轻点摇杆：执行完整 260ms 前后拉动 + 抽奖
+        startFourBeatSpin(false);
+      } else if (dragMaxProgress >= 0.35) {
+        // 拉动超过 35% 松手：立即触发抽奖
+        startFourBeatSpin(true);
+      } else {
+        // 轻微误触未拉到位：轻柔回弹归位
+        clearInlineLeverDrag();
+        elLeverModule.classList.add("releasing");
+        setFaceMood("");
+      }
+    }
+
+    elLeverHitZone.addEventListener("pointerup", finishLeverPointer);
+    elLeverHitZone.addEventListener("pointercancel", finishLeverPointer);
+
+    elLeverHitZone.addEventListener("keydown", (e) => {
       if (e.key === "Enter" || e.key === " ") {
         e.preventDefault();
-        startFourBeatSpin();
+        startFourBeatSpin(false);
       }
     });
 
@@ -2318,11 +3003,8 @@
       closeReceiptToIdle();
     });
 
-    // 点击小票外虚化区域关闭（阶段 B）
     elBackdrop.addEventListener("click", () => {
-      if (State.phase === "receipt") {
-        closeReceiptToIdle();
-      }
+      if (State.phase === "receipt") closeReceiptToIdle();
     });
 
     // 全局首次触摸 + 微信内置浏览器自动音频预热
@@ -2331,10 +3013,21 @@
     document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
     document.addEventListener("WeixinJSBridgeReady", () => SoundEngine.unlock(), false);
 
+    // 预加载 17 张真实手写 PNG 到浏览器缓存，确保裂壳瞬间零闪烁
+    function preloadHandwritingImages() {
+      Object.values(HANDWRITING_PNG_MAP).forEach(src => {
+        const im = new Image();
+        im.src = src;
+      });
+    }
+
     window.addEventListener("DOMContentLoaded", () => {
+      createPeonyTexture();
       initReceiptVectors();
       PhysicsDome.init();
       GravitySensor.init();
+      scheduleIdleBlink();
+      preloadHandwritingImages();
     });
   </script>
 </body>
