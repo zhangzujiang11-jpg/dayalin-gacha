@@ -14,28 +14,12 @@
   <link rel="icon" type="image/png" sizes="192x192" href="/eat/icon-192.png">
   <link rel="icon" type="image/png" sizes="512x512" href="/eat/icon-512.png">
   <style>
-    /* 纯本地子集化清秀手写字体（仅含其余 28 道菜名与日期数字） */
-    @font-face {
-      font-family: "EatHandwriting";
-      src: url("/eat/fonts/handwriting-subset.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-    @font-face {
-      font-family: "EatHandwritingDigits";
-      src: url("/eat/fonts/handwriting-digits.woff2") format("woff2");
-      font-weight: 400;
-      font-style: normal;
-      font-display: swap;
-    }
-
     :root {
       --ink-dark: #1C1B1A;
       --ink-muted: #6E675E;
       --vermeer-red: #C44536;
       --paper-cream: #FCFBF7;
-      --note-paper: #F6F1E5;
+      --cotton-paper: #FBF8F1;
       --stamp-red: #C22D24;
     }
 
@@ -941,27 +925,28 @@
     }
 
     /* =========================================================================
-       阶段 A：真实横线手写纸条（刚从笔记本撕下的手感纸条 + 17 道真实手写 PNG / 28 道本地手写体）
+       阶段 A：3D 折叠展开棉质手写餐签（苹果极简 × 精品小馆菜单美学）
        ========================================================================= */
     .note-stage {
       position: relative;
       z-index: 90;
-      width: min(86vw, 316px);
+      width: min(82vw, 310px);
       display: none;
       flex-direction: column;
       align-items: center;
-      gap: 20px;
+      gap: 14px;
+      perspective: 960px;
       opacity: 0;
-      transform: scaleY(0.25) scale(0.76);
+      transform: translate3d(0, 18px, 0) scale(0.68);
       will-change: transform, opacity;
     }
 
     .note-stage.mounted { display: flex; }
 
     .note-stage.open {
-      transition: transform 360ms cubic-bezier(0.22, 1, 0.36, 1), opacity 260ms ease;
+      transition: transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 240ms ease;
       opacity: 1;
-      transform: scaleY(1) scale(1);
+      transform: translate3d(0, 0, 0) scale(1);
     }
 
     .note-stage.closing {
@@ -970,138 +955,276 @@
       transform: scale(0.92) translateY(10px);
     }
 
-    .torn-note-wrap {
+    /* 温润棉白纸签主体（轻微倾斜 -1.2deg 增加手递感） */
+    .slip-card {
       width: 100%;
-      transform: rotate(-0.8deg);
-      filter: drop-shadow(0 18px 28px rgba(42, 33, 24, 0.20)) drop-shadow(0 3px 8px rgba(42, 33, 24, 0.10));
-    }
-
-    .torn-edge-svg {
-      display: block;
-      width: 100%;
-      height: 10px;
-    }
-
-    /* 暖米白横线笔记本纸底 #F6F1E5 */
-    .ruled-note-body {
-      width: 100%;
-      min-height: 174px;
-      padding: 12px 22px 24px;
-      background-color: var(--note-paper);
-      background-image:
-        repeating-linear-gradient(
-          to bottom,
-          transparent 0px,
-          transparent 37px,
-          rgba(132, 124, 114, 0.28) 37px,
-          rgba(132, 124, 114, 0.28) 38px
-        ),
-        radial-gradient(circle at 20% 20%, rgba(255, 255, 255, 0.35) 0%, rgba(226, 217, 198, 0.18) 100%);
-      background-position: 0 6px, 0 0;
+      border-radius: 16px;
+      background:
+        radial-gradient(circle at 22% 16%, rgba(255, 255, 255, 0.72) 0%, rgba(251, 248, 241, 0.96) 52%, #F3EDE0 100%);
+      padding: 12px;
       position: relative;
-      display: flex;
-      flex-direction: column;
+      transform-style: preserve-3d;
+      transform: rotate(-1.2deg) rotateX(28deg);
+      box-shadow:
+        0 26px 48px -14px rgba(42, 33, 24, 0.24),
+        0 8px 18px -6px rgba(42, 33, 24, 0.12),
+        inset 0 1px 0 rgba(255, 255, 255, 0.95);
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+      will-change: transform;
     }
 
-    /* 左上角手写日期（稳落第一条横线上） */
-    .ruled-note-date {
-      font-family: "EatHandwritingDigits", "EatHandwriting", cursive, sans-serif;
-      font-size: 19px;
-      line-height: 30px;
-      letter-spacing: 0.06em;
-      color: #544D46;
-      text-align: left;
-      padding-left: 2px;
-      mix-blend-mode: multiply;
+    .note-stage.open .slip-card {
+      transform: rotate(-1.2deg) rotateX(0deg);
     }
 
-    /* 横线正中手写菜名展示区 */
-    .ruled-dish-slot {
-      flex: 1;
-      min-height: 104px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding-top: 8px;
+    /* 3D 折叠上下半片展开与中缝折痕光影 */
+    .slip-fold-panel {
+      position: relative;
+      transform-style: preserve-3d;
     }
 
-    /* 17 道真实手写墨迹 PNG（multiply 渗入横线纸面） */
-    .handwriting-img {
-      display: none;
-      max-width: 92%;
-      max-height: 74px;
-      width: auto;
-      height: auto;
-      object-fit: contain;
-      mix-blend-mode: multiply;
-      filter: contrast(1.08);
+    .slip-crease {
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 18px;
+      margin-top: -9px;
+      pointer-events: none;
+      z-index: 4;
+      background: linear-gradient(
+        180deg,
+        rgba(42, 33, 24, 0) 0%,
+        rgba(42, 33, 24, 0.065) 47%,
+        rgba(255, 255, 255, 0.65) 51%,
+        rgba(42, 33, 24, 0) 100%
+      );
+      opacity: 0.92;
+      transition: opacity 520ms ease;
+    }
+
+    .note-stage.open .slip-crease {
+      opacity: 0.42;
+    }
+
+    /* 顶部半透明磨砂米金和纸胶带（轻微斜贴，透出下方棉纸） */
+    .washi-tape {
+      position: absolute;
+      top: -11px;
+      left: 50%;
+      width: 78px;
+      height: 22px;
+      margin-left: -39px;
+      transform: rotate(-2.2deg);
+      background: linear-gradient(135deg, rgba(227, 211, 180, 0.64) 0%, rgba(212, 192, 154, 0.50) 100%);
+      border-top: 1px solid rgba(255, 255, 255, 0.45);
+      border-bottom: 1px solid rgba(168, 148, 114, 0.22);
+      box-shadow: 0 2px 6px rgba(42, 33, 24, 0.08);
+      clip-path: polygon(
+        0% 6%, 3% 24%, 0% 48%, 3% 72%, 0% 94%,
+        100% 92%, 97% 70%, 100% 46%, 97% 22%, 100% 4%
+      );
+      z-index: 6;
       pointer-events: none;
     }
 
-    .handwriting-img.visible {
+    /* 极细双线复古餐牌内框 */
+    .slip-frame {
+      border: 1px solid rgba(168, 148, 120, 0.34);
+      border-radius: 10px;
+      padding: 4px;
+      position: relative;
+      overflow: hidden;
+      transition: border-color 260ms ease;
+    }
+
+    .slip-frame-inner {
+      border: 0.75px solid rgba(168, 148, 120, 0.22);
+      border-radius: 7px;
+      padding: 14px 16px 18px;
+      min-height: 206px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      transition: border-color 260ms ease;
+    }
+
+    /* 隐藏彩蛋（「下馆子随便点」）暖金细框 + 细腻大花暗纹角饰 */
+    .slip-card.is-special .slip-frame {
+      border-color: rgba(202, 152, 62, 0.62);
+    }
+
+    .slip-card.is-special .slip-frame-inner {
+      border-color: rgba(202, 152, 62, 0.36);
+      background: radial-gradient(circle at 50% 50%, rgba(255, 248, 232, 0.45) 0%, rgba(251, 248, 241, 0) 75%);
+    }
+
+    .special-corner-ornament {
+      position: absolute;
+      width: 58px;
+      height: 58px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 280ms ease;
+    }
+    .special-corner-ornament.tl { top: -8px; left: -8px; }
+    .special-corner-ornament.br { bottom: -8px; right: -8px; transform: rotate(180deg); }
+    .slip-card.is-special .special-corner-ornament {
+      opacity: 0.16;
+    }
+
+    /* 餐签顶栏：左侧真迹数字 SVG 日期 + 右侧克制小标签 */
+    .slip-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      transform-origin: bottom center;
+      transform: rotateX(-24deg);
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .note-stage.open .slip-header {
+      transform: rotateX(0deg);
+    }
+
+    /* 真迹数字 SVG 拼接日期容器 */
+    .hw-date-row {
+      display: inline-flex;
+      align-items: center;
+      height: 17px;
+      opacity: 0.72;
+    }
+
+    .hw-date-digit {
+      height: 17px;
+      width: auto;
       display: block;
+      margin: 0 -0.5px;
+      pointer-events: none;
     }
 
-    /* 其余 28 道菜名使用本地子集清秀手写体 */
-    .handwriting-text {
-      display: none;
-      margin: 0;
-      font-family: "EatHandwriting", "EatHandwritingDigits", "KaiTi", "STKaiti", cursive, serif;
-      font-weight: 400;
-      color: #1D1916;
-      line-height: 1.2;
-      letter-spacing: 0.04em;
-      text-align: center;
-      word-break: keep-all;
-      mix-blend-mode: multiply;
+    .hw-date-dot {
+      width: 2.6px;
+      height: 2.6px;
+      border-radius: 50%;
+      background: #231C18;
+      opacity: 0.75;
+      margin: 8px 2px 0;
+      flex-shrink: 0;
     }
 
-    .handwriting-text.visible { display: block; }
-    .handwriting-text.hw-short { font-size: 48px; }
-    .handwriting-text.hw-medium { font-size: 38px; }
-    .handwriting-text.hw-long {
-      font-size: clamp(29px, 8.2vw, 33px);
+    /* 右上角标签：常规「今日一签」 / 隐藏彩蛋朱红徽章「★ 隐藏彩蛋 ★」 */
+    .slip-tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      color: #8A7E70;
+      padding: 2px 7px;
+      border-radius: 999px;
+      border: 0.8px solid rgba(168, 148, 120, 0.32);
+      background: rgba(246, 241, 232, 0.65);
       white-space: nowrap;
     }
 
+    .slip-card.is-special .slip-tag {
+      color: #FFFFFF;
+      background: #C44536;
+      border-color: #C44536;
+      letter-spacing: 0.06em;
+      box-shadow: 0 2px 6px rgba(196, 69, 54, 0.28);
+    }
+
+    /* 视觉中心：大面积留白 + 高清锐利纯矢量 SVG 真迹菜名 */
+    .slip-dish-center {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 22px 4px 12px;
+      gap: 14px;
+      transform-origin: top center;
+      transform: rotateX(22deg);
+      transition: transform 460ms cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .note-stage.open .slip-dish-center {
+      transform: rotateX(0deg);
+    }
+
+    .dish-svg-art {
+      height: 56px;
+      width: auto;
+      max-width: 94%;
+      object-fit: contain;
+      display: block;
+      pointer-events: none;
+    }
+
+    /* 菜名下方极淡手绘感热气小碗细线装饰 */
+    .slip-steam-motif {
+      width: 66px;
+      height: 16px;
+      opacity: 0.25;
+      color: #5A4B3E;
+      pointer-events: none;
+    }
+
+    /* 与卡片等宽、质感统一的精工底栏双按钮（换一个 ~40% / 就吃这个 ~60%） */
     .note-actions {
       width: 100%;
       display: flex;
-      gap: 12px;
+      gap: 10px;
     }
 
     .btn-note {
-      height: 54px;
-      border-radius: 27px;
-      font-size: 19px;
+      height: 50px;
+      border-radius: 14px;
+      font-size: 17px;
       font-weight: 700;
-      letter-spacing: 0.04em;
+      letter-spacing: 0.05em;
       border: none;
       cursor: pointer;
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      transition: transform 120ms ease, opacity 150ms ease;
+      transition: transform 120ms cubic-bezier(0.22, 1, 0.36, 1), opacity 150ms ease, box-shadow 120ms ease;
     }
 
-    .btn-note:active:not(:disabled) { transform: scale(0.97); }
+    .btn-note:active:not(:disabled) {
+      transform: scale(0.97) translateY(1px);
+    }
 
     .btn-note-reroll {
-      flex: 1;
-      background: #E9E3D7;
-      color: var(--ink-dark);
+      flex: 4;
+      background: #EDE7DC;
+      color: #2A221C;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.72),
-        0 6px 14px -6px rgba(42, 33, 24, 0.16);
+        inset 0 1px 0 rgba(255, 255, 255, 0.85),
+        inset 0 0 0 1px rgba(168, 148, 120, 0.22),
+        0 8px 16px -8px rgba(42, 33, 24, 0.18);
     }
 
     .btn-note-confirm {
-      flex: 1.25;
-      background: var(--vermeer-red);
+      flex: 6;
+      background: linear-gradient(180deg, #CC4B3C 0%, #C44536 100%);
       color: #FFFFFF;
       box-shadow:
-        inset 0 1px 0 rgba(255, 255, 255, 0.24),
+        inset 0 1px 0 rgba(255, 255, 255, 0.26),
         0 10px 20px -6px rgba(196, 69, 54, 0.42);
+    }
+
+    /* 热敏小票内的高清真迹 SVG 菜名 */
+    .receipt-dish-svg {
+      height: 50px;
+      width: auto;
+      max-width: 92%;
+      object-fit: contain;
+      display: block;
+      mix-blend-mode: multiply;
+      pointer-events: none;
     }
 
     /* =========================================================================
@@ -1346,19 +1469,16 @@
             </radialGradient>
           </defs>
 
-          <!-- 底座接触软影 -->
-          <ellipse cx="52" cy="103" rx="30" ry="6.5" fill="url(#lulu-shadow)"/>
+          <!-- 底座接触软影（稳稳贴合左上肩部平面） -->
+          <ellipse cx="50" cy="103" rx="26" ry="5.5" fill="url(#lulu-shadow)"/>
 
-          <!-- 圆滚滚坐姿小身子 + 浅蓝星星小睡裤 -->
+          <!-- 圆滚滚坐姿小身子 + 浅蓝星星小碗/睡裤 -->
           <ellipse cx="50" cy="83" rx="25" ry="20" fill="url(#lulu-body-grad)"/>
           <path d="M 26,84 C 26,98 37,104 50,104 C 63,104 74,98 74,84 C 66,81 34,81 26,84 Z" fill="url(#lulu-pants)"/>
-          <!-- 裤腰白边与小星星印花 -->
+          <!-- 裤腰/碗沿白边与小星星印花 -->
           <path d="M 26.5,83.5 Q 50,80.5 73.5,83.5" fill="none" stroke="#F7F5F0" stroke-width="2" stroke-linecap="round"/>
           <polygon points="38,89 39.3,91.8 42.3,92 40,93.8 40.8,96.7 38,95.1 35.2,96.7 36,93.8 33.7,92 36.7,91.8" fill="#FFE066"/>
           <polygon points="61,90 62,92.2 64.4,92.4 62.6,93.8 63.2,96.1 61,94.8 58.8,96.1 59.4,93.8 57.6,92.4 60,92.2" fill="#FFE066"/>
-          <!-- 两只胖嘟嘟小脚丫 -->
-          <ellipse cx="34" cy="99" rx="8.5" ry="6" fill="#FFB93C" transform="rotate(-14 34 99)"/>
-          <ellipse cx="66" cy="99" rx="8.5" ry="6" fill="#FFB93C" transform="rotate(14 66 99)"/>
 
           <!-- 头部整体（咀嚼/满足微晃） -->
           <g class="lulu-head">
@@ -1498,27 +1618,61 @@
       <div class="hero-seam"></div>
     </div>
 
-    <!-- 阶段 A：真实横线手写纸条 -->
-    <div id="note-stage" class="note-stage" role="dialog" aria-modal="true" aria-label="今日抽中菜单纸条">
-      <div class="torn-note-wrap">
-        <!-- 顶部不规则手撕纸毛边 -->
-        <svg class="torn-edge-svg" viewBox="0 0 316 10" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="#F6F1E5" d="M0,10 L0,6 L11,3 L22,7 L34,2 L48,6 L61,3 L76,8 L90,2 L106,6 L122,3 L137,7 L154,2 L169,6 L184,3 L199,8 L214,3 L230,6 L246,2 L262,7 L278,3 L294,6 L306,3 L316,6 L316,10 Z"/>
-        </svg>
+    <!-- 阶段 A：3D 折叠棉质手写餐签 -->
+    <div id="note-stage" class="note-stage" role="dialog" aria-modal="true" aria-label="今日抽中菜单餐签">
+      <article id="slip-card" class="slip-card">
+        <div class="washi-tape" aria-hidden="true"></div>
+        <div class="slip-fold-panel">
+          <div class="slip-crease" aria-hidden="true"></div>
+          <div class="slip-frame">
+            <div class="slip-frame-inner">
+              <!-- 隐藏彩蛋细腻东北大花暗纹角饰（仅下馆子随便点时浮现） -->
+              <svg class="special-corner-ornament tl" viewBox="0 0 60 60" aria-hidden="true">
+                <g fill="#C44536">
+                  <circle cx="14" cy="14" r="7" opacity="0.7"/>
+                  <ellipse cx="26" cy="12" rx="7" ry="4" transform="rotate(-15 26 12)"/>
+                  <ellipse cx="12" cy="26" rx="4" ry="7" transform="rotate(-15 12 26)"/>
+                  <ellipse cx="23" cy="23" rx="6" ry="3.5" transform="rotate(45 23 23)"/>
+                </g>
+                <g fill="#4F8A5B">
+                  <ellipse cx="36" cy="14" rx="6" ry="2.5" transform="rotate(10 36 14)"/>
+                  <ellipse cx="14" cy="36" rx="2.5" ry="6" transform="rotate(-10 14 36)"/>
+                </g>
+              </svg>
+              <svg class="special-corner-ornament br" viewBox="0 0 60 60" aria-hidden="true">
+                <g fill="#C44536">
+                  <circle cx="14" cy="14" r="7" opacity="0.7"/>
+                  <ellipse cx="26" cy="12" rx="7" ry="4" transform="rotate(-15 26 12)"/>
+                  <ellipse cx="12" cy="26" rx="4" ry="7" transform="rotate(-15 12 26)"/>
+                  <ellipse cx="23" cy="23" rx="6" ry="3.5" transform="rotate(45 23 23)"/>
+                </g>
+                <g fill="#4F8A5B">
+                  <ellipse cx="36" cy="14" rx="6" ry="2.5" transform="rotate(10 36 14)"/>
+                  <ellipse cx="14" cy="36" rx="2.5" ry="6" transform="rotate(-10 14 36)"/>
+                </g>
+              </svg>
 
-        <article class="ruled-note-body">
-          <div id="ruled-note-date" class="ruled-note-date">2026.12.26</div>
-          <div class="ruled-dish-slot">
-            <img id="handwriting-img" class="handwriting-img" alt="" decoding="async">
-            <h2 id="handwriting-text" class="handwriting-text hw-short"></h2>
+              <div class="slip-header">
+                <div id="hw-date-row" class="hw-date-row" aria-label="今日日期"></div>
+                <span id="slip-tag" class="slip-tag">今日一签</span>
+              </div>
+
+              <div class="slip-dish-center">
+                <img id="slip-dish-svg" class="dish-svg-art" alt="" decoding="async">
+                <!-- 极淡手绘感热气小碗细线装饰 -->
+                <svg class="slip-steam-motif" viewBox="0 0 80 20" fill="none" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" aria-hidden="true">
+                  <line x1="6" y1="13" x2="26" y2="13" opacity="0.55"/>
+                  <line x1="54" y1="13" x2="74" y2="13" opacity="0.55"/>
+                  <path d="M31,12 C31,16.5 35,18 40,18 C45,18 49,16.5 49,12 Z"/>
+                  <path d="M36,8.5 Q35,6 36.5,4"/>
+                  <path d="M40,7.5 Q39,4.5 40.5,2"/>
+                  <path d="M44,8.5 Q43,6 44.5,4"/>
+                </svg>
+              </div>
+            </div>
           </div>
-        </article>
-
-        <!-- 底部不规则手撕纸毛边 -->
-        <svg class="torn-edge-svg" viewBox="0 0 316 10" preserveAspectRatio="none" aria-hidden="true">
-          <path fill="#F6F1E5" d="M0,0 L316,0 L316,4 L303,7 L289,3 L274,8 L258,4 L242,7 L226,3 L210,8 L194,4 L178,7 L162,3 L146,8 L130,4 L114,7 L98,3 L82,8 L66,4 L50,7 L34,3 L18,8 L6,4 L0,6 Z"/>
-        </svg>
-      </div>
+        </div>
+      </article>
 
       <div class="note-actions">
         <button id="btn-reroll" class="btn-note btn-note-reroll" type="button">换一个</button>
@@ -1575,7 +1729,7 @@
               </svg>
             </div>
 
-            <h2 id="receipt-dish-name" class="receipt-dish-title len-short">火锅</h2>
+            <img id="receipt-dish-svg" class="receipt-dish-svg" alt="今日菜名" decoding="async">
           </div>
 
           <div class="receipt-detail-row">
@@ -1604,44 +1758,33 @@
     "use strict";
 
     /* =========================================================================
-       一、45 项纯菜名菜单库 + 17 道真实手写透明 PNG 映射 + 最近 5 次防连抽
+       一、47 项纯矢量 SVG 真迹菜单库 + 10% 隐藏彩蛋独立概率 + 最近 5 次防连抽
        ========================================================================= */
     const DISH_MENU = [
-      "火锅", "烧烤", "土豆粉", "麻辣烫", "饺子",
-      "馄饨", "卷干豆腐", "水煮菜", "牛排", "鸭货",
-      "米线", "蛋炒饭", "炸串", "水果", "小零食",
-      "方便面", "拌面", "烤冷面", "冷面", "排骨炖豆角",
-      "酸菜白肉炖粉条", "锅包肉", "小鸡炖蘑菇", "尖椒干豆腐", "西红柿炒鸡蛋",
-      "地三鲜", "溜肉段", "醋溜白菜", "豆角焖面", "猪肉炖粉条",
-      "炝炒土豆丝", "蒜薹炒肉", "葱爆羊肉", "凉拌大拉皮", "红烧肉炖土豆",
-      "酱脊骨", "蘸酱菜", "铁锅炖", "酸菜馅饺子", "韭菜鸡蛋饺子",
-      "鸡蛋西红柿打卤面", "茄子肉丁拌面", "皮蛋瘦肉粥", "葱油饼", "下馆子随便点"
+      "火锅", "烧烤", "土豆粉", "麻辣烫", "饺子", "馄饨",
+      "卷干豆腐", "水煮菜", "牛排", "鸭货", "米线", "蛋炒饭",
+      "炸串", "水果", "小零食", "方便面", "拌面", "烤冷面",
+      "冷面", "排骨炖豆角", "酸菜炖骨", "锅包肉", "干炒鸡",
+      "尖椒干豆腐", "焖豆腐", "西红柿炒蛋", "地三鲜",
+      "溜肉段", "醋溜白菜", "豆角焖面", "白菜炖粉条",
+      "炝炒土豆丝", "蒜薹炒肉", "凉拌大拉皮", "酱脊骨",
+      "铁锅炖", "蘸酱菜", "酸菜馅饺子", "韭菜鸡蛋饺子",
+      "鸡蛋西红柿打卤面", "茄子肉丁拌面", "葱油饼",
+      "下馆子随便点", "白菜炒年糕", "韭菜土豆丝",
+      "KFC", "披萨"
     ];
 
     const PEONY_SPECIAL_DISH = "下馆子随便点";
+    const REGULAR_DISHES = DISH_MENU.filter(name => name !== PEONY_SPECIAL_DISH);
 
-    // 17 道真实手写 PNG 绝对子路径映射（均带 /eat/ 前缀）
-    const HANDWRITING_PNG_MAP = {
-      "火锅": "/eat/handwriting/hw_01.png",
-      "烧烤": "/eat/handwriting/hw_02.png",
-      "土豆粉": "/eat/handwriting/hw_03.png",
-      "麻辣烫": "/eat/handwriting/hw_04.png",
-      "饺子": "/eat/handwriting/hw_05.png",
-      "馄饨": "/eat/handwriting/hw_06.png",
-      "卷干豆腐": "/eat/handwriting/hw_07.png",
-      "水煮菜": "/eat/handwriting/hw_08.png",
-      "牛排": "/eat/handwriting/hw_09.png",
-      "鸭货": "/eat/handwriting/hw_10.png",
-      "米线": "/eat/handwriting/hw_11.png",
-      "蛋炒饭": "/eat/handwriting/hw_12.png",
-      "炸串": "/eat/handwriting/hw_13.png",
-      "水果": "/eat/handwriting/hw_14.png",
-      "小零食": "/eat/handwriting/hw_15.png",
-      "方便面": "/eat/handwriting/hw_16.png",
-      "拌面": "/eat/handwriting/hw_17.png"
-    };
+    // 全部 47 道菜名均映射至 /eat/handwriting/dish_01.svg ~ dish_47.svg 纯矢量真迹
+    const DISH_SVG_MAP = {};
+    DISH_MENU.forEach((name, idx) => {
+      DISH_SVG_MAP[name] = `/eat/handwriting/dish_${String(idx + 1).padStart(2, "0")}.svg`;
+    });
 
     const RECENT_STORAGE_KEY = "family_eat_recent";
+    const LAST_DISH_STORAGE_KEY = "family_eat_last";
     const RECENT_LIMIT = 5;
 
     function getRecentDishes() {
@@ -1655,7 +1798,7 @@
       }
     }
 
-    function saveRecentDish(dish) {
+    function saveRecentRegularDish(dish) {
       try {
         const recent = getRecentDishes().filter(item => item !== dish);
         recent.unshift(dish);
@@ -1663,12 +1806,33 @@
       } catch (e) {}
     }
 
+    function getLastPickedDish() {
+      try {
+        return localStorage.getItem(LAST_DISH_STORAGE_KEY) || "";
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function saveLastPickedDish(dish) {
+      try {
+        localStorage.setItem(LAST_DISH_STORAGE_KEY, dish);
+      } catch (e) {}
+    }
+
+    // 10% 独立概率触发「下馆子随便点」（禁止连续两把重复触发），其余 90% 从 46 道常规菜中排除最近 5 次均匀抽取
     function pickNextDish() {
+      const lastDish = getLastPickedDish();
+      if (lastDish !== PEONY_SPECIAL_DISH && Math.random() < 0.10) {
+        saveLastPickedDish(PEONY_SPECIAL_DISH);
+        return PEONY_SPECIAL_DISH;
+      }
       const recent = getRecentDishes();
-      const candidates = DISH_MENU.filter(name => !recent.includes(name));
-      const pool = candidates.length > 0 ? candidates : DISH_MENU;
+      const candidates = REGULAR_DISHES.filter(name => !recent.includes(name));
+      const pool = candidates.length > 0 ? candidates : REGULAR_DISHES;
       const chosen = pool[Math.floor(Math.random() * pool.length)];
-      saveRecentDish(chosen);
+      saveRecentRegularDish(chosen);
+      saveLastPickedDish(chosen);
       return chosen;
     }
 
@@ -2625,16 +2789,17 @@
     const elHeroCapsule = document.getElementById("hero-capsule");
 
     const elNoteStage = document.getElementById("note-stage");
-    const elRuledDate = document.getElementById("ruled-note-date");
-    const elHwImg = document.getElementById("handwriting-img");
-    const elHwText = document.getElementById("handwriting-text");
+    const elSlipCard = document.getElementById("slip-card");
+    const elHwDateRow = document.getElementById("hw-date-row");
+    const elSlipTag = document.getElementById("slip-tag");
+    const elSlipDishSvg = document.getElementById("slip-dish-svg");
     const elBtnReroll = document.getElementById("btn-reroll");
     const elBtnConfirm = document.getElementById("btn-confirm");
 
     const elReceiptStage = document.getElementById("receipt-stage");
     const elReceiptShell = document.getElementById("receipt-sheet-shell");
     const elReceiptOrderNo = document.getElementById("receipt-order-no");
-    const elReceiptDish = document.getElementById("receipt-dish-name");
+    const elReceiptDishSvg = document.getElementById("receipt-dish-svg");
     const elOfficialSeal = document.getElementById("official-seal");
     const elSealDateText = document.getElementById("seal-date-text");
     const elBtnReceiptDone = document.getElementById("btn-receipt-done");
@@ -2672,33 +2837,36 @@
       elLuluPerch.classList.add("hop");
     }
 
-    function applyReceiptDishSizing(el, dish) {
-      el.classList.remove("len-short", "len-medium", "len-long");
-      const len = Array.from(dish).length;
-      if (len <= 4) el.classList.add("len-short");
-      else if (len <= 6) el.classList.add("len-medium");
-      else el.classList.add("len-long");
+    // 用 0-9 真迹矢量数字 SVG 拼接当天日期（中间圆点用柔和墨点）
+    function renderHandwrittenDate(dotDate) {
+      elHwDateRow.innerHTML = "";
+      for (const ch of dotDate) {
+        if (ch >= "0" && ch <= "9") {
+          const im = document.createElement("img");
+          im.src = `/eat/handwriting/num_${ch}.svg`;
+          im.alt = ch;
+          im.className = "hw-date-digit";
+          im.decoding = "async";
+          elHwDateRow.appendChild(im);
+        } else if (ch === ".") {
+          const dot = document.createElement("span");
+          dot.className = "hw-date-dot";
+          dot.setAttribute("aria-hidden", "true");
+          elHwDateRow.appendChild(dot);
+        }
+      }
     }
 
-    // 渲染真实横线手写纸条内容（17 道菜用真实手写透明 PNG，其余 28 道用本地子集手写体）
+    // 渲染高级折叠棉质手写餐签（全部 47 道菜均使用纯矢量 SVG 真迹）
     function renderHandwrittenNote(dish, dotDate) {
-      elRuledDate.textContent = dotDate;
-      const pngPath = HANDWRITING_PNG_MAP[dish];
-      if (pngPath) {
-        elHwImg.src = pngPath;
-        elHwImg.alt = dish;
-        elHwImg.classList.add("visible");
-        elHwText.classList.remove("visible");
-      } else {
-        elHwImg.classList.remove("visible");
-        elHwText.textContent = dish;
-        elHwText.classList.remove("hw-short", "hw-medium", "hw-long");
-        const len = Array.from(dish).length;
-        if (len <= 4) elHwText.classList.add("hw-short");
-        else if (len <= 6) elHwText.classList.add("hw-medium");
-        else elHwText.classList.add("hw-long");
-        elHwText.classList.add("visible");
-      }
+      renderHandwrittenDate(dotDate);
+      const isSpecial = dish === PEONY_SPECIAL_DISH;
+      elSlipCard.classList.toggle("is-special", isSpecial);
+      elSlipTag.textContent = isSpecial ? "★ 隐藏彩蛋 ★" : "今日一签";
+
+      const svgPath = DISH_SVG_MAP[dish] || "/eat/handwriting/dish_01.svg";
+      elSlipDishSvg.src = svgPath;
+      elSlipDishSvg.alt = dish;
     }
 
     function resetHeroCapsule() {
@@ -2871,8 +3039,8 @@
 
       const { dotDate, orderNo } = getDateParts();
       elReceiptOrderNo.textContent = orderNo;
-      elReceiptDish.textContent = State.currentDish;
-      applyReceiptDishSizing(elReceiptDish, State.currentDish);
+      elReceiptDishSvg.src = DISH_SVG_MAP[State.currentDish] || "/eat/handwriting/dish_01.svg";
+      elReceiptDishSvg.alt = State.currentDish;
       elSealDateText.textContent = dotDate;
 
       elNoteStage.classList.remove("mounted", "open", "closing");
@@ -3013,12 +3181,12 @@
     document.addEventListener("pointerdown", unlockOnce, { once: true, passive: true });
     document.addEventListener("WeixinJSBridgeReady", () => SoundEngine.unlock(), false);
 
-    // 预加载 17 张真实手写 PNG 到浏览器缓存，确保裂壳瞬间零闪烁
+    // 预加载 0-9 真迹数字 SVG，确保首抽摊开餐签零延迟
     function preloadHandwritingImages() {
-      Object.values(HANDWRITING_PNG_MAP).forEach(src => {
+      for (let i = 0; i <= 9; i++) {
         const im = new Image();
-        im.src = src;
-      });
+        im.src = `/eat/handwriting/num_${i}.svg`;
+      }
     }
 
     window.addEventListener("DOMContentLoaded", () => {
